@@ -163,7 +163,7 @@
             <div class="booking-box">
               <p class="booking-facts"><span>Fino a ${plural(s.ospiti, "ospite", "ospiti")}</span><span>${s.localita}</span></p>
               ${s.prenota ? `
-              <form class="book-form" data-book="${s.slug}" novalidate>
+              <div class="book-form" data-book="${s.slug}">
                 <div class="book-dates">
                   <label>Arrivo<input type="date" name="arrivo" required></label>
                   <label>Partenza<input type="date" name="partenza" required></label>
@@ -172,8 +172,8 @@
                   <select name="ospiti">${Array.from({ length: s.ospiti }, (_, i) => `<option value="${i + 1}"${i + 1 === Math.min(2, s.ospiti) ? " selected" : ""}>${plural(i + 1, "ospite", "ospiti")}</option>`).join("")}</select>
                 </label>
                 <p class="book-msg" aria-live="polite"></p>
-                <button class="btn btn-primary btn-block btn-lg" type="submit">Verifica disponibilità</button>
-              </form>` : ""}
+                <a class="btn btn-primary btn-block btn-lg" data-book-go href="${s.prenota}" target="_blank" rel="noopener">Verifica disponibilità</a>
+              </div>` : ""}
               <a class="btn btn-wa-full btn-block${s.prenota ? "" : " btn-lg"}" href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} ${s.prenota ? "Chiedi su WhatsApp" : "Prenota su WhatsApp"}</a>
               <a class="btn btn-ghost btn-block" href="tel:${SITE.telefono.replace(/\s/g, "")}">Chiama ${SITE.telefono}</a>
               <p class="small">${s.prenota ? "Prenotazione sicura tramite Octorate. " : ""}Rispondiamo tutti i giorni, ${SITE.orari.split(", ")[1]}.</p>
@@ -445,10 +445,11 @@
      Per ricevere i messaggi direttamente, vedi README (Formspree / Netlify Forms). */
   /* Modulo date davanti a Octorate: l'ospite sceglie qui le date e passa a Octorate solo per conferma e pagamento */
   function initBooking(root) {
-    const form = $("[data-book]", root);
-    if (!form) return;
-    const s = STRUTTURE.find((x) => x.slug === form.dataset.book);
-    const arr = form.elements.arrivo, par = form.elements.partenza, msg = $(".book-msg", form);
+    const box = $("[data-book]", root);
+    if (!box) return;
+    const s = STRUTTURE.find((x) => x.slug === box.dataset.book);
+    const arr = $("[name=arrivo]", box), par = $("[name=partenza]", box), osp = $("[name=ospiti]", box);
+    const msg = $(".book-msg", box), go = $("[data-book-go]", box);
     const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
     arr.min = iso(oggi);
@@ -457,23 +458,23 @@
       if (arr.value) {
         const dopo = new Date(arr.value); dopo.setDate(dopo.getDate() + 1);
         par.min = iso(dopo);
-        if (!par.value || par.value <= arr.value) par.value = "";
+        if (par.value && par.value <= arr.value) par.value = "";
       }
       const n = notti();
       msg.classList.remove("err");
-      msg.textContent = n > 0 ? `${plural(n, "notte", "notti")} · ${plural(+form.elements.ospiti.value, "ospite", "ospiti")}` : "";
-    };
-    form.addEventListener("change", aggiorna);
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!arr.value || !par.value || notti() < 1) {
-        msg.classList.add("err");
-        msg.textContent = "Scegli le date di arrivo e partenza.";
-        return;
-      }
+      msg.textContent = n > 0 ? `${plural(n, "notte", "notti")} · ${plural(+osp.value, "ospite", "ospiti")}` : "";
       /* Parametri passati a Octorate: da verificare con l'assistenza Octorate */
-      const url = `${s.prenota}&checkin=${arr.value}&checkout=${par.value}&adults=${form.elements.ospiti.value}`;
-      window.open(url, "_blank", "noopener");
+      go.href = n > 0 ? `${s.prenota}&checkin=${arr.value}&checkout=${par.value}&adults=${osp.value}` : s.prenota;
+    };
+    [arr, par, osp].forEach((el) => { el.addEventListener("change", aggiorna); el.addEventListener("input", aggiorna); });
+    go.addEventListener("click", (e) => {
+      aggiorna();
+      /* Solo una data scelta: chiediamo l'altra. Nessuna data: si apre il calendario di Octorate */
+      if ((arr.value || par.value) && notti() < 1) {
+        e.preventDefault();
+        msg.classList.add("err");
+        msg.textContent = arr.value ? "Scegli anche la data di partenza." : "Scegli anche la data di arrivo.";
+      }
     });
   }
 
