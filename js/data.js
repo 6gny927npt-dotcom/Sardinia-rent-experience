@@ -117,7 +117,7 @@ const STRUTTURE = [
     slug: "carasau",
     nome: "Carasau House",
     localita: "Budoni",
-    ospiti: 6,
+    ospiti: 4,
     tag: ["giardino"],
     breve: "Appartamento a pochi metri dal mare con ampia terrazza e giardino condiviso, base perfetta per famiglie.",
     descrizione:
