@@ -408,3 +408,6 @@ p { margin: 0 0 1em; }
 body.lb-open { overflow: hidden; }
 body.lb-open .float-wa { display: none; }
 @media (max-width: 600px) { .lb-btn { width: 40px; height: 40px; background: rgba(0,0,0,.35); } .lightbox { padding: 3.5rem .25rem; } }
+
+/* Icone della composizione in oro champagne (le icone dei servizi restano azzurre) */
+.compo .am-ic { background: linear-gradient(135deg, #fbf3e6 0%, #f6e6cc 100%); color: #a8783f; }
