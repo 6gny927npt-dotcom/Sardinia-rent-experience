@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#app">Vai al contenuto</a>
+  <a class="skip" href="#app" data-en="Skip to content">Vai al contenuto</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -26,15 +26,19 @@
         <img src="img/logo-192.png" alt="" width="56" height="56">
         <span><small>Sardinia Rent</small>Experience</span>
       </a>
-      <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Apri menu">
+      <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Apri menu" data-en-label="Open menu">
         <span></span><span></span><span></span>
       </button>
-      <nav id="nav" class="nav" aria-label="Navigazione principale">
-        <a href="#home">Strutture</a>
-        <a href="#escursioni">Esperienze</a>
-        <a href="#chi-siamo">Chi siamo</a>
-        <a href="#lavora-con-noi">Lavora con noi</a>
-        <a href="#contatti" class="btn btn-primary">Contatti</a>
+      <div class="lang-switch" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-label="Italiano">IT</button>
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+      </div>
+      <nav id="nav" class="nav" aria-label="Navigazione principale" data-en-label="Main navigation">
+        <a href="#home" data-en="Homes">Strutture</a>
+        <a href="#escursioni" data-en="Experiences">Esperienze</a>
+        <a href="#chi-siamo" data-en="About us">Chi siamo</a>
+        <a href="#lavora-con-noi" data-en="Work with us">Lavora con noi</a>
+        <a href="#contatti" class="btn btn-primary" data-en="Contact">Contatti</a>
       </nav>
     </div>
   </header>
@@ -46,24 +50,25 @@
       <div>
         <img class="footer-logo" src="img/logo-320.png" alt="Logo Sardinia Rent Experience" width="110" height="110" loading="lazy">
         <strong>Sardinia Rent Experience</strong>
-        <p>I tuoi compagni di viaggio alla scoperta dell'isola.<br>Case vacanza nel Nord-Est della Sardegna.</p>
+        <p data-en="Your travel companions to discover the island.&lt;br&gt;Holiday homes in north-east Sardinia.">I tuoi compagni di viaggio alla scoperta dell'isola.<br>Case vacanza nel Nord-Est della Sardegna.</p>
       </div>
       <div>
-        <strong>Contatti</strong>
+        <strong data-en="Contact">Contatti</strong>
         <p><a id="footer-tel" href="#"></a><br><a id="footer-email" href="#"></a><br><a id="footer-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><br><span id="footer-addr"></span></p>
       </div>
       <div>
-        <strong>Esplora</strong>
-        <p><a href="#home">Strutture</a> · <a href="#escursioni">Esperienze</a> · <a href="#chi-siamo">Chi siamo</a> · <a href="#lavora-con-noi">Lavora con noi</a> · <a href="#contatti">Contatti</a></p>
+        <strong data-en="Explore">Esplora</strong>
+        <p><a href="#home" data-en="Homes">Strutture</a> · <a href="#escursioni" data-en="Experiences">Esperienze</a> · <a href="#chi-siamo" data-en="About us">Chi siamo</a> · <a href="#lavora-con-noi" data-en="Work with us">Lavora con noi</a> · <a href="#contatti" data-en="Contact">Contatti</a></p>
         <p><a id="footer-ig" href="#" target="_blank" rel="noopener">Instagram</a> · <a id="footer-fb" href="#" target="_blank" rel="noopener">Facebook</a></p>
       </div>
     </div>
-    <div class="container copy">© 2021–<span id="year"></span> Sardinia Rent Experience. Tutti i diritti riservati.</div>
+    <div class="container copy">© 2021–<span id="year"></span> Sardinia Rent Experience. <span data-en="All rights reserved.">Tutti i diritti riservati.</span></div>
   </footer>
 
-  <a id="float-wa" class="float-wa" href="#" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"></a>
+  <a id="float-wa" class="float-wa" href="#" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp" data-en-label="Message us on WhatsApp"></a>
 
   <script src="js/data.js"></script>
+  <script src="js/data-en.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -4,15 +4,29 @@
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const app = $("#app");
 
+  /* ---------- Lingua (IT / EN) ---------- */
+  let LANG = (() => {
+    try { const v = localStorage.getItem("lang"); if (v === "it" || v === "en") return v; } catch (e) { /* storage non disponibile */ }
+    return /^it/i.test(navigator.language || "it") ? "it" : "en";
+  })();
+  const t = (it, en) => (LANG === "en" ? en : it);
+  /* Testi delle case, dei noleggi e delle destinazioni nella lingua scelta (vedi data-en.js) */
+  const S = (s) => (LANG === "en" && EN.strutture[s.slug] ? { ...s, ...EN.strutture[s.slug] } : s);
+  const N = (x) => (LANG === "en" && EN.noleggi[x.id] ? { ...x, ...EN.noleggi[x.id] } : x);
+  const E = (x, i) => (LANG === "en" && EN.escursioni[i] ? { ...x, ...EN.escursioni[i] } : x);
+  const site = (k) => (LANG === "en" && EN.site[k]) || SITE[k];
+  const ospitiTxt = (n) => plural(n, t("ospite", "guest"), t("ospiti", "guests"));
+  const nottiTxt = (n) => plural(n, t("notte", "night"), t("notti", "nights"));
+
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const wa = (testo) => `https://wa.me/${SITE.whatsappNumero}` + (testo ? `?text=${encodeURIComponent(testo)}` : "");
-  const waCasa = (s) => wa(`Ciao! Vorrei informazioni su ${s.nome} a ${s.localita}.`);
+  const waCasa = (s) => wa(t(`Ciao! Vorrei informazioni su ${s.nome} a ${s.localita}.`, `Hi! I'd like some information about ${s.nome} in ${s.localita}.`));
   /* Testo con paragrafi (riga vuota) e **grassetto** */
   const testo = (str) => str.split(/\n\n+/).map((p) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`).join("");
-  const fotoAlt = (s) => s.foto.map((src, i) => ({ src, alt: `${s.nome} — foto ${i + 1} di ${s.foto.length}` }));
+  const fotoAlt = (s) => s.foto.map((src, i) => ({ src, alt: `${s.nome} — ${t("foto", "photo")} ${i + 1} ${t("di", "of")} ${s.foto.length}` }));
   const prenotaBtn = (s, cls = "") => s.prenota
-    ? `<a class="btn btn-primary ${cls}" href="${s.prenota}" target="_blank" rel="noopener">Prenota</a>`
-    : `<a class="btn btn-primary ${cls}" href="${waCasa(s)}" target="_blank" rel="noopener">Disponibilità</a>`;
+    ? `<a class="btn btn-primary ${cls}" href="${s.prenota}" target="_blank" rel="noopener">${t("Prenota", "Book")}</a>`
+    : `<a class="btn btn-primary ${cls}" href="${waCasa(s)}" target="_blank" rel="noopener">${t("Disponibilità", "Availability")}</a>`;
 
   /* ---------- Componenti ---------- */
 
@@ -27,8 +41,8 @@
           </figure>`).join("")}
       </div>
       ${imgs.length > 1 ? `
-        <button class="car-btn prev" data-prev aria-label="Foto precedente">‹</button>
-        <button class="car-btn next" data-next aria-label="Foto successiva">›</button>
+        <button class="car-btn prev" data-prev aria-label="${t("Foto precedente", "Previous photo")}">‹</button>
+        <button class="car-btn next" data-next aria-label="${t("Foto successiva", "Next photo")}">›</button>
         ${imgs.length > 8
           ? `<div class="car-count"><span data-current>1</span> / ${imgs.length}</div>`
           : `<div class="car-dots">${imgs.map((_, i) => `<span class="${i === 0 ? "on" : ""}"></span>`).join("")}</div>`}` : ""}
@@ -36,21 +50,24 @@
 
   const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41A11.8 11.8 0 0 0 12.05 0Zm0 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.9c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.23-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35Z"/></svg>`;
 
-  const card = (s) => `
+  const card = (s0) => {
+    const s = S(s0);
+    return `
     <article class="card" data-slug="${s.slug}">
-      ${carousel(s.anteprima ? s.anteprima.map((src, i) => ({ src, alt: `${s.nome} — foto ${i + 1}` })) : fotoAlt(s).slice(0, 4), "card-media")}
+      ${carousel(s.anteprima ? s.anteprima.map((src, i) => ({ src, alt: `${s.nome} — ${t("foto", "photo")} ${i + 1}` })) : fotoAlt(s).slice(0, 4), "card-media")}
       <span class="badge">${s.localita}</span>
       <div class="card-body">
         <h3><a href="#casa-${s.slug}">${s.nome}</a></h3>
-        <p class="meta">${s.localita} · fino a ${plural(s.ospiti, "ospite", "ospiti")}</p>
+        <p class="meta">${s.localita} · ${t("fino a", "up to")} ${ospitiTxt(s.ospiti)}</p>
         <p>${s.breve}</p>
         <div class="card-actions">
-          <a class="btn btn-ghost" href="#casa-${s.slug}">Dettagli</a>
+          <a class="btn btn-ghost" href="#casa-${s.slug}">${t("Dettagli", "Details")}</a>
           ${prenotaBtn(s)}
-          <a class="btn-wa" href="${waCasa(s)}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp per ${s.nome}">${waIcon}</a>
+          <a class="btn-wa" href="${waCasa(s)}" target="_blank" rel="noopener" aria-label="${t("Scrivici su WhatsApp per", "Message us on WhatsApp about")} ${s.nome}">${waIcon}</a>
         </div>
       </div>
     </article>`;
+  };
 
   const pageHead = (kicker, title, text = "") => `
     <header class="page-head">
@@ -75,122 +92,123 @@
 
   const pages = {
     home() {
-      document.title = `${SITE.nome} — Case vacanza in Sardegna`;
+      document.title = `${SITE.nome} — ${t("Case vacanza in Sardegna", "Holiday homes in Sardinia")}`;
       return `
       <section class="hero">
         <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
         <div class="hero-inner">
           <img class="hero-logo fade-up" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="150" height="150">
-          <p class="kicker light fade-up">${SITE.motto}</p>
+          <p class="kicker light fade-up">${site("motto")}</p>
           <h1 class="fade-up d1">Sardinia Rent<br><span class="gold">Experience</span></h1>
-          <p class="lead fade-up d2">${SITE.intro}</p>
+          <p class="lead fade-up d2">${site("intro")}</p>
           <form class="hero-search fade-up d3" data-hero-search>
-            ${LOCALITA.length > 1 ? `<label>Località
+            ${LOCALITA.length > 1 ? `<label>${t("Località", "Location")}
               <select name="loc">
-                <option value="tutte">Tutte le località</option>
+                <option value="tutte">${t("Tutte le località", "All locations")}</option>
                 ${LOCALITA.map((l) => `<option value="${slugLoc(l)}">${l}</option>`).join("")}
               </select>
             </label>` : ""}
-            <label>Ospiti
+            <label>${t("Ospiti", "Guests")}
               <select name="ospiti">
-                <option value="0">Qualsiasi</option>
+                <option value="0">${t("Qualsiasi", "Any")}</option>
                 ${[2, 4, 6, 8].map((n) => `<option value="${n}">${n}+</option>`).join("")}
               </select>
             </label>
-            <button class="btn btn-primary" type="submit">Cerca la tua casa</button>
+            <button class="btn btn-primary" type="submit">${t("Cerca la tua casa", "Find your home")}</button>
           </form>
         </div>
         <svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 Q360,0 720,100 T1440,100 L1440,200 L0,200 Z" fill="#f8fafb"/></svg>
       </section>
 
-      <section class="container features" aria-label="I nostri punti di forza">
-        ${PUNTI_FORZA.map(([ic, t, d]) => `<div class="feature"><span class="feature-ic" aria-hidden="true">${ICONE[ic] || ""}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join("")}
+      <section class="container features" aria-label="${t("I nostri punti di forza", "Why choose us")}">
+        ${PUNTI_FORZA.map(([ic, tit, d], i) => { const [tt, dd] = LANG === "en" && EN.puntiForza[i] ? EN.puntiForza[i] : [tit, d]; return `<div class="feature"><span class="feature-ic" aria-hidden="true">${ICONE[ic] || ""}</span><div><h3>${tt}</h3><p>${dd}</p></div></div>`; }).join("")}
       </section>
 
       <section class="container section" id="strutture">
         <div class="section-head">
           <div>
-            <h2>Le nostre strutture</h2>
+            <h2>${t("Le nostre strutture", "Our homes")}</h2>
           </div>
-          <div class="filters" role="group" aria-label="Filtra le strutture">
-            ${FILTRI.map(([k, l], i) => `<button class="chip${i === 0 ? " on" : ""}" data-filter="${k}">${l}</button>`).join("")}
-            <label class="guests">Ospiti
+          <div class="filters" role="group" aria-label="${t("Filtra le strutture", "Filter homes")}">
+            ${FILTRI.map(([k, l], i) => `<button class="chip${i === 0 ? " on" : ""}" data-filter="${k}">${(LANG === "en" && EN.filtri[k]) || l}</button>`).join("")}
+            <label class="guests">${t("Ospiti", "Guests")}
               <select data-guests>
-                <option value="0">Qualsiasi</option>
+                <option value="0">${t("Qualsiasi", "Any")}</option>
                 ${[2, 4, 6, 8].map((n) => `<option value="${n}">${n}+</option>`).join("")}
               </select>
             </label>
           </div>
         </div>
         <div class="grid">${STRUTTURE.map(card).join("")}</div>
-        <p class="empty" hidden>Nessuna struttura corrisponde ai filtri scelti.</p>
+        <p class="empty" hidden>${t("Nessuna struttura corrisponde ai filtri scelti.", "No homes match the selected filters.")}</p>
       </section>
 
       <section class="band">
         <div class="container band-inner">
           <div>
-            <p class="kicker light">Esperienze</p>
-            <h2>Il mare visto dal mare</h2>
-            <p>Noleggio gommoni con o senza skipper verso Maddalena, Tavolara e Orosei, e kayak per esplorare le calette vicino casa.</p>
+            <p class="kicker light">${t("Esperienze", "Experiences")}</p>
+            <h2>${t("Il mare visto dal mare", "The sea, seen from the sea")}</h2>
+            <p>${t("Noleggio gommoni con o senza skipper verso Maddalena, Tavolara e Orosei, e kayak per esplorare le calette vicino casa.", "Boat rental with or without skipper to Maddalena, Tavolara and Orosei, and kayaks to explore the coves near your home.")}</p>
           </div>
-          <a class="btn btn-light btn-lg" href="#escursioni">Scopri le esperienze</a>
+          <a class="btn btn-light btn-lg" href="#escursioni">${t("Scopri le esperienze", "Discover our experiences")}</a>
         </div>
       </section>`;
     },
 
     struttura(slug) {
-      const s = STRUTTURE.find((x) => x.slug === slug);
-      if (!s) return pages.notFound();
+      const s0 = STRUTTURE.find((x) => x.slug === slug);
+      if (!s0) return pages.notFound();
+      const s = S(s0);
       document.title = `${s.nome} — ${SITE.nome}`;
-      const altre = STRUTTURE.filter((x) => x !== s && x.localita === s.localita).concat(STRUTTURE.filter((x) => x.localita !== s.localita)).slice(0, 3);
+      const altre = STRUTTURE.filter((x) => x !== s0 && x.localita === s.localita).concat(STRUTTURE.filter((x) => x.localita !== s.localita)).slice(0, 3);
       return `
       <div class="container section">
-        <a class="back" href="#home">← Tutte le strutture</a>
+        <a class="back" href="#home">← ${t("Tutte le strutture", "All homes")}</a>
         <div class="detail">
           <div class="detail-main">
             ${carousel(fotoAlt(s), "detail-media")}
-            ${s.foto.length > 1 ? `<div class="thumbs">${s.foto.map((src, i) => `<button data-goto="${i}"${i === 0 ? ' class="on"' : ""} aria-label="Mostra foto ${i + 1}"><img src="${src}" alt="" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"></button>`).join("")}</div>` : ""}
+            ${s.foto.length > 1 ? `<div class="thumbs">${s.foto.map((src, i) => `<button data-goto="${i}"${i === 0 ? ' class="on"' : ""} aria-label="${t("Mostra foto", "Show photo")} ${i + 1}"><img src="${src}" alt="" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"></button>`).join("")}</div>` : ""}
             <p class="kicker">${s.localita}</p>
             <h1>${s.nome}</h1>
             <p class="lead">${s.breve}</p>
             <div class="prose">${testo(s.descrizione)}</div>
-            <h2>Servizi e comfort</h2>
+            <h2>${t("Servizi e comfort", "Amenities")}</h2>
             <ul class="services">
               ${s.servizi.map((v) => `<li>${v}</li>`).join("")}
             </ul>
           </div>
           <aside class="booking">
             <div class="booking-box">
-              <p class="booking-facts"><span>Fino a ${plural(s.ospiti, "ospite", "ospiti")}</span><span>${s.localita}</span></p>
+              <p class="booking-facts"><span>${t("Fino a", "Up to")} ${ospitiTxt(s.ospiti)}</span><span>${s.localita}</span></p>
               <div class="book-form" data-book="${s.slug}">
                 <div class="book-dates">
-                  <label>Arrivo<input type="date" name="arrivo"></label>
-                  <label>Partenza<input type="date" name="partenza"></label>
+                  <label>${t("Arrivo", "Check-in")}<input type="date" name="arrivo"></label>
+                  <label>${t("Partenza", "Check-out")}<input type="date" name="partenza"></label>
                 </div>
-                <label>Ospiti
-                  <select name="ospiti">${Array.from({ length: s.ospiti }, (_, i) => `<option value="${i + 1}"${i + 1 === Math.min(2, s.ospiti) ? " selected" : ""}>${plural(i + 1, "ospite", "ospiti")}</option>`).join("")}</select>
+                <label>${t("Ospiti", "Guests")}
+                  <select name="ospiti">${Array.from({ length: s.ospiti }, (_, i) => `<option value="${i + 1}"${i + 1 === Math.min(2, s.ospiti) ? " selected" : ""}>${ospitiTxt(i + 1)}</option>`).join("")}</select>
                 </label>
                 <p class="book-msg" aria-live="polite"></p>
               </div>
-              <a class="btn btn-wa-full btn-block btn-lg" data-book-wa href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} Invia su WhatsApp</a>
-              <a class="btn btn-ghost btn-block" data-book-mail href="mailto:${SITE.email}">Invia per email</a>
-              <a class="btn btn-ghost btn-block" href="tel:${SITE.telefono.replace(/\s/g, "")}">Chiama ${SITE.telefono}</a>
-              ${s.prenota ? `<a class="btn btn-primary btn-block" href="${s.prenota}" target="_blank" rel="noopener">Prenota online su Octorate</a>` : ""}
-              <p class="small">${s.prenota ? "Prenotazione sicura tramite Octorate. " : ""}Rispondiamo tutti i giorni, ${SITE.orari.split(", ")[1]}.</p>
+              <a class="btn btn-wa-full btn-block btn-lg" data-book-wa href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} ${t("Invia su WhatsApp", "Send on WhatsApp")}</a>
+              <a class="btn btn-ghost btn-block" data-book-mail href="mailto:${SITE.email}">${t("Invia per email", "Send by email")}</a>
+              <a class="btn btn-ghost btn-block" href="tel:${SITE.telefono.replace(/\s/g, "")}">${t("Chiama", "Call")} ${SITE.telefono}</a>
+              ${s.prenota ? `<a class="btn btn-primary btn-block" href="${s.prenota}" target="_blank" rel="noopener">${t("Prenota online su Octorate", "Book online with Octorate")}</a>` : ""}
+              <p class="small">${s.prenota ? t("Prenotazione sicura tramite Octorate. ", "Secure booking via Octorate. ") : ""}${t("Rispondiamo tutti i giorni", "We reply every day")}, ${SITE.orari.split(", ")[1]}.</p>
             </div>
           </aside>
         </div>
-        <h2 class="more-title">Potrebbero piacerti anche</h2>
+        <h2 class="more-title">${t("Potrebbero piacerti anche", "You might also like")}</h2>
         <div class="grid">${altre.map(card).join("")}</div>
       </div>`;
     },
 
     escursioni() {
-      document.title = `Esperienze in mare — ${SITE.nome}`;
-      const noleggio = (n, i) => `
+      document.title = `${t("Esperienze in mare", "Sea experiences")} — ${SITE.nome}`;
+      const noleggio = (n0, i) => { const n = N(n0); return `
         <section class="rental${i % 2 ? " flip" : ""}${n.volantino ? "" : " no-flyer"}" id="noleggio-${n.id}">
-          ${n.volantino ? `<a class="rental-flyer" href="${n.volantino}" target="_blank" rel="noopener" aria-label="Apri il volantino: ${n.nome}">
-            <img src="${n.volantino}" alt="Volantino ${n.nome} — Sardinia Rent Experience" loading="lazy">
+          ${n.volantino ? `<a class="rental-flyer" href="${n.volantino}" target="_blank" rel="noopener" aria-label="${t("Apri il volantino", "Open the flyer")}: ${n.nome}">
+            <img src="${n.volantino}" alt="${t("Volantino", "Flyer")} ${n.nome} — Sardinia Rent Experience" loading="lazy">
           </a>` : ""}
           <div class="rental-body">
             <p class="kicker">${n.kicker}</p>
@@ -198,45 +216,45 @@
             <p class="rental-motto">${n.motto}</p>
             <p>${n.testo}</p>
             <ul class="services">${n.punti.map((p) => `<li>${p}</li>`).join("")}</ul>
-            ${n.dove ? `<p class="rental-where"><strong>Dove:</strong> ${n.dove}</p>` : ""}
+            ${n.dove ? `<p class="rental-where"><strong>${t("Dove", "Where")}:</strong> ${n.dove}</p>` : ""}
             <a class="btn btn-wa-full btn-lg" href="${wa(n.whatsapp)}" target="_blank" rel="noopener">${waIcon} ${n.bottone}</a>
           </div>
-        </section>`;
+        </section>`; };
       return `
       <div class="container section">
-        ${pageHead("Esperienze", "Il mare della Sardegna, in gommone o in kayak",
-          "Due modi per vivere la costa: scegli la tua avventura e ti aiutiamo noi a organizzarla.")}
+        ${pageHead(t("Esperienze", "Experiences"), t("Il mare della Sardegna, in gommone o in kayak", "The Sardinian sea, by boat or by kayak"),
+          t("Due modi per vivere la costa: scegli la tua avventura e ti aiutiamo noi a organizzarla.", "Two ways to enjoy the coast: choose your adventure and we'll help you organise it."))}
         <div class="exp-choice">
           <a class="exp-card" href="#escursioni" data-jump="noleggio-gommoni">
             <span class="exp-ic" aria-hidden="true">${ICONE.barca}</span>
-            <span class="kicker">Con o senza skipper</span>
-            <h2>In gommone</h2>
-            <p>Una giornata in mare verso Maddalena, Tavolara e Orosei, guidando tu o con il nostro skipper.</p>
-            <span class="exp-go">Scopri il gommone e le destinazioni <span aria-hidden="true">↓</span></span>
+            <span class="kicker">${t("Con o senza skipper", "With or without skipper")}</span>
+            <h2>${t("In gommone", "By boat")}</h2>
+            <p>${t("Una giornata in mare verso Maddalena, Tavolara e Orosei, guidando tu o con il nostro skipper.", "A day at sea to Maddalena, Tavolara and Orosei, driving the boat yourself or with our skipper.")}</p>
+            <span class="exp-go">${t("Scopri il gommone e le destinazioni", "Discover the boat and destinations")} <span aria-hidden="true">↓</span></span>
           </a>
           <a class="exp-card" href="#escursioni" data-jump="noleggio-kayak">
             <span class="exp-ic" aria-hidden="true">${ICONE.kayak}</span>
-            <span class="kicker">Esplora in tranquillità</span>
-            <h2>In kayak</h2>
-            <p>Kayak biposto per scoprire calette e acque trasparenti, con consegna in spiaggia o alla tua casa.</p>
-            <span class="exp-go">Scopri il kayak <span aria-hidden="true">↓</span></span>
+            <span class="kicker">${t("Esplora in tranquillità", "Explore at your own pace")}</span>
+            <h2>${t("In kayak", "By kayak")}</h2>
+            <p>${t("Kayak biposto per scoprire calette e acque trasparenti, con consegna in spiaggia o alla tua casa.", "Two-seater kayak to discover coves and crystal-clear waters, delivered to the beach or to your home.")}</p>
+            <span class="exp-go">${t("Scopri il kayak", "Discover the kayak")} <span aria-hidden="true">↓</span></span>
           </a>
         </div>
         ${noleggio(NOLEGGI[0], 0)}
         <section id="destinazioni" class="dest">
-          <p class="kicker">In gommone</p>
-          <h2>Le destinazioni</h2>
-          <p class="dest-lead">Tre itinerari tra le acque più belle della Sardegna: scegli quello che preferisci e scrivici per disponibilità e prezzi.</p>
+          <p class="kicker">${t("In gommone", "By boat")}</p>
+          <h2>${t("Le destinazioni", "Destinations")}</h2>
+          <p class="dest-lead">${t("Tre itinerari tra le acque più belle della Sardegna: scegli quello che preferisci e scrivici per disponibilità e prezzi.", "Three routes through Sardinia's most beautiful waters: pick your favourite and message us for availability and prices.")}</p>
           <div class="tours">
-            ${ESCURSIONI.map((t) => `
+            ${ESCURSIONI.map(E).map((x) => `
               <article class="tour">
-                <img class="tour-img" src="${t.foto}" alt="${t.nome}" loading="lazy" onerror="this.classList.add('img-missing')">
+                <img class="tour-img" src="${x.foto}" alt="${x.nome}" loading="lazy" onerror="this.classList.add('img-missing')">
                 <div class="tour-body">
-                  <h3>${t.nome}</h3>
-                  <p>${t.descrizione}</p>
+                  <h3>${x.nome}</h3>
+                  <p>${x.descrizione}</p>
                   <div class="tour-foot">
-                    <span class="muted">${t.orari ? "Orari " + t.orari : "Con o senza skipper"}</span>
-                    <a class="btn btn-wa-full" href="${wa(`Ciao! Vorrei informazioni sull'escursione: ${t.nome}.`)}" target="_blank" rel="noopener">${waIcon} Richiedi info</a>
+                    <span class="muted">${x.orari ? t("Orari ", "Times ") + x.orari : t("Con o senza skipper", "With or without skipper")}</span>
+                    <a class="btn btn-wa-full" href="${wa(t(`Ciao! Vorrei informazioni sull'escursione: ${x.nome}.`, `Hi! I'd like some information about the excursion: ${x.nome}.`))}" target="_blank" rel="noopener">${waIcon} ${t("Richiedi info", "Ask for info")}</a>
                   </div>
                 </div>
               </article>`).join("")}
@@ -247,25 +265,31 @@
     },
 
     "chi-siamo"() {
-      document.title = `Chi siamo — ${SITE.nome}`;
+      document.title = `${t("Chi siamo", "About us")} — ${SITE.nome}`;
       return `
       <div class="container narrow section">
         <img class="page-logo" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="160" height="160">
-        ${pageHead("Chi siamo", "Ospitalità autentica, nel cuore della Sardegna",
-          `Dal ${SITE.annoFondazione}, Sardinia Rent Experience nasce dalla passione per il mare, la natura e l'ospitalità autentica. Selezioniamo strutture curate nei dettagli, per garantire ai nostri ospiti comfort, privacy e un contatto diretto con la bellezza della Sardegna.`)}
-        <h2>La nostra filosofia</h2>
-        <p>Crediamo in un turismo attento e rispettoso del territorio: ogni casa è scelta per la sua posizione, per la qualità degli spazi e per l'atmosfera che sa trasmettere.</p>
-        <p>Accompagniamo i nostri ospiti dalla richiesta di informazioni al rientro a casa, offrendo consigli su spiagge, ristoranti, escursioni e piccole esperienze locali.</p>
+        ${pageHead(t("Chi siamo", "About us"), t("Ospitalità autentica, nel cuore della Sardegna", "Authentic hospitality, in the heart of Sardinia"),
+          t(`Dal ${SITE.annoFondazione}, Sardinia Rent Experience nasce dalla passione per il mare, la natura e l'ospitalità autentica. Selezioniamo strutture curate nei dettagli, per garantire ai nostri ospiti comfort, privacy e un contatto diretto con la bellezza della Sardegna.`,
+            `Since ${SITE.annoFondazione}, Sardinia Rent Experience has grown out of a passion for the sea, nature and authentic hospitality. We hand-pick homes cared for in every detail, to give our guests comfort, privacy and a direct connection with the beauty of Sardinia.`))}
+        <h2>${t("La nostra filosofia", "Our philosophy")}</h2>
+        <p>${t("Crediamo in un turismo attento e rispettoso del territorio: ogni casa è scelta per la sua posizione, per la qualità degli spazi e per l'atmosfera che sa trasmettere.", "We believe in thoughtful tourism that respects the land: every home is chosen for its location, the quality of its spaces and the atmosphere it conveys.")}</p>
+        <p>${t("Accompagniamo i nostri ospiti dalla richiesta di informazioni al rientro a casa, offrendo consigli su spiagge, ristoranti, escursioni e piccole esperienze locali.", "We look after our guests from their first enquiry until they head home, with tips on beaches, restaurants, excursions and small local experiences.")}</p>
         <div class="why boxed">
-          ${[
+          ${(LANG === "en" ? [
+            ["Careful selection", "Homes chosen with care"],
+            ["Dedicated support", "Before and during your stay"],
+            ["Local knowledge", "First-hand experience of the area"],
+            ["Personal tips", "Beaches, restaurants and activities"],
+          ] : [
             ["Selezione curata", "Strutture selezionate con attenzione"],
             ["Assistenza dedicata", "Prima e durante il soggiorno"],
             ["Conoscenza locale", "Esperienza diretta del territorio"],
             ["Consigli personalizzati", "Spiagge, ristoranti e attività"],
-          ].map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
+          ]).map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
         </div>
         ${SITE.mostraRecensioni ? `
-          <h2>Cosa dicono i nostri ospiti</h2>
+          <h2>${t("Cosa dicono i nostri ospiti", "What our guests say")}</h2>
           <div class="reviews">
             ${RECENSIONI.map((r) => `<blockquote><p>“${r.testo}”</p><footer>${r.autore}${r.provenienza ? " · " + r.provenienza : ""}${r.struttura ? " · " + r.struttura : ""}</footer></blockquote>`).join("")}
           </div>` : ""}
@@ -273,19 +297,19 @@
     },
 
     contatti() {
-      document.title = `Contatti — ${SITE.nome}`;
+      document.title = `${t("Contatti", "Contact")} — ${SITE.nome}`;
       return `
       <div class="container narrow section">
-        ${pageHead("Contatti", "Parliamo della tua vacanza",
-          "Scrivici per informazioni, disponibilità o richieste personalizzate. Saremo felici di aiutarti a organizzare la tua prossima esperienza in Sardegna.")}
+        ${pageHead(t("Contatti", "Contact"), t("Parliamo della tua vacanza", "Let's talk about your holiday"),
+          t("Scrivici per informazioni, disponibilità o richieste personalizzate. Saremo felici di aiutarti a organizzare la tua prossima esperienza in Sardegna.", "Write to us for information, availability or special requests. We'll be happy to help you plan your next experience in Sardinia."))}
         <div class="contact-cards">
           <a class="contact-card" href="${wa()}" target="_blank" rel="noopener">
             <span class="cc-ic wa">${waIcon}</span>
-            <strong>WhatsApp</strong><span>${SITE.telefono}<br>Il modo più veloce per contattarci.</span>
+            <strong>WhatsApp</strong><span>${SITE.telefono}<br>${t("Il modo più veloce per contattarci.", "The fastest way to reach us.")}</span>
           </a>
           <a class="contact-card" href="tel:${SITE.telefono.replace(/\s/g, "")}">
             <span class="cc-ic">☎</span>
-            <strong>Telefono</strong><span>${SITE.telefono}<br>${SITE.orari}</span>
+            <strong>${t("Telefono", "Phone")}</strong><span>${SITE.telefono}<br>${site("orari")}</span>
           </a>
           <a class="contact-card" href="mailto:${SITE.email}">
             <span class="cc-ic">✉</span>
@@ -293,84 +317,89 @@
           </a>
           <a class="contact-card" href="${SITE.mappa}" target="_blank" rel="noopener">
             <span class="cc-ic">⌖</span>
-            <strong>Dove siamo</strong><span>${SITE.indirizzo}</span>
+            <strong>${t("Dove siamo", "Where we are")}</strong><span>${SITE.indirizzo}</span>
           </a>
         </div>
-        <p class="social">Seguici su <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a> e <a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a></p>
-        <h2>Oppure compila il form</h2>
+        <p class="social">${t("Seguici su", "Follow us on")} <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a> ${t("e", "and")} <a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a></p>
+        <h2>${t("Oppure compila il form", "Or fill in the form")}</h2>
         <form class="form" data-form="contatti" novalidate>
           <div class="row2">
-            <label>Nome *<input name="nome" required autocomplete="name"></label>
+            <label>${t("Nome", "Name")} *<input name="nome" required autocomplete="name"></label>
             <label>Email *<input name="email" type="email" required autocomplete="email"></label>
           </div>
           <div class="row2">
-            <label>Telefono<input name="telefono" type="tel" autocomplete="tel"></label>
-            <label>Struttura di interesse
-              <select name="struttura"><option value="">Nessuna in particolare</option>
+            <label>${t("Telefono", "Phone")}<input name="telefono" type="tel" autocomplete="tel"></label>
+            <label>${t("Struttura di interesse", "Home you're interested in")}
+              <select name="struttura"><option value="">${t("Nessuna in particolare", "None in particular")}</option>
                 ${STRUTTURE.map((s) => `<option>${s.nome}</option>`).join("")}</select></label>
           </div>
           <div class="row2">
-            <label>Arrivo<input name="arrivo" type="date"></label>
-            <label>Partenza<input name="partenza" type="date"></label>
+            <label>${t("Arrivo", "Check-in")}<input name="arrivo" type="date"></label>
+            <label>${t("Partenza", "Check-out")}<input name="partenza" type="date"></label>
           </div>
-          <label>Messaggio *<textarea name="messaggio" rows="5" required></textarea></label>
-          <label class="check"><input type="checkbox" name="privacy" required> Acconsento al trattamento dei miei dati personali secondo la normativa sulla privacy (GDPR) *</label>
-          <button class="btn btn-primary btn-lg" type="submit">Invia messaggio</button>
+          <label>${t("Messaggio", "Message")} *<textarea name="messaggio" rows="5" required></textarea></label>
+          <label class="check"><input type="checkbox" name="privacy" required> ${t("Acconsento al trattamento dei miei dati personali secondo la normativa sulla privacy (GDPR)", "I consent to the processing of my personal data in accordance with privacy law (GDPR)")} *</label>
+          <button class="btn btn-primary btn-lg" type="submit">${t("Invia messaggio", "Send message")}</button>
           <p class="form-msg" role="status" hidden></p>
         </form>
       </div>`;
     },
 
     "lavora-con-noi"() {
-      document.title = `Lavora con noi — ${SITE.nome}`;
+      document.title = `${t("Lavora con noi", "Work with us")} — ${SITE.nome}`;
       return `
       <div class="container narrow section">
-        ${pageHead("Proprietari", "Affidaci la tua casa",
-          "Sei proprietario di una casa in Sardegna? Entra a far parte del nostro network di strutture selezionate.")}
+        ${pageHead(t("Proprietari", "Owners"), t("Affidaci la tua casa", "Entrust us with your home"),
+          t("Sei proprietario di una casa in Sardegna? Entra a far parte del nostro network di strutture selezionate.", "Do you own a home in Sardinia? Join our network of hand-picked holiday homes."))}
         <div class="why boxed">
-          ${[
+          ${(LANG === "en" ? [
+            ["Guaranteed visibility", "Promotion on all our channels"],
+            ["Professional management", "We take care of everything"],
+            ["Selected guests", "Considerate, respectful guests"],
+            ["Property protection", "Regular checks and ongoing support"],
+          ] : [
             ["Visibilità garantita", "Promozione su tutti i nostri canali"],
             ["Gestione professionale", "Ci occupiamo di tutto noi"],
             ["Clientela selezionata", "Ospiti attenti e rispettosi"],
             ["Tutela della proprietà", "Controlli e assistenza continua"],
-          ].map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
+          ]).map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
         </div>
-        <h2>Raccontaci la tua proprietà</h2>
-        <p class="muted">Ti ricontatteremo entro 48 ore per valutarla insieme.</p>
+        <h2>${t("Raccontaci la tua proprietà", "Tell us about your property")}</h2>
+        <p class="muted">${t("Ti ricontatteremo entro 48 ore per valutarla insieme.", "We'll get back to you within 48 hours to assess it together.")}</p>
         <form class="form" data-form="lavora" novalidate>
           <div class="row2">
-            <label>Nome *<input name="nome" required autocomplete="given-name"></label>
-            <label>Cognome *<input name="cognome" required autocomplete="family-name"></label>
+            <label>${t("Nome", "First name")} *<input name="nome" required autocomplete="given-name"></label>
+            <label>${t("Cognome", "Last name")} *<input name="cognome" required autocomplete="family-name"></label>
           </div>
           <div class="row2">
             <label>Email *<input name="email" type="email" required autocomplete="email"></label>
-            <label>Telefono *<input name="telefono" type="tel" required autocomplete="tel"></label>
+            <label>${t("Telefono", "Phone")} *<input name="telefono" type="tel" required autocomplete="tel"></label>
           </div>
           <div class="row2">
-            <label>Località *<input name="localita" required placeholder="es. Orosei, Budoni, San Teodoro"></label>
-            <label>Tipologia
-              <select name="tipologia"><option>Villa</option><option>Villetta</option><option>Appartamento</option><option>Casa indipendente</option></select></label>
+            <label>${t("Località", "Location")} *<input name="localita" required placeholder="${t("es. Orosei, Budoni, San Teodoro", "e.g. Orosei, Budoni, San Teodoro")}"></label>
+            <label>${t("Tipologia", "Property type")}
+              <select name="tipologia">${(LANG === "en" ? ["Villa", "Small villa", "Apartment", "Detached house"] : ["Villa", "Villetta", "Appartamento", "Casa indipendente"]).map((v) => `<option>${v}</option>`).join("")}</select></label>
           </div>
           <div class="row2">
-            <label>Posti letto<input name="posti" type="number" min="1" max="20"></label>
-            <label>Distanza dal mare
-              <select name="distanza"><option>Fronte mare</option><option>A piedi (entro 500 m)</option><option>A piedi (500 m – 1 km)</option><option>Raggiungibile in auto (oltre 1 km)</option></select></label>
+            <label>${t("Posti letto", "Beds")}<input name="posti" type="number" min="1" max="20"></label>
+            <label>${t("Distanza dal mare", "Distance from the sea")}
+              <select name="distanza">${(LANG === "en" ? ["Seafront", "Walking distance (within 500 m)", "Walking distance (500 m – 1 km)", "By car (over 1 km)"] : ["Fronte mare", "A piedi (entro 500 m)", "A piedi (500 m – 1 km)", "Raggiungibile in auto (oltre 1 km)"]).map((v) => `<option>${v}</option>`).join("")}</select></label>
           </div>
-          <fieldset><legend>Servizi disponibili</legend>
-            ${["Piscina", "Giardino privato", "Aria condizionata", "Parcheggio privato", "Wi-Fi", "Vista mare"]
+          <fieldset><legend>${t("Servizi disponibili", "Available amenities")}</legend>
+            ${(LANG === "en" ? ["Swimming pool", "Private garden", "Air conditioning", "Private parking", "Wi-Fi", "Sea view"] : ["Piscina", "Giardino privato", "Aria condizionata", "Parcheggio privato", "Wi-Fi", "Vista mare"])
               .map((v) => `<label class="check"><input type="checkbox" name="servizi" value="${v}"> ${v}</label>`).join("")}
           </fieldset>
-          <label>Messaggio aggiuntivo<textarea name="messaggio" rows="4" placeholder="Raccontaci qualcosa in più sulla tua proprietà..."></textarea></label>
-          <label class="check"><input type="checkbox" name="privacy" required> Acconsento al trattamento dei miei dati personali secondo la normativa sulla privacy (GDPR) *</label>
-          <button class="btn btn-primary btn-lg" type="submit">Invia richiesta</button>
+          <label>${t("Messaggio aggiuntivo", "Additional message")}<textarea name="messaggio" rows="4" placeholder="${t("Raccontaci qualcosa in più sulla tua proprietà...", "Tell us a bit more about your property...")}"></textarea></label>
+          <label class="check"><input type="checkbox" name="privacy" required> ${t("Acconsento al trattamento dei miei dati personali secondo la normativa sulla privacy (GDPR)", "I consent to the processing of my personal data in accordance with privacy law (GDPR)")} *</label>
+          <button class="btn btn-primary btn-lg" type="submit">${t("Invia richiesta", "Send request")}</button>
           <p class="form-msg" role="status" hidden></p>
         </form>
       </div>`;
     },
 
     notFound() {
-      document.title = `Pagina non trovata — ${SITE.nome}`;
-      return `<div class="container narrow section">${pageHead("404", "Pagina non trovata")}<a class="btn btn-primary" href="#home">Torna alla home</a></div>`;
+      document.title = `${t("Pagina non trovata", "Page not found")} — ${SITE.nome}`;
+      return `<div class="container narrow section">${pageHead("404", t("Pagina non trovata", "Page not found"))}<a class="btn btn-primary" href="#home">${t("Torna alla home", "Back to home")}</a></div>`;
     },
   };
 
@@ -447,12 +476,12 @@
   function initBooking(root) {
     const box = $("[data-book]", root);
     if (!box) return;
-    const s = STRUTTURE.find((x) => x.slug === box.dataset.book);
+    const s = S(STRUTTURE.find((x) => x.slug === box.dataset.book));
     const arr = $("[name=arrivo]", box), par = $("[name=partenza]", box), osp = $("[name=ospiti]", box), msg = $(".book-msg", box);
     const waBtn = $("[data-book-wa]", root), mailBtn = $("[data-book-mail]", root);
     const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     const giorno = (v) => new Date(v + "T12:00:00");
-    const it = (v) => giorno(v).toLocaleDateString("it-IT");
+    const it = (v) => giorno(v).toLocaleDateString(t("it-IT", "en-GB"));
     const oggi = new Date(); oggi.setHours(12, 0, 0, 0);
     arr.min = iso(oggi);
     const aggiorna = () => {
@@ -462,15 +491,14 @@
         if (par.value && par.value <= arr.value) par.value = "";
       }
       const notti = arr.value && par.value ? Math.round((giorno(par.value) - giorno(arr.value)) / 864e5) : 0;
-      const ospiti = plural(+osp.value, "ospite", "ospiti");
-      msg.textContent = notti > 0 ? `${plural(notti, "notte", "notti")} · ${ospiti}` : "";
-      const righe = [`Ciao! Vorrei prenotare ${s.nome} a ${s.localita}.`];
-      if (arr.value) righe.push(`Arrivo: ${it(arr.value)}`);
-      if (par.value) righe.push(`Partenza: ${it(par.value)}${notti > 0 ? ` (${plural(notti, "notte", "notti")})` : ""}`);
-      righe.push(`Ospiti: ${osp.value}`);
+      msg.textContent = notti > 0 ? `${nottiTxt(notti)} · ${ospitiTxt(+osp.value)}` : "";
+      const righe = [t(`Ciao! Vorrei prenotare ${s.nome} a ${s.localita}.`, `Hi! I'd like to book ${s.nome} in ${s.localita}.`)];
+      if (arr.value) righe.push(`${t("Arrivo", "Check-in")}: ${it(arr.value)}`);
+      if (par.value) righe.push(`${t("Partenza", "Check-out")}: ${it(par.value)}${notti > 0 ? ` (${nottiTxt(notti)})` : ""}`);
+      righe.push(`${t("Ospiti", "Guests")}: ${osp.value}`);
       const testo = righe.join("\n");
       waBtn.href = wa(testo);
-      mailBtn.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Richiesta prenotazione — ${s.nome}`)}&body=${encodeURIComponent(testo + "\n")}`;
+      mailBtn.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`${t("Richiesta prenotazione", "Booking request")} — ${s.nome}`)}&body=${encodeURIComponent(testo + "\n")}`;
     };
     [arr, par, osp].forEach((el) => { el.addEventListener("change", aggiorna); el.addEventListener("input", aggiorna); });
     aggiorna();
@@ -485,7 +513,7 @@
           form.classList.add("touched");
           msg.hidden = false;
           msg.className = "form-msg err";
-          msg.textContent = "Controlla i campi obbligatori evidenziati.";
+          msg.textContent = t("Controlla i campi obbligatori evidenziati.", "Please check the highlighted required fields.");
           $(":invalid", form)?.focus();
           return;
         }
@@ -493,12 +521,12 @@
         const lines = [];
         for (const [k, v] of fd.entries()) if (k !== "privacy" && v) lines.push(`${k}: ${v}`);
         const subject = form.dataset.form === "lavora"
-          ? `Proposta struttura — ${fd.get("localita")}`
-          : `Richiesta informazioni${fd.get("struttura") ? " — " + fd.get("struttura") : ""}`;
+          ? `${t("Proposta struttura", "Property proposal")} — ${fd.get("localita")}`
+          : `${t("Richiesta informazioni", "Information request")}${fd.get("struttura") ? " — " + fd.get("struttura") : ""}`;
         location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
         msg.hidden = false;
         msg.className = "form-msg ok";
-        msg.textContent = "Si sta aprendo il tuo programma di posta con il messaggio già compilato: premi Invia per completare.";
+        msg.textContent = t("Si sta aprendo il tuo programma di posta con il messaggio già compilato: premi Invia per completare.", "Your email app is opening with the message already filled in: press Send to complete.");
       });
     });
   }
@@ -512,6 +540,7 @@
     const html = page.startsWith("casa-") ? pages.struttura(page.slice(5))
       : pages[page] && page !== "struttura" && page !== "notFound" ? pages[page]() : pages.notFound();
     app.innerHTML = html;
+    applicaLingua();
     $$(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${page}`));
     $("#nav").classList.remove("open");
     $(".menu-btn").setAttribute("aria-expanded", "false");
@@ -535,6 +564,29 @@
     const open = $("#nav").classList.toggle("open");
     e.currentTarget.setAttribute("aria-expanded", open);
   });
+
+  /* Testi fissi di index.html: l'italiano è nel codice, l'inglese negli attributi data-en (data-en-label per aria-label) */
+  $$("[data-en]").forEach((el) => (el.dataset.it = el.innerHTML));
+  $$("[data-en-label]").forEach((el) => (el.dataset.itLabel = el.getAttribute("aria-label")));
+  const metaDesc = $('meta[name="description"]');
+  metaDesc.dataset.it = metaDesc.content;
+  function applicaLingua() {
+    document.documentElement.lang = LANG;
+    $$("[data-en]").forEach((el) => (el.innerHTML = LANG === "en" ? el.dataset.en : el.dataset.it));
+    $$("[data-en-label]").forEach((el) => el.setAttribute("aria-label", LANG === "en" ? el.dataset.enLabel : el.dataset.itLabel));
+    metaDesc.content = LANG === "en"
+      ? "Hand-picked holiday homes in north-east Sardinia, in Budoni, San Teodoro and Porto Rotondo, close to the most beautiful beaches, plus boat trips to Maddalena, Orosei and Tavolara."
+      : metaDesc.dataset.it;
+    $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+  }
+  $$("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.lang === LANG) return;
+    LANG = b.dataset.lang;
+    try { localStorage.setItem("lang", LANG); } catch (e) { /* storage non disponibile */ }
+    const y = window.scrollY;
+    render();
+    window.scrollTo({ top: y });
+  }));
 
   $("#year").textContent = new Date().getFullYear();
   $("#footer-email").href = `mailto:${SITE.email}`;
