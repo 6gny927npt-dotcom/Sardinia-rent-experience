@@ -72,25 +72,6 @@ const STRUTTURE = [
     prenota: OCTORATE("970007", "770658"),
   },
   {
-    slug: "the-view",
-    nome: "The View House",
-    localita: "Budoni",
-    ospiti: 4,
-    tag: ["vista-mare", "giardino"],
-    breve: "Appartamento con vista unica sul mare raggiungibile tramite giardino privato, per vivere a pieno i colori della zona.",
-    descrizione:
-      "The View House è il rifugio perfetto per chi desidera svegliarsi con una vista straordinaria sul mare della Sardegna. L'appartamento offre una prospettiva privilegiata sulla costa, accessibile direttamente dal giardino privato.\n\n" +
-      "**Posizione.** Il mare si raggiunge attraverso il giardino privato, e la vista panoramica è visibile da quasi ogni angolo della casa.\n\n" +
-      "**Spazi esterni.** Il giardino è arredato con tavoli e posti a sedere, perfetto per cene al tramonto o un caffè con lo sguardo sull'orizzonte. Un percorso privato conduce verso il mare.\n\n" +
-      "**Interni.** Camere confortevoli, cucina moderna completamente attrezzata e zona living pensata per godersi la vista.\n\n" +
-      "**Ideale per** coppie e piccoli gruppi che cercano privacy e un contatto autentico con il mare.",
-    // Vecchie foto Imgur: tko56xP, H6CQUAC, QwwZ7e0, 3FBdq1F, AHbexqI, GdhTFks
-    anteprima: ["esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-03", "interni-05"].map((f) => `img/the-view/${f}.jpg`),
-    foto: ["esterni-02", "esterni-03", "esterni-04", "esterni-01", "esterni-05", "interni-01", "interni-02", "interni-03", "interni-04", "interni-05", "interni-06", "interni-07"].map((f) => `img/the-view/${f}.jpg`),
-    servizi: ["Wi-Fi", "Aria condizionata", "Cucina con forno e piano a induzione", "Vista mare tra i pini", "Giardino privato in pineta", "Accesso al mare", "Terrazza con tavolo da pranzo", "Barbecue in muratura", "TV", "Divano", "Parcheggio", "Animali ammessi"],
-    prenota: null, // aggiungi il link Octorate quando disponibile
-  },
-  {
     slug: "seadas",
     nome: "Seadas House",
     localita: "Budoni",
@@ -103,6 +84,20 @@ const STRUTTURE = [
     foto: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "esterni-05", "esterni-06", "esterni-07", "esterni-08", "interni-01", "interni-04", "interni-03", "interni-05", "interni-02", "interni-06", "interni-07"].map((f) => `img/seadas/${f}.jpg`),
     servizi: ["Wi-Fi", "Giardino con prato", "Patio coperto", "Terrazzino con lettino", "Barbecue", "Aria condizionata", "TV", "Cucina con microonde", "Divano letto", "Parcheggio", "Vicino al mare", "Animali ammessi"],
     prenota: OCTORATE("307691", "793140"),
+  },
+  {
+    slug: "mirto",
+    nome: "Mirto House",
+    localita: "Budoni",
+    ospiti: 6,
+    tag: ["giardino"],
+    breve: "Appartamento spazioso immerso nella pineta, a soli 100 metri dal mare, con giardino privato e patio.",
+    descrizione:
+      "Splendido appartamento a soli 100 metri dal mare, all'interno di un villaggio residenziale privato in pineta. In zona strategica per raggiungere oltre 100 spiagge in circa 20 minuti. Circondata dalla vegetazione mediterranea, Mirto House è il rifugio ideale per chi cerca tranquillità, natura e comfort, con la spiaggia raggiungibile a piedi.",
+    anteprima: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-02", "interni-03"].map((f) => `img/mirto/${f}.jpg`),
+    foto: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-02", "interni-06", "interni-07", "interni-03", "interni-04", "interni-05", "interni-08"].map((f) => `img/mirto/${f}.jpg`),
+    servizi: ["Wi-Fi", "100 m dal mare", "Giardino privato", "Patio coperto con barbecue", "Cucina attrezzata con forno", "Aria condizionata", "TV", "Animali ammessi"],
+    prenota: OCTORATE("319410", "770706"),
   },
   {
     slug: "vermentino",
@@ -133,18 +128,23 @@ const STRUTTURE = [
     prenota: OCTORATE("926167", "793094"),
   },
   {
-    slug: "mirto",
-    nome: "Mirto House",
+    slug: "the-view",
+    nome: "The View House",
     localita: "Budoni",
-    ospiti: 6,
-    tag: ["giardino"],
-    breve: "Appartamento spazioso immerso nella pineta, a soli 100 metri dal mare, con giardino privato e patio.",
+    ospiti: 4,
+    tag: ["vista-mare", "giardino"],
+    breve: "Appartamento con vista unica sul mare raggiungibile tramite giardino privato, per vivere a pieno i colori della zona.",
     descrizione:
-      "Splendido appartamento a soli 100 metri dal mare, all'interno di un villaggio residenziale privato in pineta. In zona strategica per raggiungere oltre 100 spiagge in circa 20 minuti. Circondata dalla vegetazione mediterranea, Mirto House è il rifugio ideale per chi cerca tranquillità, natura e comfort, con la spiaggia raggiungibile a piedi.",
-    anteprima: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-02", "interni-03"].map((f) => `img/mirto/${f}.jpg`),
-    foto: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-02", "interni-06", "interni-07", "interni-03", "interni-04", "interni-05", "interni-08"].map((f) => `img/mirto/${f}.jpg`),
-    servizi: ["Wi-Fi", "100 m dal mare", "Giardino privato", "Patio coperto con barbecue", "Cucina attrezzata con forno", "Aria condizionata", "TV", "Animali ammessi"],
-    prenota: OCTORATE("319410", "770706"),
+      "The View House è il rifugio perfetto per chi desidera svegliarsi con una vista straordinaria sul mare della Sardegna. L'appartamento offre una prospettiva privilegiata sulla costa, accessibile direttamente dal giardino privato.\n\n" +
+      "**Posizione.** Il mare si raggiunge attraverso il giardino privato, e la vista panoramica è visibile da quasi ogni angolo della casa.\n\n" +
+      "**Spazi esterni.** Il giardino è arredato con tavoli e posti a sedere, perfetto per cene al tramonto o un caffè con lo sguardo sull'orizzonte. Un percorso privato conduce verso il mare.\n\n" +
+      "**Interni.** Camere confortevoli, cucina moderna completamente attrezzata e zona living pensata per godersi la vista.\n\n" +
+      "**Ideale per** coppie e piccoli gruppi che cercano privacy e un contatto autentico con il mare.",
+    // Vecchie foto Imgur: tko56xP, H6CQUAC, QwwZ7e0, 3FBdq1F, AHbexqI, GdhTFks
+    anteprima: ["esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-03", "interni-05"].map((f) => `img/the-view/${f}.jpg`),
+    foto: ["esterni-02", "esterni-03", "esterni-04", "esterni-01", "esterni-05", "interni-01", "interni-02", "interni-03", "interni-04", "interni-05", "interni-06", "interni-07"].map((f) => `img/the-view/${f}.jpg`),
+    servizi: ["Wi-Fi", "Aria condizionata", "Cucina con forno e piano a induzione", "Vista mare tra i pini", "Giardino privato in pineta", "Accesso al mare", "Terrazza con tavolo da pranzo", "Barbecue in muratura", "TV", "Divano", "Parcheggio", "Animali ammessi"],
+    prenota: null, // aggiungi il link Octorate quando disponibile
   },
   {
     slug: "central",
