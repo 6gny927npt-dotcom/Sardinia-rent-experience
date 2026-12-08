@@ -85,6 +85,12 @@
           <h1 class="fade-up d1">Sardinia Rent<br><span class="gold">Experience</span></h1>
           <p class="lead fade-up d2">${SITE.intro}</p>
           <form class="hero-search fade-up d3" data-hero-search>
+            ${LOCALITA.length > 1 ? `<label>Località
+              <select name="loc">
+                <option value="tutte">Tutte le località</option>
+                ${LOCALITA.map((l) => `<option value="${slugLoc(l)}">${l}</option>`).join("")}
+              </select>
+            </label>` : ""}
             <label>Ospiti
               <select name="ospiti">
                 <option value="0">Qualsiasi</option>
@@ -104,7 +110,7 @@
       <section class="container section" id="strutture">
         <div class="section-head">
           <div>
-            <p class="kicker">${STRUTTURE.length} case a Budoni</p>
+            <p class="kicker">${STRUTTURE.length} case ${LOCALITA.length > 1 ? "a " + LOCALITA.slice(0, -1).join(", ") + " e " + LOCALITA.at(-1) : "a " + LOCALITA[0]}</p>
             <h2>Le nostre strutture</h2>
           </div>
           <div class="filters" role="group" aria-label="Filtra le strutture">
@@ -419,7 +425,8 @@
       e.preventDefault();
       const f = new FormData(hs);
       guests.value = f.get("ospiti");
-      chips[0].click();
+      const chip = chips.find((c) => c.dataset.filter === (f.get("loc") || "tutte")) || chips[0];
+      chip.click();
       $("#strutture").scrollIntoView({ behavior: "smooth" });
     });
   }

@@ -146,6 +146,26 @@ const STRUTTURE = [
     servizi: ["Wi-Fi", "Aria condizionata", "Cucina con forno e piano a induzione", "Vista mare tra i pini", "Giardino privato in pineta", "Accesso al mare", "Terrazza con tavolo da pranzo", "Barbecue in muratura", "TV", "Divano", "Parcheggio", "Animali ammessi"],
     prenota: null, // aggiungi il link Octorate quando disponibile
   },
+  {
+    slug: "central",
+    nome: "Central House",
+    localita: "San Teodoro",
+    ospiti: 4,
+    tag: ["giardino"],
+    breve: "Nel cuore di San Teodoro, a pochi passi da locali, ristoranti e negozi, con veranda coperta e giardino curato.",
+    descrizione:
+      "Central House è la casa ideale per vivere San Teodoro senza bisogno dell'auto: in pieno centro, a pochi passi da locali, ristoranti, negozi e dalla vita serale del paese, con le spiagge più famose della zona raggiungibili in pochi minuti.\n\n" +
+      "**Camera da letto.** Camera matrimoniale luminosa con aria condizionata, armadio e biancheria inclusa.\n\n" +
+      "**Zona living.** Soggiorno accogliente con divano letto, tavolo da pranzo e TV, arredato con i colori del mare.\n\n" +
+      "**Cucina.** Completamente attrezzata con piano cottura a gas, forno, frigorifero e tutto il necessario per cucinare in vacanza.\n\n" +
+      "**Spazi esterni.** Veranda coperta con tavolo e sedie per pranzi e cene all'aperto, circondata da un giardino con siepi e bouganville. Ingresso indipendente con cancello.\n\n" +
+      "**Bagno.** Doccia, lavabo, WC e bidet, con asciugamani e prodotti da bagno a disposizione.\n\n" +
+      "**Ideale per** coppie e piccole famiglie che vogliono avere tutto a portata di mano, tra mare e movida.",
+    anteprima: ["esterni-01", "interni-01", "interni-02", "interni-03", "interni-04"].map((f) => `img/central/${f}.jpg`),
+    foto: ["esterni-01", "interni-01", "interni-02", "interni-03", "interni-04"].map((f) => `img/central/${f}.jpg`),
+    servizi: ["Wi-Fi", "In centro a San Teodoro", "Veranda coperta con tavolo", "Giardino", "Aria condizionata", "TV", "Cucina con forno e piano a gas", "Divano letto", "Bagno con doccia", "Vicino a ristoranti e locali", "Animali ammessi"],
+    prenota: null, // aggiungi il link Octorate quando disponibile
+  },
 ];
 
 /* Filtri mostrati in home: [chiave, etichetta, funzione di confronto] */
@@ -160,8 +180,13 @@ const PUNTI_FORZA = [
   ["chiave", "Prenotazione diretta", "Nessun intermediario, parli con noi"],
 ];
 
+/* Località: se le case sono in più paesi compaiono in automatico la scelta in home e i filtri */
+const LOCALITA = [...new Set(STRUTTURE.map((s) => s.localita))];
+const slugLoc = (l) => l.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 const FILTRI = [
   ["tutte", "Tutte", () => true],
+  ...(LOCALITA.length > 1 ? LOCALITA.map((l) => [slugLoc(l), l, (s) => s.localita === l]) : []),
   ["vista-mare", "Vista mare", (s) => s.tag.includes("vista-mare")],
 ];
 
