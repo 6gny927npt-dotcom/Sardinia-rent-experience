@@ -166,21 +166,21 @@ const STRUTTURE = [
     servizi: ["Wi-Fi", "In centro a San Teodoro", "Veranda coperta con tavolo", "Giardino", "Aria condizionata", "TV", "Cucina con forno e piano a gas", "Divano letto", "Bagno con doccia", "Vicino a ristoranti e locali", "Animali ammessi"],
     prenota: null, // aggiungi il link Octorate quando disponibile
   },  {
-    slug: "la-baia",
-    nome: "La Baia House",
+    slug: "rotondo",
+    nome: "Rotondo Apartment",
     localita: "Porto Rotondo",
     ospiti: 2,
     tag: ["vista-mare"],
     breve: "Appartamento per due nel centro di Porto Rotondo, con terrazzino coperto affacciato sul mare.",
     descrizione:
-      "La Baia House è il nido perfetto per una vacanza di coppia a Porto Rotondo: un appartamento luminoso in posizione centrale, a pochi passi dalla piazzetta, dal porto turistico, da ristoranti e negozi, con una splendida vista sul mare e sulle colline della Gallura.\n\n" +
+      "Rotondo Apartment è il nido perfetto per una vacanza di coppia a Porto Rotondo: un appartamento luminoso in posizione centrale, a pochi passi dalla piazzetta, dal porto turistico, da ristoranti e negozi, con una splendida vista sul mare e sulle colline della Gallura.\n\n" +
       "**Vista mare.** Dalla porta finestra del soggiorno si esce sul terrazzino coperto, arredato con tavolino e sedute: il posto ideale per la colazione o un aperitivo al tramonto guardando il golfo.\n\n" +
       "**Camera da letto.** Camera matrimoniale accogliente, con biancheria inclusa e una finestra che si apre sul verde.\n\n" +
       "**Zona living e cucina.** Soggiorno con divano e tavolo da pranzo, angolo cottura completo di forno, piano a induzione, frigorifero e macchina del caffè.\n\n" +
       "**Bagno.** Box doccia, lavabo, WC e bidet, con asciugamani e prodotti da bagno a disposizione.\n\n" +
       "**Ideale per** coppie che vogliono godersi il mare e la vita di Porto Rotondo senza rinunciare alla tranquillità.",
-    anteprima: ["interni-01", "interni-02", "interni-03"].map((f) => `img/la-baia/${f}.jpg`),
-    foto: ["interni-01", "interni-02", "interni-03"].map((f) => `img/la-baia/${f}.jpg`),
+    anteprima: ["interni-01", "interni-02", "interni-03"].map((f) => `img/rotondo/${f}.jpg`),
+    foto: ["interni-01", "interni-02", "interni-03"].map((f) => `img/rotondo/${f}.jpg`),
     servizi: ["Wi-Fi", "Vista mare", "Terrazzino coperto con tavolo", "In centro a Porto Rotondo", "Aria condizionata", "TV", "Cucina con forno e piano a induzione", "Macchina del caffè", "Bagno con doccia", "Vicino a ristoranti e locali", "Animali ammessi"],
     prenota: null, // aggiungi il link Octorate quando disponibile
   },
