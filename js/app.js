@@ -10,8 +10,9 @@
   /* Testo con paragrafi (riga vuota) e **grassetto** */
   const testo = (str) => str.split(/\n\n+/).map((p) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`).join("");
   const fotoAlt = (s) => s.foto.map((src, i) => ({ src, alt: `${s.nome} — foto ${i + 1} di ${s.foto.length}` }));
-  const prenotaBtn = (s, cls = "") => s.prenota
-    ? `<a class="btn btn-primary ${cls}" href="${s.prenota}" target="_blank" rel="noopener">Prenota</a>`
+  const eur = (n) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;
+  const prenotaBtn = (s, cls = "") => LISTINI[s.slug]
+    ? `<a class="btn btn-primary ${cls}" href="#casa-${s.slug}">Prenota</a>`
     : `<a class="btn btn-primary ${cls}" href="${waCasa(s)}" target="_blank" rel="noopener">Disponibilità</a>`;
 
   /* ---------- Componenti ---------- */
@@ -162,21 +163,24 @@
           <aside class="booking">
             <div class="booking-box">
               <p class="booking-facts"><span>Fino a ${plural(s.ospiti, "ospite", "ospiti")}</span><span>${s.localita}</span></p>
-              ${s.prenota ? `
+              ${LISTINI[s.slug] ? `
+              <p class="book-from">da <strong>${eur(Math.min(...Object.entries(LISTINI[s.slug]).filter(([k]) => k === "altri" || +k).map(([, v]) => v)))}</strong> / notte</p>
               <div class="book-form" data-book="${s.slug}">
                 <div class="book-dates">
-                  <label>Arrivo<input type="date" name="arrivo" required></label>
-                  <label>Partenza<input type="date" name="partenza" required></label>
+                  <label>Arrivo<input type="date" name="arrivo"></label>
+                  <label>Partenza<input type="date" name="partenza"></label>
                 </div>
                 <label>Ospiti
                   <select name="ospiti">${Array.from({ length: s.ospiti }, (_, i) => `<option value="${i + 1}"${i + 1 === Math.min(2, s.ospiti) ? " selected" : ""}>${plural(i + 1, "ospite", "ospiti")}</option>`).join("")}</select>
                 </label>
+                <div class="book-sum" hidden></div>
                 <p class="book-msg" aria-live="polite"></p>
-                <a class="btn btn-primary btn-block btn-lg" data-book-go href="${s.prenota}" target="_blank" rel="noopener">Verifica disponibilità</a>
-              </div>` : ""}
-              <a class="btn btn-wa-full btn-block${s.prenota ? "" : " btn-lg"}" href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} ${s.prenota ? "Chiedi su WhatsApp" : "Prenota su WhatsApp"}</a>
+                <a class="btn btn-primary btn-block btn-lg" data-book-pay href="#" target="_blank" rel="noopener">Prenota e paga l'acconto</a>
+              </div>
+              <a class="btn btn-wa-full btn-block" data-book-wa href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} Chiedi su WhatsApp</a>` : `
+              <a class="btn btn-wa-full btn-block btn-lg" href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} Prenota su WhatsApp</a>`}
               <a class="btn btn-ghost btn-block" href="tel:${SITE.telefono.replace(/\s/g, "")}">Chiama ${SITE.telefono}</a>
-              <p class="small">${s.prenota ? "Prenotazione sicura tramite Octorate. " : ""}Rispondiamo tutti i giorni, ${SITE.orari.split(", ")[1]}.</p>
+              <p class="small">${LISTINI[s.slug] ? `Oggi paghi solo l'acconto del ${PAGAMENTO.acconto}% con PayPal o carta. Ti confermiamo la prenotazione entro 2 ore: se le date non sono disponibili ti rimborsiamo tutto. ` : ""}Rispondiamo tutti i giorni, ${SITE.orari.split(", ")[1]}.</p>
             </div>
           </aside>
         </div>
@@ -444,36 +448,68 @@
   /* I form non hanno un server: compongono una email già compilata.
      Per ricevere i messaggi direttamente, vedi README (Formspree / Netlify Forms). */
   /* Modulo date davanti a Octorate: l'ospite sceglie qui le date e passa a Octorate solo per conferma e pagamento */
+  /* Prenotazione dal sito: date e ospiti, calcolo del prezzo dal listino, acconto con PayPal */
+  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
   function initBooking(root) {
     const box = $("[data-book]", root);
     if (!box) return;
-    const s = STRUTTURE.find((x) => x.slug === box.dataset.book);
+    const s = STRUTTURE.find((x) => x.slug === box.dataset.book), L = LISTINI[s.slug];
     const arr = $("[name=arrivo]", box), par = $("[name=partenza]", box), osp = $("[name=ospiti]", box);
-    const msg = $(".book-msg", box), go = $("[data-book-go]", box);
+    const sum = $(".book-sum", box), msg = $(".book-msg", box), pay = $("[data-book-pay]", box), waBtn = $("[data-book-wa]", root);
     const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    const giorno = (v) => new Date(v + "T12:00:00");
+    const it = (v) => giorno(v).toLocaleDateString("it-IT");
+    const oggi = new Date(); oggi.setHours(12, 0, 0, 0);
     arr.min = iso(oggi);
-    const notti = () => (arr.value && par.value ? Math.round((new Date(par.value) - new Date(arr.value)) / 864e5) : 0);
+
+    const calcola = () => {
+      if (!arr.value || !par.value) return null;
+      const notti = Math.round((giorno(par.value) - giorno(arr.value)) / 864e5);
+      if (notti < 1) return null;
+      const righe = [];
+      for (let d = giorno(arr.value); d < giorno(par.value); d.setDate(d.getDate() + 1)) {
+        const prezzo = L[d.getMonth() + 1] ?? L.altri, mese = MESI[d.getMonth()];
+        const r = righe.at(-1);
+        if (r && r.prezzo === prezzo && r.mese === mese) r.notti++; else righe.push({ prezzo, mese, notti: 1 });
+      }
+      const totale = righe.reduce((t, r) => t + r.notti * r.prezzo, 0) + (L.pulizia || 0);
+      const acconto = Math.round((totale * PAGAMENTO.acconto) / 100);
+      return { notti, righe, totale, acconto };
+    };
+
     const aggiorna = () => {
       if (arr.value) {
-        const dopo = new Date(arr.value); dopo.setDate(dopo.getDate() + 1);
+        const dopo = giorno(arr.value); dopo.setDate(dopo.getDate() + 1);
         par.min = iso(dopo);
         if (par.value && par.value <= arr.value) par.value = "";
       }
-      const n = notti();
-      msg.classList.remove("err");
-      msg.textContent = n > 0 ? `${plural(n, "notte", "notti")} · ${plural(+osp.value, "ospite", "ospiti")}` : "";
-      /* Parametri passati a Octorate: da verificare con l'assistenza Octorate */
-      go.href = n > 0 ? `${s.prenota}&checkin=${arr.value}&checkout=${par.value}&adults=${osp.value}` : s.prenota;
+      msg.textContent = ""; msg.className = "book-msg";
+      const c = calcola();
+      sum.hidden = !c;
+      if (c) {
+        sum.innerHTML = c.righe.map((r) => `<p><span>${plural(r.notti, "notte", "notti")} ${/^[ao]/.test(r.mese) ? "ad" : "a"} ${r.mese} × ${eur(r.prezzo)}</span><span>${eur(r.notti * r.prezzo)}</span></p>`).join("") +
+          (L.pulizia ? `<p><span>Pulizia finale</span><span>${eur(L.pulizia)}</span></p>` : "") +
+          `<p class="tot"><span>Totale · ${plural(c.notti, "notte", "notti")}, ${plural(+osp.value, "ospite", "ospiti")}</span><span>${eur(c.totale)}</span></p>` +
+          `<p class="acc"><span>Acconto oggi (${PAGAMENTO.acconto}%)</span><span>${eur(c.acconto)}</span></p>` +
+          `<p class="saldo"><span>Saldo all'arrivo</span><span>${eur(c.totale - c.acconto)}</span></p>`;
+        if (c.notti < L.minNotti) { msg.className = "book-msg err"; msg.textContent = `Soggiorno minimo ${plural(L.minNotti, "notte", "notti")}.`; }
+      }
+      pay.href = c && PAGAMENTO.paypalMe ? `https://www.paypal.me/${PAGAMENTO.paypalMe}/${c.acconto}EUR` : "#";
+      if (waBtn) waBtn.href = wa(c
+        ? `Ciao! Vorrei prenotare ${s.nome} a ${s.localita} dal ${it(arr.value)} al ${it(par.value)} (${plural(c.notti, "notte", "notti")}), ${plural(+osp.value, "ospite", "ospiti")}. Totale indicato sul sito: ${eur(c.totale)}.`
+        : `Ciao! Vorrei informazioni su ${s.nome} a ${s.localita}.`);
     };
     [arr, par, osp].forEach((el) => { el.addEventListener("change", aggiorna); el.addEventListener("input", aggiorna); });
-    go.addEventListener("click", (e) => {
+
+    pay.addEventListener("click", (e) => {
       aggiorna();
-      /* Solo una data scelta: chiediamo l'altra. Nessuna data: si apre il calendario di Octorate */
-      if ((arr.value || par.value) && notti() < 1) {
+      const c = calcola();
+      if (!c) { e.preventDefault(); msg.className = "book-msg err"; msg.textContent = "Scegli le date di arrivo e partenza."; return; }
+      if (c.notti < L.minNotti) { e.preventDefault(); return; }
+      if (!PAGAMENTO.paypalMe) {
         e.preventDefault();
-        msg.classList.add("err");
-        msg.textContent = arr.value ? "Scegli anche la data di partenza." : "Scegli anche la data di arrivo.";
+        msg.className = "book-msg info";
+        msg.textContent = `Bozza: qui si aprirà PayPal per pagare ${eur(c.acconto)} di acconto.`;
       }
     });
   }

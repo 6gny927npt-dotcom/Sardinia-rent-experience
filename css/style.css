@@ -368,3 +368,11 @@ p { margin: 0 0 1em; }
 .book-form input:focus, .book-form select:focus { outline: 2px solid var(--sea-2); outline-offset: 1px; }
 .book-msg { margin: 0; min-height: 1.2em; font-size: .9rem; font-weight: 600; color: var(--sea); }
 .book-msg.err { color: #c0392b; }
+.book-from { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+.book-from strong { font-size: 1.5rem; color: var(--sea); }
+.book-sum { background: #f8fafb; border: 1px solid #e3eef3; border-radius: 12px; padding: .75rem .9rem; display: grid; gap: .35rem; }
+.book-sum p { display: flex; justify-content: space-between; gap: .75rem; margin: 0; font-size: .88rem; color: var(--ink); }
+.book-sum .tot { border-top: 1px solid #e3eef3; padding-top: .45rem; margin-top: .15rem; font-weight: 700; font-size: .95rem; color: var(--sea); }
+.book-sum .acc { font-weight: 700; color: var(--sea-2); }
+.book-sum .saldo { color: var(--muted); }
+.book-msg.info { color: var(--sea-2); }

@@ -187,6 +187,22 @@ const STRUTTURE = [
 
 ];
 
+/* ===== Prezzi per la prenotazione dal sito (PROVA: prezzi inventati, da sostituire) =====
+   Prezzo per notte in base al mese della notte (6 = giugno, 7 = luglio, ...); "altri" = resto dell'anno.
+   pulizia = costo fisso per soggiorno, minNotti = soggiorno minimo. */
+const LISTINI = {
+  shardana:   { altri: 110, 6: 150, 7: 200, 8: 260, 9: 150, pulizia: 80, minNotti: 4 },
+  conchiglia: { altri: 90,  6: 120, 7: 160, 8: 210, 9: 120, pulizia: 60, minNotti: 3 },
+  seadas:     { altri: 70,  6: 95,  7: 130, 8: 170, 9: 95,  pulizia: 50, minNotti: 3 },
+  mirto:      { altri: 85,  6: 115, 7: 155, 8: 200, 9: 115, pulizia: 60, minNotti: 3 },
+  vermentino: { altri: 80,  6: 110, 7: 145, 8: 190, 9: 110, pulizia: 60, minNotti: 3 },
+  carasau:    { altri: 70,  6: 95,  7: 130, 8: 170, 9: 95,  pulizia: 50, minNotti: 3 },
+};
+const PAGAMENTO = {
+  acconto: 30,  // percentuale da pagare subito
+  paypalMe: "", // nome del vostro link paypal.me (es. "NomeAzienda"). Vuoto = bozza: nessun pagamento reale
+};
+
 /* Filtri mostrati in home: [chiave, etichetta, funzione di confronto] */
 /* Punti di forza mostrati sotto l'apertura della home (solo informativi).
    Icone disponibili: mare, casa, zampa, barca, chat, chiave */
