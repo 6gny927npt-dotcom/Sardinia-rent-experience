@@ -110,7 +110,6 @@
       <section class="container section" id="strutture">
         <div class="section-head">
           <div>
-            <p class="kicker">${STRUTTURE.length} case ${LOCALITA.length > 1 ? "a " + LOCALITA.slice(0, -1).join(", ") + " e " + LOCALITA.at(-1) : "a " + LOCALITA[0]}</p>
             <h2>Le nostre strutture</h2>
           </div>
           <div class="filters" role="group" aria-label="Filtra le strutture">

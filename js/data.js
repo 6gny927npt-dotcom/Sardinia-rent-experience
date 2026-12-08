@@ -35,7 +35,7 @@ const STRUTTURE = [
     nome: "Shardana House",
     localita: "Budoni",
     ospiti: 8,
-    tag: ["vista-mare", "giardino", "fronte-mare"],
+    tag: ["giardino-privato", "vista-mare", "giardino", "fronte-mare"],
     breve:
       "Villetta con vista unica sul mare e ampio giardino privato, ideale per famiglie e gruppi in cerca di una posizione esclusiva tra comfort e tranquillità.",
     descrizione:
@@ -56,7 +56,7 @@ const STRUTTURE = [
     nome: "Conchiglia House",
     localita: "Budoni",
     ospiti: 6,
-    tag: ["giardino"],
+    tag: ["giardino-privato", "giardino"],
     breve: "Casa luminosa a contatto con la natura, perfetta per chi cerca comfort e tranquillità vicino al mare.",
     descrizione:
       "Conchiglia House ti accoglie per la tua vacanza estiva a contatto con la natura. Una casa luminosa, perfetta per chi cerca comfort e tranquillità vicino al mare.\n\n" +
@@ -90,7 +90,7 @@ const STRUTTURE = [
     nome: "Mirto House",
     localita: "Budoni",
     ospiti: 6,
-    tag: ["giardino"],
+    tag: ["giardino-privato", "giardino"],
     breve: "Appartamento spazioso immerso nella pineta, a soli 100 metri dal mare, con giardino privato e patio.",
     descrizione:
       "Splendido appartamento a soli 100 metri dal mare, all'interno di un villaggio residenziale privato in pineta. In zona strategica per raggiungere oltre 100 spiagge in circa 20 minuti. Circondata dalla vegetazione mediterranea, Mirto House è il rifugio ideale per chi cerca tranquillità, natura e comfort, con la spiaggia raggiungibile a piedi.",
@@ -132,7 +132,7 @@ const STRUTTURE = [
     nome: "The View House",
     localita: "Budoni",
     ospiti: 4,
-    tag: ["vista-mare", "giardino"],
+    tag: ["giardino-privato", "vista-mare", "giardino"],
     breve: "Appartamento con vista unica sul mare raggiungibile tramite giardino privato, per vivere a pieno i colori della zona.",
     descrizione:
       "The View House è il rifugio perfetto per chi desidera svegliarsi con una vista straordinaria sul mare della Sardegna. L'appartamento offre una prospettiva privilegiata sulla costa, accessibile direttamente dal giardino privato.\n\n" +
@@ -151,7 +151,7 @@ const STRUTTURE = [
     nome: "Central House",
     localita: "San Teodoro",
     ospiti: 4,
-    tag: ["giardino"],
+    tag: ["giardino-privato", "giardino"],
     breve: "Nel cuore di San Teodoro, a pochi passi da locali, ristoranti e negozi, con veranda coperta e giardino curato.",
     descrizione:
       "Central House è la casa ideale per vivere San Teodoro senza bisogno dell'auto: in pieno centro, a pochi passi da locali, ristoranti, negozi e dalla vita serale del paese, con le spiagge più famose della zona raggiungibili in pochi minuti.\n\n" +
@@ -187,6 +187,7 @@ const slugLoc = (l) => l.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const FILTRI = [
   ["tutte", "Tutte", () => true],
   ...(LOCALITA.length > 1 ? LOCALITA.map((l) => [slugLoc(l), l, (s) => s.localita === l]) : []),
+  ["giardino-privato", "Giardino privato", (s) => s.tag.includes("giardino-privato")],
   ["vista-mare", "Vista mare", (s) => s.tag.includes("vista-mare")],
 ];
 
