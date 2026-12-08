@@ -50,7 +50,7 @@ const EN = {
       breve: "Apartment a few metres from the sea with a large outdoor terrace and a shared garden.",
       descrizione:
         "Apartment a few metres from the sea with a large outdoor terrace and a shared garden, ideal for discovering all the wonderful beaches in the area. Perfect for those who want a strategic base to explore the coast.",
-      servizi: ["Wi-Fi", "Close to the beach", "Shared garden", "Terrace with outdoor lounge", "Covered patio", "Barbecue", "Mezzanine with beds", "Sofa bed", "Kitchen with microwave", "Air conditioning", "TV", "Parking", "Pets allowed"],
+      servizi: ["Wi-Fi", "Close to the beach", "Shared garden", "Terrace with outdoor lounge", "Covered patio", "Barbecue", "Sofa bed", "Kitchen with microwave", "Air conditioning", "TV", "Parking", "Pets allowed"],
     },
     carasau: {
       breve: "Apartment a few metres from the sea with a large terrace and a shared garden, a perfect base for families.",
