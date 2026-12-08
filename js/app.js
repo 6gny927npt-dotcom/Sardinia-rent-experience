@@ -2,13 +2,13 @@
 (() => {
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
-  const app = $("#app");
+  /* Lo stesso file serve al browser e a build.js, che genera le pagine HTML (una per indirizzo) */
+  const BROWSER = typeof document !== "undefined" && !globalThis.__BUILD__;
 
   /* ---------- Lingua (IT / EN) ---------- */
-  let LANG = (() => {
-    try { const v = localStorage.getItem("lang"); if (v === "it" || v === "en") return v; } catch (e) { /* storage non disponibile */ }
-    return /^it/i.test(navigator.language || "it") ? "it" : "en";
-  })();
+  /* Ogni pagina ha la sua lingua: le pagine inglesi stanno sotto /en/ */
+  let LANG = BROWSER && document.documentElement.lang === "en" ? "en" : "it";
+  let titolo = SITE.nome;
   const t = (it, en) => (LANG === "en" ? en : it);
   /* Testi delle case, dei noleggi e delle destinazioni nella lingua scelta (vedi data-en.js) */
   const S = (s) => (LANG === "en" && EN.strutture[s.slug] ? { ...s, ...EN.strutture[s.slug] } : s);
@@ -18,12 +18,30 @@
   const ospitiTxt = (n) => plural(n, t("ospite", "guest"), t("ospiti", "guests"));
   const nottiTxt = (n) => plural(n, t("notte", "night"), t("notti", "nights"));
 
+  /* ---------- Indirizzi delle pagine ---------- */
+  const slugUrl = (s) => s.nome.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const ROUTES = {
+    home: { it: "./", en: "en/" },
+    escursioni: { it: "esperienze/", en: "en/experiences/" },
+    "chi-siamo": { it: "chi-siamo/", en: "en/about-us/" },
+    contatti: { it: "contatti/", en: "en/contact/" },
+    "lavora-con-noi": { it: "lavora-con-noi/", en: "en/work-with-us/" },
+  };
+  /* Indirizzo relativo alla radice del sito (ogni pagina ha <base href> verso la radice) */
+  const url = (page, lang = LANG) => {
+    if (page.startsWith("casa-")) {
+      const s = STRUTTURE.find((x) => x.slug === page.slice(5));
+      return (lang === "en" ? "en/homes/" : "case/") + slugUrl(s) + "/";
+    }
+    return ROUTES[page][lang];
+  };
+
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const wa = (testo) => `https://wa.me/${SITE.whatsappNumero}` + (testo ? `?text=${encodeURIComponent(testo)}` : "");
   const waCasa = (s) => wa(t(`Ciao! Vorrei informazioni su ${s.nome} a ${s.localita}.`, `Hi! I'd like some information about ${s.nome} in ${s.localita}.`));
   /* Testo con paragrafi (riga vuota) e **grassetto** */
   const testo = (str) => str.split(/\n\n+/).map((p) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`).join("");
-  const fotoAlt = (s) => s.foto.map((src, i) => ({ src, alt: `${s.nome} — ${t("foto", "photo")} ${i + 1} ${t("di", "of")} ${s.foto.length}` }));
+  const fotoAlt = (s) => s.foto.map((src, i) => ({ src, alt: `${s.nome}, ${t("casa vacanza a", "holiday home in")} ${s.localita} — ${t("foto", "photo")} ${i + 1} ${t("di", "of")} ${s.foto.length}` }));
   const prenotaBtn = (s, cls = "") => s.prenota
     ? `<a class="btn btn-primary ${cls}" href="${s.prenota}" target="_blank" rel="noopener">${t("Prenota", "Book")}</a>`
     : `<a class="btn btn-primary ${cls}" href="${waCasa(s)}" target="_blank" rel="noopener">${t("Disponibilità", "Availability")}</a>`;
@@ -54,14 +72,14 @@
     const s = S(s0);
     return `
     <article class="card" data-slug="${s.slug}">
-      ${carousel(s.anteprima ? s.anteprima.map((src, i) => ({ src, alt: `${s.nome} — ${t("foto", "photo")} ${i + 1}` })) : fotoAlt(s).slice(0, 4), "card-media")}
+      ${carousel(s.anteprima ? s.anteprima.map((src, i) => ({ src, alt: `${s.nome}, ${s.localita} — ${t("foto", "photo")} ${i + 1}` })) : fotoAlt(s).slice(0, 4), "card-media")}
       <span class="badge">${s.localita}</span>
       <div class="card-body">
-        <h3><a href="#casa-${s.slug}">${s.nome}</a></h3>
+        <h3><a href="${url("casa-" + s.slug)}">${s.nome}</a></h3>
         <p class="meta">${s.localita} · ${t("fino a", "up to")} ${ospitiTxt(s.ospiti)}</p>
         <p>${s.breve}</p>
         <div class="card-actions">
-          <a class="btn btn-ghost" href="#casa-${s.slug}">${t("Dettagli", "Details")}</a>
+          <a class="btn btn-ghost" href="${url("casa-" + s.slug)}">${t("Dettagli", "Details")}</a>
           ${prenotaBtn(s)}
           <a class="btn-wa" href="${waCasa(s)}" target="_blank" rel="noopener" aria-label="${t("Scrivici su WhatsApp per", "Message us on WhatsApp about")} ${s.nome}">${waIcon}</a>
         </div>
@@ -92,7 +110,7 @@
 
   const pages = {
     home() {
-      document.title = `${SITE.nome} — ${t("Case vacanza in Sardegna", "Holiday homes in Sardinia")}`;
+      titolo = `${SITE.nome} — ${t("Case vacanza in Sardegna", "Holiday homes in Sardinia")}`;
       return `
       <section class="hero">
         <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
@@ -150,7 +168,7 @@
             <h2>${t("Il mare visto dal mare", "The sea, seen from the sea")}</h2>
             <p>${t("Noleggio gommoni con o senza skipper verso Maddalena, Tavolara e Orosei, e kayak per esplorare le calette vicino casa.", "Boat rental with or without skipper to Maddalena, Tavolara and Orosei, and kayaks to explore the coves near your home.")}</p>
           </div>
-          <a class="btn btn-light btn-lg" href="#escursioni">${t("Scopri le esperienze", "Discover our experiences")}</a>
+          <a class="btn btn-light btn-lg" href="${url("escursioni")}">${t("Scopri le esperienze", "Discover our experiences")}</a>
         </div>
       </section>`;
     },
@@ -159,11 +177,11 @@
       const s0 = STRUTTURE.find((x) => x.slug === slug);
       if (!s0) return pages.notFound();
       const s = S(s0);
-      document.title = `${s.nome} — ${SITE.nome}`;
+      titolo = `${s.nome} — ${SITE.nome}`;
       const altre = STRUTTURE.filter((x) => x !== s0 && x.localita === s.localita).concat(STRUTTURE.filter((x) => x.localita !== s.localita)).slice(0, 3);
       return `
       <div class="container section">
-        <a class="back" href="#home">← ${t("Tutte le strutture", "All homes")}</a>
+        <a class="back" href="${url("home")}">← ${t("Tutte le strutture", "All homes")}</a>
         <div class="detail">
           <div class="detail-main">
             ${carousel(fotoAlt(s), "detail-media")}
@@ -204,7 +222,7 @@
     },
 
     escursioni() {
-      document.title = `${t("Esperienze in mare", "Sea experiences")} — ${SITE.nome}`;
+      titolo = `${t("Esperienze in mare", "Sea experiences")} — ${SITE.nome}`;
       const noleggio = (n0, i) => { const n = N(n0); return `
         <section class="rental${i % 2 ? " flip" : ""}${n.volantino ? "" : " no-flyer"}" id="noleggio-${n.id}">
           ${n.volantino ? `<a class="rental-flyer" href="${n.volantino}" target="_blank" rel="noopener" aria-label="${t("Apri il volantino", "Open the flyer")}: ${n.nome}">
@@ -225,14 +243,14 @@
         ${pageHead(t("Esperienze", "Experiences"), t("Il mare della Sardegna, in gommone o in kayak", "The Sardinian sea, by boat or by kayak"),
           t("Due modi per vivere la costa: scegli la tua avventura e ti aiutiamo noi a organizzarla.", "Two ways to enjoy the coast: choose your adventure and we'll help you organise it."))}
         <div class="exp-choice">
-          <a class="exp-card" href="#escursioni" data-jump="noleggio-gommoni">
+          <a class="exp-card" href="${url("escursioni")}#noleggio-gommoni" data-jump="noleggio-gommoni">
             <span class="exp-ic" aria-hidden="true">${ICONE.barca}</span>
             <span class="kicker">${t("Con o senza skipper", "With or without skipper")}</span>
             <h2>${t("In gommone", "By boat")}</h2>
             <p>${t("Una giornata in mare verso Maddalena, Tavolara e Orosei, guidando tu o con il nostro skipper.", "A day at sea to Maddalena, Tavolara and Orosei, driving the boat yourself or with our skipper.")}</p>
             <span class="exp-go">${t("Scopri il gommone e le destinazioni", "Discover the boat and destinations")} <span aria-hidden="true">↓</span></span>
           </a>
-          <a class="exp-card" href="#escursioni" data-jump="noleggio-kayak">
+          <a class="exp-card" href="${url("escursioni")}#noleggio-kayak" data-jump="noleggio-kayak">
             <span class="exp-ic" aria-hidden="true">${ICONE.kayak}</span>
             <span class="kicker">${t("Esplora in tranquillità", "Explore at your own pace")}</span>
             <h2>${t("In kayak", "By kayak")}</h2>
@@ -265,7 +283,7 @@
     },
 
     "chi-siamo"() {
-      document.title = `${t("Chi siamo", "About us")} — ${SITE.nome}`;
+      titolo = `${t("Chi siamo", "About us")} — ${SITE.nome}`;
       return `
       <div class="container narrow section">
         <img class="page-logo" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="160" height="160">
@@ -297,7 +315,7 @@
     },
 
     contatti() {
-      document.title = `${t("Contatti", "Contact")} — ${SITE.nome}`;
+      titolo = `${t("Contatti", "Contact")} — ${SITE.nome}`;
       return `
       <div class="container narrow section">
         ${pageHead(t("Contatti", "Contact"), t("Parliamo della tua vacanza", "Let's talk about your holiday"),
@@ -346,7 +364,7 @@
     },
 
     "lavora-con-noi"() {
-      document.title = `${t("Lavora con noi", "Work with us")} — ${SITE.nome}`;
+      titolo = `${t("Lavora con noi", "Work with us")} — ${SITE.nome}`;
       return `
       <div class="container narrow section">
         ${pageHead(t("Proprietari", "Owners"), t("Affidaci la tua casa", "Entrust us with your home"),
@@ -398,8 +416,8 @@
     },
 
     notFound() {
-      document.title = `${t("Pagina non trovata", "Page not found")} — ${SITE.nome}`;
-      return `<div class="container narrow section">${pageHead("404", t("Pagina non trovata", "Page not found"))}<a class="btn btn-primary" href="#home">${t("Torna alla home", "Back to home")}</a></div>`;
+      titolo = `${t("Pagina non trovata", "Page not found")} — ${SITE.nome}`;
+      return `<div class="container narrow section">${pageHead("404", t("Pagina non trovata", "Page not found"))}<a class="btn btn-primary" href="${url("home")}">${t("Torna alla home", "Back to home")}</a></div>`;
     },
   };
 
@@ -531,29 +549,47 @@
     });
   }
 
-  /* ---------- Router (hash) ---------- */
+  /* ---------- Generazione delle pagine (usata da build.js) ---------- */
 
-  function render() {
-    const key = (location.hash || "#home").slice(1);
-    if (key === "app" || key === "strutture") return; // ancore interne, non pagine
-    const page = key === "" ? "home" : key;
-    const html = page.startsWith("casa-") ? pages.struttura(page.slice(5))
-      : pages[page] && page !== "struttura" && page !== "notFound" ? pages[page]() : pages.notFound();
-    app.innerHTML = html;
-    applicaLingua();
-    $$(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${page}`));
-    $("#nav").classList.remove("open");
-    $(".menu-btn").setAttribute("aria-expanded", "false");
-    initCarousels(app);
-    initFilters(app);
-    initForms(app);
-    initBooking(app);
-    window.scrollTo({ top: 0 });
+  if (!BROWSER) {
+    globalThis.SRE = {
+      pages, url, slugUrl, ROUTES, S, waIcon,
+      setLang: (l) => { LANG = l; },
+      titolo: () => titolo,
+    };
+    return;
   }
+
+  /* ---------- Nel browser ---------- */
+  /* Il contenuto della pagina è già nell'HTML: qui si attivano solo caroselli, filtri, form e prenotazione */
+
+  const app = $("#app");
+
+  /* Vecchi indirizzi con # (es. #casa-shardana): porta alla pagina nuova */
+  const vecchio = (location.hash || "").slice(1);
+  if (vecchio === "home" || ROUTES[vecchio] || (vecchio.startsWith("casa-") && STRUTTURE.some((x) => x.slug === vecchio.slice(5)))) {
+    location.replace(new URL(url(vecchio), document.baseURI).href);
+    return;
+  }
+
+  /* Lingua automatica: se il visitatore non ha ancora scelto, va alla versione nella lingua del suo browser.
+     I motori di ricerca restano sulla pagina che hanno chiesto. */
+  const bot = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|whatsapp|lighthouse|headless/i.test(navigator.userAgent);
+  let scelta = null;
+  try { scelta = localStorage.getItem("lang"); } catch (e) { /* storage non disponibile */ }
+  const preferita = scelta === "it" || scelta === "en" ? scelta : /^it/i.test(navigator.language || "it") ? "it" : "en";
+  const altra = $(`.lang-switch a[data-lang="${preferita}"]`);
+  if (!bot && preferita !== LANG && altra) {
+    location.replace(altra.href);
+    return;
+  }
+  $$("[data-lang]").forEach((a) => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.dataset.lang); } catch (e) { /* storage non disponibile */ }
+  }));
 
   document.addEventListener("click", (e) => {
     const j = e.target.closest("[data-jump]");
-    if (j) { e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (j && document.getElementById(j.dataset.jump)) { e.preventDefault(); document.getElementById(j.dataset.jump).scrollIntoView({ behavior: "smooth" }); return; }
     const a = e.target.closest("[data-scroll]");
     if (!a) return;
     e.preventDefault();
@@ -565,41 +601,9 @@
     e.currentTarget.setAttribute("aria-expanded", open);
   });
 
-  /* Testi fissi di index.html: l'italiano è nel codice, l'inglese negli attributi data-en (data-en-label per aria-label) */
-  $$("[data-en]").forEach((el) => (el.dataset.it = el.innerHTML));
-  $$("[data-en-label]").forEach((el) => (el.dataset.itLabel = el.getAttribute("aria-label")));
-  const metaDesc = $('meta[name="description"]');
-  metaDesc.dataset.it = metaDesc.content;
-  function applicaLingua() {
-    document.documentElement.lang = LANG;
-    $$("[data-en]").forEach((el) => (el.innerHTML = LANG === "en" ? el.dataset.en : el.dataset.it));
-    $$("[data-en-label]").forEach((el) => el.setAttribute("aria-label", LANG === "en" ? el.dataset.enLabel : el.dataset.itLabel));
-    metaDesc.content = LANG === "en"
-      ? "Hand-picked holiday homes in north-east Sardinia, in Budoni, San Teodoro and Porto Rotondo, close to the most beautiful beaches, plus boat trips to Maddalena, Orosei and Tavolara."
-      : metaDesc.dataset.it;
-    $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
-  }
-  $$("[data-lang]").forEach((b) => b.addEventListener("click", () => {
-    if (b.dataset.lang === LANG) return;
-    LANG = b.dataset.lang;
-    try { localStorage.setItem("lang", LANG); } catch (e) { /* storage non disponibile */ }
-    const y = window.scrollY;
-    render();
-    window.scrollTo({ top: y });
-  }));
-
   $("#year").textContent = new Date().getFullYear();
-  $("#footer-email").href = `mailto:${SITE.email}`;
-  $("#footer-email").textContent = SITE.email;
-  $("#footer-tel").href = `tel:${SITE.telefono.replace(/\s/g, "")}`;
-  $("#footer-tel").textContent = SITE.telefono;
-  $("#footer-addr").textContent = SITE.indirizzo;
-  $("#footer-ig").href = SITE.instagram;
-  $("#footer-fb").href = SITE.facebook;
-  $("#footer-wa").href = wa();
-  $("#float-wa").href = wa();
-  $("#float-wa").innerHTML = waIcon;
-
-  window.addEventListener("hashchange", render);
-  render();
+  initCarousels(app);
+  initFilters(app);
+  initForms(app);
+  initBooking(app);
 })();

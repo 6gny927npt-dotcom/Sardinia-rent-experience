@@ -4,26 +4,49 @@ Sito statico (HTML + CSS + JavaScript, nessuna installazione richiesta), ricostr
 
 ## Struttura
 ```
-index.html      intestazione, menu, footer
+js/data.js      TUTTI i contenuti: case, servizi, foto, escursioni, contatti, indirizzo del sito (SITE.url)
+js/data-en.js   traduzioni inglesi dei testi di data.js
+js/app.js       modelli delle pagine e comportamenti (caroselli, filtri, form, prenotazione, lingua)
 css/style.css   stile grafico (colori in cima al file, in :root)
-js/data.js      TUTTI i contenuti: case, servizi, foto, escursioni, contatti
-js/app.js       logica: pagine, caroselli, filtri, form
+build.js        GENERA tutte le pagine HTML, sitemap.xml, robots.txt e 404.html
 ```
 
+## Dopo ogni modifica ai contenuti
+```
+node build.js
+```
+Rigenera tutte le pagine (italiano e inglese) a partire da `data.js` e `data-en.js`.
+Le pagine generate (`index.html`, `case/`, `en/`, `esperienze/`, ecc.) non vanno modificate a mano.
+Su Netlify o Cloudflare Pages si può impostare `node build.js` come comando di build.
+
 ## Provarlo in locale
-Apri `index.html` nel browser, oppure:
 ```
 python3 -m http.server 8000
 ```
 e vai su http://localhost:8000
 
-## Pagine
-- `#home` home con filtri (fronte mare, piscina, giardino… e numero ospiti)
-- `#casa-<nome>` dettaglio casa (es. `#casa-shardana`)
-- `#escursioni`, `#chi-siamo`, `#contatti`, `#lavora-con-noi`
+## Pagine (una pagina vera per ogni indirizzo, utile per Google)
+| Italiano | Inglese |
+|---|---|
+| `/` | `/en/` |
+| `/case/shardana-house/` (una per casa) | `/en/homes/shardana-house/` |
+| `/esperienze/` | `/en/experiences/` |
+| `/chi-siamo/` | `/en/about-us/` |
+| `/contatti/` | `/en/contact/` |
+| `/lavora-con-noi/` | `/en/work-with-us/` |
+
+L'indirizzo di ogni casa nasce dal suo nome (es. "Rotondo Apartment" → `rotondo-apartment`).
+I vecchi indirizzi con `#` (es. `#casa-shardana`) portano automaticamente alla pagina nuova.
+
+## SEO
+- Ogni pagina ha titolo, descrizione, link canonico, versioni IT/EN collegate (hreflang) e anteprima per social e WhatsApp.
+- Dati strutturati schema.org: azienda (LodgingBusiness), ogni casa (House/Apartment), percorso di navigazione.
+- `sitemap.xml` e `robots.txt` usano `SITE.url` in `data.js`.
+- Lingua: chi non ha ancora scelto viene portato alla versione nella lingua del suo browser; la scelta col pulsante IT/EN viene ricordata. I motori di ricerca non vengono reindirizzati.
+- Dopo la messa online: registrare il sito su Google Search Console e inviare `sitemap.xml`.
 
 ## Come modificare i contenuti
-Tutto è in `js/data.js`. Per aggiungere una casa copia un blocco `{ slug: ..., }` dentro `STRUTTURE`.
+Tutto è in `js/data.js` (e la traduzione in `js/data-en.js`). Per aggiungere una casa copia un blocco `{ slug: ..., }` dentro `STRUTTURE`, poi esegui `node build.js`.
 
 ## Da completare
 1. **Foto reali**: solo Shardana House ha foto vere; le altre case usano foto segnaposto di Unsplash.

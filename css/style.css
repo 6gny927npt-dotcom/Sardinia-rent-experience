@@ -370,8 +370,8 @@ p { margin: 0 0 1em; }
 
 /* Selettore lingua IT / EN */
 .lang-switch { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--sky); margin-left: 1.25rem; order: 3; }
-.lang-switch button { border: 0; background: transparent; padding: .35rem .6rem; border-radius: 999px; font: 600 .75rem var(--sans); letter-spacing: .06em; color: var(--sea); cursor: pointer; }
-.lang-switch button[aria-pressed="true"] { background: #fff; color: var(--sea-2); box-shadow: 0 1px 4px rgba(26,58,74,.15); }
+.lang-switch a { display: block; border: 0; background: transparent; padding: .35rem .6rem; border-radius: 999px; font: 600 .75rem/1.2 var(--sans); letter-spacing: .06em; color: var(--sea); cursor: pointer; text-decoration: none; }
+.lang-switch a[aria-current="true"] { background: #fff; color: var(--sea-2); box-shadow: 0 1px 4px rgba(26,58,74,.15); }
 .nav { order: 2; }
 .brand { order: 1; }
 .menu-btn { order: 4; }

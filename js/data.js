@@ -6,6 +6,8 @@
 
 const SITE = {
   nome: "Sardinia Rent Experience",
+  // Indirizzo del sito online (serve a Google: sitemap, link canonici, anteprime). Dopo averlo cambiato, rigenera le pagine (vedi README)
+  url: "https://www.sardiniarentexperience.com",
   motto: "I tuoi compagni di viaggio alla scoperta dell'isola",
   intro:
     "Case vacanza selezionate nel Nord-Est della Sardegna, vicino alle spiagge più belle, con host dedicati ed escursioni esclusive per vivere un'esperienza autentica tra mare, natura e relax.",
