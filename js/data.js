@@ -141,8 +141,8 @@ const STRUTTURE = [
       "**Interni.** Camere confortevoli, cucina moderna completamente attrezzata e zona living pensata per godersi la vista.\n\n" +
       "**Ideale per** coppie e piccoli gruppi che cercano privacy e un contatto autentico con il mare.",
     // Vecchie foto Imgur: tko56xP, H6CQUAC, QwwZ7e0, 3FBdq1F, AHbexqI, GdhTFks
-    anteprima: ["esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-03", "interni-05"].map((f) => `img/the-view/${f}.jpg`),
-    foto: ["esterni-02", "esterni-03", "esterni-04", "esterni-01", "esterni-05", "interni-01", "interni-02", "interni-03", "interni-04", "interni-05", "interni-06", "interni-07"].map((f) => `img/the-view/${f}.jpg`),
+    anteprima: ["esterni-02", "esterni-03", "esterni-06", "esterni-04", "interni-01", "interni-02"].map((f) => `img/the-view/${f}.jpg`),
+    foto: ["esterni-02", "esterni-03", "esterni-06", "esterni-07", "esterni-04", "esterni-01", "esterni-05", "interni-01", "interni-02"].map((f) => `img/the-view/${f}.jpg`),
     servizi: ["Wi-Fi", "Aria condizionata", "Cucina con forno e piano a induzione", "Vista mare tra i pini", "Giardino privato in pineta", "Accesso al mare", "Terrazza con tavolo da pranzo", "Barbecue in muratura", "TV", "Divano", "Parcheggio", "Animali ammessi"],
     prenota: null, // aggiungi il link Octorate quando disponibile
   },
