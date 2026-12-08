@@ -59,6 +59,17 @@
       ${text ? `<p class="lead">${text}</p>` : ""}
     </header>`;
 
+  /* Icone a linea per i punti di forza */
+  const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const ICONE = {
+    mare: svg('<path d="M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/>'),
+    casa: svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'),
+    zampa: svg('<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 11c-3 0-5.5 4-5.5 6.2 0 1.6 1.4 2.3 3 1.8l1.5-.5c.6-.2 1.4-.2 2 0l1.5.5c1.6.5 3-.2 3-1.8C17.5 15 15 11 12 11z"/>'),
+    barca: svg('<path d="M3 15h15l3-3"/><path d="M4 15l1.5 4h11l2.5-4"/><path d="M9 15V9h4l2 6"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>'),
+    chat: svg('<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'),
+    chiave: svg('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M18 5l2 2"/>'),
+  };
+
   /* ---------- Pagine ---------- */
 
   const pages = {
@@ -89,11 +100,12 @@
             </label>
             <button class="btn btn-primary" type="submit">Cerca la tua casa</button>
           </form>
-          <ul class="hero-trust fade-up d3" aria-label="I nostri punti di forza">
-            ${PUNTI_FORZA.map((t) => `<li>${t}</li>`).join("")}
-          </ul>
         </div>
         <svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 Q360,0 720,100 T1440,100 L1440,200 L0,200 Z" fill="#f8fafb"/></svg>
+      </section>
+
+      <section class="container features" aria-label="I nostri punti di forza">
+        ${PUNTI_FORZA.map(([ic, t, d]) => `<div class="feature"><span class="feature-ic" aria-hidden="true">${ICONE[ic] || ""}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join("")}
       </section>
 
       <section class="container section" id="strutture">
@@ -125,15 +137,6 @@
           </div>
           <a class="btn btn-light btn-lg" href="#escursioni">Vedi le escursioni</a>
         </div>
-      </section>
-
-      <section class="container section why">
-        ${[
-          ["Case selezionate", "Nel Nord-Est, vicino alle spiagge più belle"],
-          ["Host dedicati", "Ti seguiamo prima e durante il soggiorno"],
-          ["Escursioni in gommone", "Maddalena, Orosei e Tavolara"],
-          ["Animali benvenuti", "Tutte le nostre case accettano animali"],
-        ].map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
       </section>`;
     },
 

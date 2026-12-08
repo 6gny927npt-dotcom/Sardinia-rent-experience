@@ -179,18 +179,15 @@ const STRUTTURE = [
 ];
 
 /* Filtri mostrati in home: [chiave, etichetta, funzione di confronto] */
-/* Punti di forza mostrati sotto la ricerca in home (solo informativi, non cliccabili) */
+/* Punti di forza mostrati sotto l'apertura della home (solo informativi).
+   Icone disponibili: mare, casa, zampa, barca, chat, chiave */
 const PUNTI_FORZA = [
-  "Case selezionate",
-  "A pochi passi dal mare",
-  "Vista mare",
-  "Giardino e barbecue",
-  "Animali ammessi",
-  "Wi-Fi e aria condizionata",
-  "Escursioni in gommone",
-  "Host locali",
-  "Prenotazione diretta",
-  "Assistenza su WhatsApp",
+  ["mare", "Vicino al mare", "Spiagge raggiungibili in pochi minuti"],
+  ["casa", "Case selezionate", "Curate nei dettagli, con giardino o terrazza"],
+  ["zampa", "Animali ammessi", "In tutte le nostre case"],
+  ["barca", "Escursioni in gommone", "Maddalena, Orosei e Tavolara"],
+  ["chat", "Host locali", "Assistenza su WhatsApp prima e durante il soggiorno"],
+  ["chiave", "Prenotazione diretta", "Nessun intermediario, parli con noi"],
 ];
 
 const FILTRI = [
