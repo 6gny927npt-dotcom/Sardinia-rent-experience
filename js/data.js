@@ -10,7 +10,7 @@ const SITE = {
   intro:
     "Case vacanza selezionate nel Nord-Est della Sardegna, vicino alle spiagge più belle, con host dedicati ed escursioni esclusive per vivere un'esperienza autentica tra mare, natura e relax.",
   logo: "https://i.imgur.com/I2EN5m7.png",
-  heroImage: "https://i.imgur.com/wulADOD.jpeg",
+  heroImage: "img/shardana/esterni-01.jpg",
   telefono: "+39 379 195 0214",
   email: "sardiniarentexperience@gmail.com",
   whatsappNumero: "393791950214",
@@ -40,7 +40,8 @@ const STRUTTURE = [
       "Villetta con vista unica sul mare e ampio giardino privato, ideale per famiglie e gruppi in cerca di una posizione esclusiva tra comfort e tranquillità.",
     descrizione:
       "Villetta fronte mare con giardino privato, ideale per un'esperienza unica a contatto con la natura. Accesso diretto alla spiaggia e panorama mozzafiato sul mare. Perfetta per famiglie che cercano il massimo del comfort e della tranquillità.",
-    foto: ["wulADOD.jpeg", "eP3mTVm.jpeg", "ZHaFP7h.jpeg"].map(IMG),
+    // Foto caricate nel sito (cartella img/shardana). La prima è la copertina.
+    foto: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `img/shardana/esterni-${String(n).padStart(2, "0")}.jpg`),
     servizi: ["Wi-Fi", "Vista mare", "Giardino privato", "Barbecue", "Cucina attrezzata", "Accesso alla spiaggia", "Animali ammessi"],
     prenota: OCTORATE("503660", "770505"),
   },
