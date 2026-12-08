@@ -84,7 +84,8 @@ const STRUTTURE = [
       "**Spazi esterni.** Il giardino è arredato con tavoli e posti a sedere, perfetto per cene al tramonto o un caffè con lo sguardo sull'orizzonte. Un percorso privato conduce verso il mare.\n\n" +
       "**Interni.** Camere confortevoli, cucina moderna completamente attrezzata e zona living pensata per godersi la vista.\n\n" +
       "**Ideale per** coppie e piccoli gruppi che cercano privacy e un contatto autentico con il mare.",
-    foto: ["tko56xP.jpeg", "H6CQUAC.jpeg", "QwwZ7e0.jpeg", "3FBdq1F.jpeg", "AHbexqI.jpeg", "GdhTFks.jpeg"].map(IMG),
+    // Vecchie foto Imgur: tko56xP, H6CQUAC, QwwZ7e0, 3FBdq1F, AHbexqI, GdhTFks
+    foto: ["img/the-view/provvisoria.jpg"],
     servizi: ["Wi-Fi", "Aria condizionata", "Cucina moderna", "Vista mare panoramica", "Giardino privato", "Accesso al mare", "Terrazza", "Parcheggio", "Arredo esterno", "Animali ammessi"],
     prenota: null, // aggiungi il link Octorate quando disponibile
   },
@@ -153,7 +154,8 @@ const STRUTTURE = [
     breve: "Nel cuore di San Teodoro, comoda a locali, ristoranti e attività del centro, con il mare facilmente raggiungibile.",
     descrizione:
       "Casa vacanze nel cuore di San Teodoro, in posizione strategica e comoda a tutti i principali locali, ristoranti e attività del centro. Il mare è facilmente raggiungibile: la soluzione ideale per chi vuole vivere la vacanza senza rinunciare a comfort, divertimento e relax.",
-    foto: ["2SuUhyB.png", "LXZn7Kc.jpeg"].map(IMG),
+    // Vecchie foto Imgur: 2SuUhyB.png, LXZn7Kc.jpeg
+    foto: ["img/central/provvisoria.jpg"],
     servizi: ["Wi-Fi", "In centro", "Cucina moderna", "Giardino", "Terrazza", "Parcheggio", "Vicino a ristoranti e locali", "Animali ammessi"],
     prenota: null,
   },
@@ -166,7 +168,8 @@ const STRUTTURE = [
     breve: "Vista mare eccezionale, ampio giardino privato e piscina privata per una vacanza di comfort e bellezza.",
     descrizione:
       "Splendida casa vacanze con vista mare eccezionale, immersa in un ampio giardino privato che regala privacy e relax. La piscina privata completa l'esperienza, offrendo uno spazio esclusivo dove godersi il panorama e il silenzio.",
-    foto: ["71ncDXo.png", "Y6tFpJQ.jpeg"].map(IMG),
+    // Vecchie foto Imgur: 71ncDXo.png, Y6tFpJQ.jpeg
+    foto: ["img/la-baia/provvisoria.jpg"],
     servizi: ["Wi-Fi", "Piscina privata", "Vista mare", "Giardino privato", "Terrazza", "Parcheggio", "Animali ammessi"],
     prenota: null,
   },
