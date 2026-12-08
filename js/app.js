@@ -486,6 +486,70 @@
     });
   }
 
+  /* Foto a schermo intero: tocca una foto nella pagina della casa per ingrandirla */
+  function initLightbox(root) {
+    const car = $(".detail-media", root);
+    if (!car) return;
+    const imgs = $$(".slide img", car).map((im) => ({ src: im.getAttribute("src"), alt: im.alt }));
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.hidden = true;
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", t("Foto ingrandita", "Enlarged photo"));
+    lb.innerHTML = `
+      <button class="lb-close" type="button" aria-label="${t("Chiudi", "Close")}">×</button>
+      ${imgs.length > 1 ? `<button class="lb-btn prev" type="button" aria-label="${t("Foto precedente", "Previous photo")}">‹</button>
+      <button class="lb-btn next" type="button" aria-label="${t("Foto successiva", "Next photo")}">›</button>` : ""}
+      <img alt="">
+      <p class="lb-count" aria-live="polite"></p>`;
+    document.body.appendChild(lb);
+    const big = $("img", lb), count = $(".lb-count", lb);
+    let i = 0, prima = null;
+    const show = (n) => {
+      i = (n + imgs.length) % imgs.length;
+      big.src = imgs[i].src;
+      big.alt = imgs[i].alt;
+      count.textContent = `${i + 1} / ${imgs.length}`;
+    };
+    const open = (n) => {
+      prima = document.activeElement;
+      show(n);
+      lb.hidden = false;
+      document.body.classList.add("lb-open");
+      $(".lb-close", lb).focus();
+    };
+    const close = () => {
+      lb.hidden = true;
+      document.body.classList.toggle("lb-open", false);
+      /* il carosello della pagina resta sulla foto vista per ultima */
+      $$("[data-goto]", root)[i]?.click();
+      prima?.focus();
+    };
+    /* le foto sono sovrapposte: si apre quella visibile in quel momento */
+    const track = $(".carousel-track", car);
+    track.style.cursor = "zoom-in";
+    track.addEventListener("click", () => open(Math.max(0, $$(".slide", car).findIndex((f) => f.classList.contains("is-active")))));
+    $(".lb-close", lb).addEventListener("click", close);
+    $(".lb-btn.prev", lb)?.addEventListener("click", () => show(i - 1));
+    $(".lb-btn.next", lb)?.addEventListener("click", () => show(i + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(i - 1);
+      else if (e.key === "ArrowRight") show(i + 1);
+    });
+    let x0 = null;
+    lb.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+
   function initFilters(root) {
     const chips = [...$$("[data-filter]", root)], guests = $("[data-guests]", root);
     if (!chips.length) return;
@@ -633,6 +697,7 @@
 
   $("#year").textContent = new Date().getFullYear();
   initCarousels(app);
+  initLightbox(app);
   initFilters(app);
   initForms(app);
   initBooking(app);
