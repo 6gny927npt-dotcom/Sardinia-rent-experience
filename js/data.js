@@ -65,7 +65,9 @@ const STRUTTURE = [
       "**Cucina.** Completamente attrezzata con frigorifero, freezer, piano cottura, microonde e tutto il necessario.\n\n" +
       "**Spazi esterni.** Patio attrezzato con tavolo e sedie, barbecue e giardino privato per prendere il sole o cenare sotto le stelle. All'esterno è presente anche la lavatrice.\n\n" +
       "**Bagno.** Doccia, lavabo, WC e bidet, con asciugamani e prodotti da bagno a disposizione.",
-    foto: ["f7v2Ai2.jpeg", "i3qFBDM.jpeg", "xq2HSlz.jpeg", "cAYbck5.jpeg", "zlQDD5S.jpeg", "GLWhiCb.jpeg", "60SlzIl.jpeg", "FCwv6JB.jpeg", "HU924j0.jpeg"].map(IMG),
+    // Foto nella cartella img/conchiglia ("anteprima" = scheda in home, "foto" = galleria completa).
+    anteprima: ["esterni-02", "esterni-01", "esterni-03", "interni-01", "interni-04", "interni-05"].map((f) => `img/conchiglia/${f}.jpg`),
+    foto: ["esterni-02", "esterni-01", "esterni-03", "interni-01", "interni-02", "interni-03", "interni-04", "interni-05"].map((f) => `img/conchiglia/${f}.jpg`),
     servizi: ["Wi-Fi", "Giardino privato", "Cucina completa", "Patio con barbecue", "Lavatrice", "Aria condizionata", "Vicino al mare", "Animali ammessi"],
     prenota: OCTORATE("970007", "770658"),
   },
