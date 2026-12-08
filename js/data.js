@@ -179,6 +179,20 @@ const STRUTTURE = [
 ];
 
 /* Filtri mostrati in home: [chiave, etichetta, funzione di confronto] */
+/* Punti di forza mostrati sotto la ricerca in home (solo informativi, non cliccabili) */
+const PUNTI_FORZA = [
+  "Case selezionate",
+  "A pochi passi dal mare",
+  "Vista mare",
+  "Giardino e barbecue",
+  "Animali ammessi",
+  "Wi-Fi e aria condizionata",
+  "Escursioni in gommone",
+  "Host locali",
+  "Prenotazione diretta",
+  "Assistenza su WhatsApp",
+];
+
 const FILTRI = [
   ["tutte", "Tutte", () => true],
   ["budoni", "Budoni", (s) => s.localita === "Budoni"],

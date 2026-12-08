@@ -89,12 +89,8 @@
             </label>
             <button class="btn btn-primary" type="submit">Cerca la tua casa</button>
           </form>
-          <ul class="hero-trust fade-up d3">
-            <li><strong>${STRUTTURE.length}</strong> case selezionate</li>
-            <li><strong>3</strong> località</li>
-            <li>Animali ammessi</li>
-            <li>Prenotazione diretta</li>
-            <li>Risposta rapida su WhatsApp</li>
+          <ul class="hero-trust fade-up d3" aria-label="I nostri punti di forza">
+            ${PUNTI_FORZA.map((t) => `<li>${t}</li>`).join("")}
           </ul>
         </div>
         <svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 Q360,0 720,100 T1440,100 L1440,200 L0,200 Z" fill="#f8fafb"/></svg>
