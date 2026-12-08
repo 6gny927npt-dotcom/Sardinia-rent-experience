@@ -40,8 +40,14 @@ const STRUTTURE = [
       "Villetta con vista unica sul mare e ampio giardino privato, ideale per famiglie e gruppi in cerca di una posizione esclusiva tra comfort e tranquillità.",
     descrizione:
       "Villetta fronte mare con giardino privato, ideale per un'esperienza unica a contatto con la natura. Accesso diretto alla spiaggia e panorama mozzafiato sul mare. Perfetta per famiglie che cercano il massimo del comfort e della tranquillità.",
-    // Foto caricate nel sito (cartella img/shardana). La prima è la copertina.
-    foto: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `img/shardana/esterni-${String(n).padStart(2, "0")}.jpg`),
+    // Foto nella cartella img/shardana.
+    // "anteprima" = le foto del carosello nella scheda in home (la prima è la copertina).
+    // "foto" = tutte le foto, nell'ordine della galleria nella pagina della casa.
+    anteprima: ["esterni-01", "esterni-07", "esterni-03", "esterni-02", "esterni-06", "interni-03", "interni-02"].map((f) => `img/shardana/${f}.jpg`),
+    foto: [
+      "esterni-01", "esterni-07", "esterni-03", "esterni-02", "esterni-06", "esterni-05", "esterni-04", "esterni-08", "esterni-09",
+      "interni-03", "interni-08", "interni-02", "interni-06", "interni-01", "interni-04", "interni-05", "interni-07",
+    ].map((f) => `img/shardana/${f}.jpg`),
     servizi: ["Wi-Fi", "Vista mare", "Giardino privato", "Barbecue", "Cucina attrezzata", "Accesso alla spiaggia", "Animali ammessi"],
     prenota: OCTORATE("503660", "770505"),
   },

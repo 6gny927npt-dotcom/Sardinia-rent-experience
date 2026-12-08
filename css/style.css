@@ -147,6 +147,8 @@ p { margin: 0 0 1em; }
 .car-dots { position: absolute; bottom: .7rem; right: .9rem; display: flex; gap: 5px; }
 .car-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); }
 .car-dots span.on { background: #fff; }
+.car-count { position: absolute; bottom: .7rem; right: .9rem; background: rgba(26,58,74,.7); color: #fff; font-size: .8rem; font-weight: 600; padding: .25rem .65rem; border-radius: 999px; }
+.thumbs { position: relative; scroll-behavior: smooth; }
 
 /* Fascia escursioni */
 .band { background: linear-gradient(135deg, #0099cc 0%, #006b8f 60%, #1a3a4a 100%); color: rgba(255,255,255,.9); }
