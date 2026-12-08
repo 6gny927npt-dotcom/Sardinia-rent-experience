@@ -249,7 +249,7 @@ const ESCURSIONI = [
   },
   {
     nome: "Area marina di Tavolara e Molara",
-    foto: "img/escursioni/tavolara-foto.jpg",
+    foto: "img/escursioni/tavolara-gommone.jpg",
     descrizione:
       "Partenza alle 9:00 e rientro alle 18:00, per vivere al meglio i colori che quest'isola magica sa regalare.",
     orari: "9:00 – 18:00",
