@@ -230,13 +230,13 @@
       <div class="container narrow section">
         <img class="page-logo" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="160" height="160">
         ${pageHead("Chi siamo", "Ospitalità autentica, nel cuore della Sardegna",
-          `Dal ${SITE.annoFondazione}, Sardinia Rent Experience nasce dalla passione per il mare, la natura e l'ospitalità autentica. Selezioniamo poche strutture curate nei dettagli, per garantire ai nostri ospiti comfort, privacy e un contatto diretto con la bellezza della Sardegna.`)}
+          `Dal ${SITE.annoFondazione}, Sardinia Rent Experience nasce dalla passione per il mare, la natura e l'ospitalità autentica. Selezioniamo strutture curate nei dettagli, per garantire ai nostri ospiti comfort, privacy e un contatto diretto con la bellezza della Sardegna.`)}
         <h2>La nostra filosofia</h2>
         <p>Crediamo in un turismo attento e rispettoso del territorio: ogni casa è scelta per la sua posizione, per la qualità degli spazi e per l'atmosfera che sa trasmettere.</p>
         <p>Accompagniamo i nostri ospiti dalla richiesta di informazioni al rientro a casa, offrendo consigli su spiagge, ristoranti, escursioni e piccole esperienze locali.</p>
         <div class="why boxed">
           ${[
-            ["Selezione curata", "Poche strutture scelte con attenzione"],
+            ["Selezione curata", "Strutture selezionate con attenzione"],
             ["Assistenza dedicata", "Prima e durante il soggiorno"],
             ["Conoscenza locale", "Esperienza diretta del territorio"],
             ["Consigli personalizzati", "Spiagge, ristoranti e attività"],
