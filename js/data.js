@@ -6,357 +6,194 @@
 
 const SITE = {
   nome: "Sardinia Rent Experience",
-  sottotitolo: "Villette e case nella costa est della Sardegna",
-  logo: "https://i.imgur.com/PeSraIq.png",
-  email: "info@sardiniarentexperience.com",
-  whatsapp: "https://wa.me/message/EII3SRQHAIBXG1",
-  // Link base del motore di prenotazione Octorate
-  octorateBase: "https://book.octorate.com/octobook/site/reservation/calendar.xhtml?codice=503660",
-  heroImage: "https://i.imgur.com/HAim09K.jpeg",
+  motto: "I tuoi compagni di viaggio alla scoperta dell'isola",
+  intro:
+    "Case vacanza selezionate nel Nord-Est della Sardegna, vicino alle spiagge più belle, con host dedicati ed escursioni esclusive per vivere un'esperienza autentica tra mare, natura e relax.",
+  logo: "https://i.imgur.com/I2EN5m7.png",
+  heroImage: "https://i.imgur.com/wulADOD.jpeg",
+  telefono: "+39 379 195 0214",
+  email: "sardiniarentexperience@gmail.com",
+  whatsappNumero: "393791950214",
+  indirizzo: "Via Parigi, 1 — Budoni (SS)",
+  mappa: "https://maps.google.com/maps?q=Via+Parigi,+1+Budoni,+Sardegna",
+  orari: "Lunedì – Domenica, 9:00 – 22:00",
+  facebook: "https://www.facebook.com/sardiniarentexperience",
+  instagram: "https://www.instagram.com/sardiniarentexperience/",
+  annoFondazione: 2021,
   // Le recensioni restano nascoste finché non inserisci quelle vere (vedi RECENSIONI sotto)
   mostraRecensioni: false,
 };
 
-/* Immagini segnaposto: sostituiscile con le foto reali delle case */
-const U = (id) => `https://images.unsplash.com/${id}?w=1200&q=75&auto=format&fit=crop`;
+const OCTORATE = (codice, room) =>
+  `https://book.octorate.com/octobook/site/reservation/calendar.xhtml?codice=${codice}&room=${room}`;
+const IMG = (id) => `https://i.imgur.com/${id}`;
 
+/* tag usati dai filtri: piscina, vista-mare, giardino, fronte-mare */
 const STRUTTURE = [
   {
     slug: "shardana",
     nome: "Shardana House",
-    etichetta: "Fronte mare",
-    ospiti: 6,
-    camere: 2,
-    tag: ["fronte-mare", "giardino"],
-    breve: "Villetta fronte mare con giardino privato, vista aperta e accesso diretto alla spiaggia.",
-    titolo: "La casa dei tuoi sogni, con i piedi nella sabbia e il cuore nel mare",
+    localita: "Budoni",
+    ospiti: 8,
+    tag: ["vista-mare", "giardino", "fronte-mare"],
+    breve:
+      "Villetta con vista unica sul mare e ampio giardino privato, ideale per famiglie e gruppi in cerca di una posizione esclusiva tra comfort e tranquillità.",
     descrizione:
-      "Immagina di svegliarti con il rumore delle onde, fare colazione sulla terrazza guardando l'orizzonte infinito e scendere in spiaggia in pochi secondi. Shardana House è tutto questo: una villetta luminosa e accogliente, perfetta per chi vuole vivere il mare dalla mattina alla sera.",
-    roomId: "770505",
-    immagini: [
-      { src: "https://i.imgur.com/HAim09K.jpeg", alt: "Vista mare dalla terrazza" },
-      { src: "https://i.imgur.com/8L71jcY.jpeg", alt: "Esterno della casa" },
-    ],
-    servizi: [
-      ["🏖️", "Fronte mare", "Accesso diretto alla spiaggia, senza attraversare strade"],
-      ["🌅", "Terrazza vista mare", "Perfetta per colazioni, aperitivi e cene sotto le stelle"],
-      ["❄️", "Aria condizionata", "In tutti gli ambienti per il massimo comfort"],
-      ["📶", "Wi-Fi veloce", "Connessione ad alta velocità in tutta la casa"],
-      ["🍳", "Cucina attrezzata", "Tutto il necessario per cucinare come a casa"],
-      ["🚙", "Parcheggio privato", "Posto auto riservato e custodito"],
-      ["🛏️", "2 camere matrimoniali", "Spaziose e luminose"],
-      ["📺", "Smart TV", "Con Netflix e servizi streaming"],
-      ["🚿", "Doccia esterna", "Comoda per risciacquarsi dopo il mare"],
-      ["🌳", "Giardino privato", "Spazio verde recintato per momenti di relax"],
-    ],
-  },
-  {
-    slug: "mirto",
-    nome: "Mirto House",
-    etichetta: "100 m dal mare",
-    ospiti: 6,
-    camere: 2,
-    tag: ["vicino-mare", "giardino"],
-    breve: "Appartamento con giardino privato a pochi passi dalla spiaggia, ideale per famiglie e coppie.",
-    titolo: "Praticità e comfort a due passi dal mare",
-    descrizione:
-      "Perfetta per chi vuole godersi la spiaggia senza rinunciare alla comodità di un appartamento funzionale e ben organizzato. Mirto House è a soli 100 metri dal mare: esci, attraversi la strada e sei già in spiaggia. Ideale per famiglie con bambini o coppie che cercano semplicità e relax.",
-    immagini: [
-      { src: U("photo-1502672260266-1c1ef2d93688"), alt: "Spiaggia raggiungibile a piedi in 2 minuti" },
-      { src: U("photo-1556912173-46c336c7fd55"), alt: "Zona giorno con cucina open space" },
-      { src: U("photo-1600596542815-ffad4c1539a9"), alt: "Balcone abitabile per colazioni all'aperto" },
-    ],
-    servizi: [
-      ["📏", "100 m dal mare", "Spiaggia raggiungibile a piedi in 2 minuti"],
-      ["🛏️", "2 camere da letto", "Una matrimoniale e una doppia"],
-      ["❄️", "Aria condizionata", "In zona living per il massimo comfort"],
-      ["🍽️", "Cucina attrezzata", "Con lavastoviglie e tutto il necessario"],
-      ["🧺", "Lavatrice", "Per soggiorni più lunghi e pratici"],
-      ["📶", "Wi-Fi", "Connessione internet gratuita"],
-      ["☕", "Balcone abitabile", "Perfetto per colazioni e cene all'aperto"],
-      ["🅿️", "Parcheggio pubblico", "Disponibile nelle immediate vicinanze"],
-      ["🌳", "Giardino privato", "Spazio verde recintato per momenti all'aperto"],
-    ],
+      "Villetta fronte mare con giardino privato, ideale per un'esperienza unica a contatto con la natura. Accesso diretto alla spiaggia e panorama mozzafiato sul mare. Perfetta per famiglie che cercano il massimo del comfort e della tranquillità.",
+    foto: ["wulADOD.jpeg", "eP3mTVm.jpeg", "ZHaFP7h.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "Vista mare", "Giardino privato", "Barbecue", "Cucina attrezzata", "Accesso alla spiaggia", "Animali ammessi"],
+    prenota: OCTORATE("503660", "770505"),
   },
   {
     slug: "conchiglia",
     nome: "Conchiglia House",
-    etichetta: "Giardino & Mare",
+    localita: "Budoni",
     ospiti: 6,
-    camere: 3,
-    tag: ["giardino", "barbecue"],
-    breve: "Villetta con giardino privato e area esterna attrezzata, perfetta per serate all'aperto.",
-    titolo: "Giardino, veranda e mare a pochi minuti",
-    descrizione:
-      "Villetta con giardino privato e area esterna attrezzata, ideale per famiglie e gruppi di amici. La veranda coperta è il cuore della casa: pranzi lunghi, grigliate e serate all'aperto.",
-    immagini: [
-      { src: U("photo-1564013799919-ab600027ffc6"), alt: "Giardino verde a pochi minuti dal mare" },
-      { src: U("photo-1600607687939-ce8a6c25118c"), alt: "Veranda coperta per cene all'aperto" },
-      { src: U("photo-1600566753190-17f0baa2a6c3"), alt: "Spazi interni luminosi e funzionali" },
-    ],
-    servizi: [
-      ["🌳", "Giardino privato recintato", "Ampio spazio verde per relax e giochi"],
-      ["🏡", "Veranda coperta arredata", "Perfetta per pranzi e cene all'aperto"],
-      ["🍖", "Barbecue", "Per grigliate in compagnia"],
-      ["🛏️", "3 camere da letto", "Spaziose e confortevoli"],
-      ["❄️", "Aria condizionata", "In tutti gli ambienti"],
-      ["📶", "Wi-Fi", "Connessione veloce gratuita"],
-      ["🚙", "Posto auto", "Parcheggio privato riservato"],
-      ["🍳", "Cucina accessoriata", "Completa di tutto il necessario"],
-    ],
-  },
-  {
-    slug: "seadas",
-    nome: "Seadas House",
-    etichetta: "Pineta & Mare",
-    ospiti: 4,
-    camere: 2,
-    tag: ["pineta"],
-    breve: "Casa immersa nella pineta, a pochi passi dal mare, per chi cerca quiete e ombra naturale.",
-    titolo: "Il profumo dei pini e il fresco naturale",
-    descrizione:
-      "Casa avvolta dal verde della pineta, perfetta per chi ama il profumo dei pini e il fresco naturale. La spiaggia si raggiunge a piedi e la veranda ombreggiata è il posto ideale per riposare dopo il mare.",
-    immagini: [
-      { src: U("photo-1512917774080-9991f1c4c750"), alt: "Casa immersa nella pineta" },
-      { src: U("photo-1600585154340-be6161a56a0c"), alt: "Veranda ombreggiata per il relax" },
-      { src: U("photo-1600607687644-c7171b42498b"), alt: "Zona living" },
-    ],
-    servizi: [
-      ["🌲", "Pineta privata"],
-      ["🏡", "Veranda arredata"],
-      ["🛏️", "2 camere da letto"],
-      ["🍳", "Cucina attrezzata"],
-      ["❄️", "Aria condizionata"],
-      ["📶", "Wi-Fi"],
-      ["🚙", "Posto auto"],
-      ["🥾", "Percorsi natura nei dintorni"],
-    ],
-  },
-  {
-    slug: "vermentino",
-    nome: "Vermentino House",
-    etichetta: "Giardino & Natura",
-    ospiti: 4,
-    camere: 3,
     tag: ["giardino"],
-    breve: "Villetta con ampio giardino, ideale per chi desidera privacy e contatto con la natura.",
-    titolo: "Privacy e spazi verdi curati",
+    breve: "Casa luminosa a contatto con la natura, perfetta per chi cerca comfort e tranquillità vicino al mare.",
     descrizione:
-      "Villetta circondata dal verde, con spazi esterni ampi e curati, perfetta per chi cerca privacy. Interni luminosi e moderni e una zona solarium tutta per voi.",
-    immagini: [
-      { src: U("photo-1600585154526-990dced4db0d"), alt: "Giardino curato e recintato" },
-      { src: U("photo-1600566753086-00f18fb6b3ea"), alt: "Interni luminosi e moderni" },
-      { src: U("photo-1600607687920-4e2a09cf159d"), alt: "Zona solarium esterna" },
-    ],
-    servizi: [
-      ["🌳", "Ampio giardino privato"],
-      ["🍽️", "Zona pranzo esterna"],
-      ["🛏️", "3 camere da letto"],
-      ["❄️", "Aria condizionata"],
-      ["🍳", "Cucina attrezzata"],
-      ["📶", "Wi-Fi"],
-      ["🚙", "Posto auto"],
-      ["🤫", "Contesto tranquillo e riservato"],
-    ],
-  },
-  {
-    slug: "carasau",
-    nome: "Carasau House",
-    etichetta: "Natura & Relax",
-    ospiti: 4,
-    camere: 2,
-    tag: [],
-    breve: "Spazi luminosi e zona living accogliente per momenti di puro relax dopo il mare.",
-    titolo: "Una vacanza lenta, tra natura, letture e tramonti",
-    descrizione:
-      "Una casa pensata per chi desidera una vacanza lenta, tra natura, letture e tramonti sul mare. Salotto accogliente, angolo lettura e uno spazio esterno perfetto per l'aperitivo.",
-    immagini: [
-      { src: U("photo-1600607687939-ce8a6c25118c"), alt: "Salotto accogliente per il relax serale" },
-      { src: U("photo-1600566752355-35792bedcfea"), alt: "Zona lettura e musica" },
-      { src: U("photo-1600573472550-8090b5e0745e"), alt: "Spazio esterno per aperitivi al tramonto" },
-    ],
-    servizi: [
-      ["🛋️", "Zona living ampia e luminosa"],
-      ["📚", "Angolo lettura"],
-      ["🛏️", "2 camere da letto"],
-      ["❄️", "Aria condizionata"],
-      ["📶", "Wi-Fi"],
-      ["🍳", "Cucina attrezzata"],
-      ["🌿", "Spazio esterno arredato"],
-      ["🚙", "Parcheggio"],
-    ],
+      "Conchiglia House ti accoglie per la tua vacanza estiva a contatto con la natura. Una casa luminosa, perfetta per chi cerca comfort e tranquillità vicino al mare.\n\n" +
+      "**Camere da letto.** Due camere matrimoniali spaziose, con letti confortevoli e biancheria inclusa, armadi e finestre che garantiscono luce naturale.\n\n" +
+      "**Zona living.** Ampia e dotata di un comodo divano letto, ideale per rilassarsi.\n\n" +
+      "**Cucina.** Completamente attrezzata con frigorifero, freezer, piano cottura, microonde e tutto il necessario.\n\n" +
+      "**Spazi esterni.** Patio attrezzato con tavolo e sedie, barbecue e giardino privato per prendere il sole o cenare sotto le stelle. All'esterno è presente anche la lavatrice.\n\n" +
+      "**Bagno.** Doccia, lavabo, WC e bidet, con asciugamani e prodotti da bagno a disposizione.",
+    foto: ["f7v2Ai2.jpeg", "i3qFBDM.jpeg", "xq2HSlz.jpeg", "cAYbck5.jpeg", "zlQDD5S.jpeg", "GLWhiCb.jpeg", "60SlzIl.jpeg", "FCwv6JB.jpeg", "HU924j0.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "Giardino privato", "Cucina completa", "Patio con barbecue", "Lavatrice", "Aria condizionata", "Vicino al mare", "Animali ammessi"],
+    prenota: OCTORATE("970007", "770658"),
   },
   {
     slug: "the-view",
     nome: "The View House",
-    etichetta: "Vista panoramica",
+    localita: "Budoni",
     ospiti: 4,
-    camere: 2,
-    tag: ["vista-mare"],
-    breve: "Attico con terrazza panoramica sul mare, perfetto per aperitivi al tramonto.",
-    titolo: "Aperitivi e cene con vista sul tramonto",
+    tag: ["vista-mare", "giardino"],
+    breve: "Appartamento con vista unica sul mare raggiungibile tramite giardino privato, per vivere a pieno i colori della zona.",
     descrizione:
-      "Attico con terrazza panoramica sul mare, per chi sogna aperitivi e cene con vista sul tramonto. Ampia zona living con vetrate e camere affacciate sul mare.",
-    immagini: [
-      { src: U("photo-1600607687644-aac4c3eac7f4"), alt: "Terrazza panoramica sul mare" },
-      { src: U("photo-1600607687920-4e2a09cf159d"), alt: "Zona living con vista" },
-      { src: U("photo-1600566753151-384129cf4e3e"), alt: "Camere con affaccio sul mare" },
-    ],
-    servizi: [
-      ["🌅", "Terrazza panoramica fronte mare"],
-      ["🍽️", "Zona pranzo esterna"],
-      ["🪟", "Ampia zona living con vetrate"],
-      ["❄️", "Aria condizionata"],
-      ["📶", "Wi-Fi ad alta velocità"],
-      ["🍳", "Cucina moderna attrezzata"],
-      ["🛏️", "Due/tre camere da letto"],
-      ["🚙", "Posto auto"],
-    ],
+      "The View House è il rifugio perfetto per chi desidera svegliarsi con una vista straordinaria sul mare della Sardegna. L'appartamento offre una prospettiva privilegiata sulla costa, accessibile direttamente dal giardino privato.\n\n" +
+      "**Posizione.** Il mare si raggiunge attraverso il giardino privato, e la vista panoramica è visibile da quasi ogni angolo della casa.\n\n" +
+      "**Spazi esterni.** Il giardino è arredato con tavoli e posti a sedere, perfetto per cene al tramonto o un caffè con lo sguardo sull'orizzonte. Un percorso privato conduce verso il mare.\n\n" +
+      "**Interni.** Camere confortevoli, cucina moderna completamente attrezzata e zona living pensata per godersi la vista.\n\n" +
+      "**Ideale per** coppie e piccoli gruppi che cercano privacy e un contatto autentico con il mare.",
+    foto: ["tko56xP.jpeg", "H6CQUAC.jpeg", "QwwZ7e0.jpeg", "3FBdq1F.jpeg", "AHbexqI.jpeg", "GdhTFks.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "Aria condizionata", "Cucina moderna", "Vista mare panoramica", "Giardino privato", "Accesso al mare", "Terrazza", "Parcheggio", "Arredo esterno", "Animali ammessi"],
+    prenota: null, // aggiungi il link Octorate quando disponibile
   },
   {
-    slug: "sa-petra-ruja",
-    nome: "Sa Petra Ruja House",
-    etichetta: "Pietra rossa",
-    ospiti: 6,
-    camere: 3,
+    slug: "seadas",
+    nome: "Seadas House",
+    localita: "Budoni",
+    ospiti: 4,
+    tag: [],
+    breve: "Accogliente appartamento immerso nel verde a pochi metri dal mare, ideale per coppie e piccoli gruppi in cerca di relax e natura.",
+    descrizione:
+      "Accogliente appartamento immerso nel verde a pochi metri dal mare, in posizione strategica per visitare le numerose spiagge della zona. Ideale per coppie e piccoli gruppi in cerca di relax e natura.",
+    foto: ["6Kp7yYt.jpeg", "bMyjZt2.jpeg", "OTFS3iZ.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "Aria condizionata", "Cucina attrezzata", "Parcheggio", "Vicino al mare", "Animali ammessi"],
+    prenota: OCTORATE("307691", "793140"),
+  },
+  {
+    slug: "vermentino",
+    nome: "Vermentino House",
+    localita: "Budoni",
+    ospiti: 4,
     tag: ["giardino"],
-    breve: "Casa caratteristica in pietra rossa, con fascino autentico e comfort moderni.",
-    titolo: "Il fascino autentico della pietra rossa",
+    breve: "Appartamento a pochi metri dal mare con ampia terrazza esterna e giardino condiviso.",
     descrizione:
-      "Una casa che racconta la storia della Sardegna attraverso la sua architettura tradizionale in pietra rossa. Spazi ampi e luminosi si fondono con il calore dei materiali naturali, creando un'atmosfera unica e accogliente.",
-    immagini: [
-      { src: U("photo-1522708323590-d24dbb6b0267"), alt: "Facciata in pietra rossa caratteristica" },
-      { src: U("photo-1560448204-e02f11c3d0e2"), alt: "Interni con travi a vista" },
-      { src: U("photo-1600607687939-ce8a6c25118c"), alt: "Veranda con vista panoramica" },
-    ],
-    servizi: [
-      ["🏛️", "Architettura tradizionale", "Pietra rossa locale e travi a vista"],
-      ["🛏️", "3 camere da letto", "Spaziose e confortevoli, fino a 6 persone"],
-      ["🏡", "Veranda panoramica", "Perfetta per pranzi e cene all'aperto"],
-      ["❄️", "Aria condizionata", "In tutti gli ambienti"],
-      ["🍳", "Cucina attrezzata", "Completa di tutti gli elettrodomestici"],
-      ["📶", "Wi-Fi veloce", "Connessione ad alta velocità"],
-      ["🚙", "Parcheggio privato", "Posto auto riservato"],
-      ["🌳", "Giardino mediterraneo", "Con piante tipiche della macchia sarda"],
-      ["🏖️", "Vicino al mare", "Spiaggia raggiungibile in pochi minuti"],
-    ],
+      "Appartamento a pochi metri dal mare con ampia terrazza esterna e giardino condiviso, ideale per scoprire tutte le meravigliose spiagge della zona. Perfetto per chi desidera una posizione strategica per esplorare la costa.",
+    foto: ["OTFS3iZ.jpeg", "ElWmZ9a.jpeg", "PNdpswc.jpeg", "3d3Tpnx.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "Vicino alla spiaggia", "Giardino condiviso", "Terrazza", "Cucina", "Aria condizionata", "Parcheggio", "Animali ammessi"],
+    prenota: OCTORATE("732412", "793161"),
   },
   {
-    slug: "the-pool",
-    nome: "The Pool House",
-    etichetta: "Piscina privata",
-    ospiti: 8,
-    camere: 4,
-    tag: ["piscina", "giardino", "barbecue"],
-    breve: "Villa esclusiva con piscina privata, ideale per famiglie numerose e gruppi.",
-    titolo: "Villa esclusiva con piscina privata",
+    slug: "carasau",
+    nome: "Carasau House",
+    localita: "Budoni",
+    ospiti: 6,
+    tag: ["giardino"],
+    breve: "Appartamento a pochi metri dal mare con ampia terrazza e giardino condiviso, base perfetta per famiglie.",
     descrizione:
-      "La soluzione perfetta per famiglie numerose e gruppi di amici. Una villa spaziosa con piscina privata, ampi spazi esterni e tutti i comfort per una vacanza all'insegna del relax e del divertimento.",
-    immagini: [
-      { src: U("photo-1602343168117-bb8ffe3e2e9f"), alt: "Piscina privata con zona solarium" },
-      { src: U("photo-1600585154340-be6161a56a0c"), alt: "Ampia zona living con vista piscina" },
-      { src: U("photo-1600607687920-4e2a09cf159d"), alt: "Area esterna attrezzata per pranzi" },
-    ],
-    servizi: [
-      ["🏊", "Piscina privata", "Grande piscina ad uso esclusivo con zona solarium"],
-      ["🛏️", "4 camere da letto", "Spaziose e luminose, fino a 8 persone"],
-      ["🏡", "Ampio giardino", "Spazio verde recintato con zona pranzo"],
-      ["🍖", "Barbecue", "Per grigliate in compagnia a bordo piscina"],
-      ["❄️", "Aria condizionata", "In tutti gli ambienti della villa"],
-      ["📺", "Smart TV", "Con servizi streaming"],
-      ["🍳", "Cucina professionale", "Attrezzata per grandi gruppi"],
-      ["📶", "Wi-Fi veloce", "Connessione ad alta velocità"],
-      ["🚙", "Parcheggio multiplo", "Spazio per più auto"],
-      ["🧺", "Lavatrice e asciugatrice", "Per soggiorni prolungati"],
-    ],
+      "Appartamento a pochi metri dal mare con ampia terrazza esterna e giardino condiviso, ideale per scoprire tutte le meravigliose spiagge della zona. Una base perfetta per famiglie che vogliono unire il relax all'esplorazione della costa.",
+    foto: ["dbWbTkd.jpeg", "OTFS3iZ.jpeg", "PNdpswc.jpeg", "ACC6kty.jpeg", "0XCTGVV.jpeg", "5spRDZx.jpeg", "2el2ItA.jpeg", "bCqJsUG.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "Vicino alla spiaggia", "Giardino condiviso", "Cucina attrezzata", "Aria condizionata", "Terrazza", "Parcheggio", "Animali ammessi"],
+    prenota: OCTORATE("926167", "793094"),
   },
   {
-    slug: "rosso",
-    nome: "Rosso House",
-    etichetta: "Casa rossa",
-    ospiti: 5,
-    camere: 2,
-    tag: ["giardino", "vicino-mare"],
-    breve: "Appartamento accogliente con giardino, perfetto per coppie e piccole famiglie.",
-    titolo: "Un rifugio intimo con giardino privato",
+    slug: "mirto",
+    nome: "Mirto House",
+    localita: "Budoni",
+    ospiti: 6,
+    tag: ["giardino"],
+    breve: "Appartamento spazioso immerso nella pineta, a soli 100 metri dal mare, con giardino privato e patio.",
     descrizione:
-      "Un rifugio intimo e confortevole, perfetto per coppie e piccole famiglie. Rosso House combina la praticità di un appartamento moderno con il piacere di avere uno spazio verde privato dove rilassarsi dopo una giornata al mare.",
-    immagini: [
-      { src: U("photo-1512917774080-9991f1c4c750"), alt: "Esterno con giardino privato" },
-      { src: U("photo-1600566753190-17f0baa2a6c3"), alt: "Interni moderni e luminosi" },
-      { src: U("photo-1600607687644-c7171b42498b"), alt: "Giardino con zona relax" },
-    ],
-    servizi: [
-      ["🌳", "Giardino privato", "Spazio verde recintato con zona relax"],
-      ["🛏️", "2 camere da letto", "Confortevoli, fino a 5 persone"],
-      ["🛋️", "Zona living moderna", "Luminosa e ben arredata"],
-      ["❄️", "Aria condizionata", "In zona giorno e camere"],
-      ["🍳", "Cucina attrezzata", "Completa di elettrodomestici"],
-      ["📶", "Wi-Fi", "Connessione internet gratuita"],
-      ["🚙", "Posto auto", "Parcheggio riservato"],
-      ["🏖️", "Vicino al mare", "Spiaggia a pochi minuti a piedi"],
-      ["🧺", "Lavatrice", "Per soggiorni più lunghi"],
-    ],
+      "Splendido appartamento a soli 100 metri dal mare, all'interno di un villaggio residenziale privato in pineta. In zona strategica per raggiungere oltre 100 spiagge in circa 20 minuti. Circondata dalla vegetazione mediterranea, Mirto House è il rifugio ideale per chi cerca tranquillità, natura e comfort, con la spiaggia raggiungibile a piedi.",
+    foto: ["3b1JETL.jpeg", "pVWF6FH.jpeg", "i7jlmJX.jpeg", "aOhjimG.jpeg", "AlDIq9G.jpeg", "s3sP6Z0.jpeg", "psVfSdW.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "100 m dal mare", "Giardino privato", "Patio esterno", "Cucina attrezzata", "Aria condizionata", "Animali ammessi"],
+    prenota: OCTORATE("319410", "770706"),
+  },
+  {
+    slug: "central",
+    nome: "Central House",
+    localita: "San Teodoro",
+    ospiti: 4,
+    tag: [],
+    breve: "Nel cuore di San Teodoro, comoda a locali, ristoranti e attività del centro, con il mare facilmente raggiungibile.",
+    descrizione:
+      "Casa vacanze nel cuore di San Teodoro, in posizione strategica e comoda a tutti i principali locali, ristoranti e attività del centro. Il mare è facilmente raggiungibile: la soluzione ideale per chi vuole vivere la vacanza senza rinunciare a comfort, divertimento e relax.",
+    foto: ["2SuUhyB.png", "LXZn7Kc.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "In centro", "Cucina moderna", "Giardino", "Terrazza", "Parcheggio", "Vicino a ristoranti e locali", "Animali ammessi"],
+    prenota: null,
+  },
+  {
+    slug: "la-baia",
+    nome: "La Baia House",
+    localita: "Porto Rotondo",
+    ospiti: 4,
+    tag: ["piscina", "vista-mare", "giardino"],
+    breve: "Vista mare eccezionale, ampio giardino privato e piscina privata per una vacanza di comfort e bellezza.",
+    descrizione:
+      "Splendida casa vacanze con vista mare eccezionale, immersa in un ampio giardino privato che regala privacy e relax. La piscina privata completa l'esperienza, offrendo uno spazio esclusivo dove godersi il panorama e il silenzio.",
+    foto: ["71ncDXo.png", "Y6tFpJQ.jpeg"].map(IMG),
+    servizi: ["Wi-Fi", "Piscina privata", "Vista mare", "Giardino privato", "Terrazza", "Parcheggio", "Animali ammessi"],
+    prenota: null,
   },
 ];
 
-/* Filtri mostrati in home (chiave = valore in "tag") */
+/* Filtri mostrati in home: [chiave, etichetta, funzione di confronto] */
 const FILTRI = [
-  ["tutte", "Tutte"],
-  ["fronte-mare", "Fronte mare"],
-  ["vicino-mare", "Vicino al mare"],
-  ["piscina", "Piscina"],
-  ["giardino", "Giardino"],
-  ["vista-mare", "Vista mare"],
-  ["pineta", "Pineta"],
+  ["tutte", "Tutte", () => true],
+  ["budoni", "Budoni", (s) => s.localita === "Budoni"],
+  ["san-teodoro", "San Teodoro", (s) => s.localita === "San Teodoro"],
+  ["porto-rotondo", "Porto Rotondo", (s) => s.localita === "Porto Rotondo"],
+  ["vista-mare", "Vista mare", (s) => s.tag.includes("vista-mare")],
+  ["piscina", "Piscina", (s) => s.tag.includes("piscina")],
 ];
 
-const ESCURSIONI = {
-  intro:
-    "Vivi un'esperienza indimenticabile esplorando l'Arcipelago della Maddalena e l'Isola di Tavolara. Scegli tra escursioni guidate con skipper esperto o noleggio autonomo per chi ha la patente nautica.",
-  immagine: U("photo-1559827260-dc66d52bef19"),
-  tour: [
-    {
-      tipo: "Giornata intera",
-      nome: "Tour completo con skipper",
-      zona: "Arcipelago della Maddalena",
-      descrizione:
-        "Giornata intera alla scoperta delle isole più belle: La Maddalena, Caprera, Spargi, Budelli (Spiaggia Rosa), Santa Maria e Razzoli. Soste per bagno e snorkeling nelle acque cristalline.",
-      durata: "8 ore · 9:00 – 17:00",
-      capacita: "Fino a 8 persone",
-      include: "Skipper, carburante, attrezzatura snorkeling, aperitivo a bordo",
-      prezzo: "da €600 / giornata",
-    },
-    {
-      tipo: "Mezza giornata al tramonto",
-      nome: "Sunset tour con skipper",
-      zona: "Arcipelago della Maddalena",
-      descrizione:
-        "Escursione pomeridiana per ammirare il tramonto tra le isole. Visita a Spargi e Budelli con aperitivo al tramonto in una caletta esclusiva. Un'esperienza romantica e rilassante.",
-      durata: "4 ore · 16:00 – 20:00",
-      capacita: "Fino a 6 persone",
-      include: "Skipper, carburante, aperitivo con prosecco",
-      prezzo: "da €350 / tour",
-    },
-    {
-      tipo: "Esplora in autonomia",
-      nome: "Noleggio gommone senza skipper",
-      zona: "Arcipelago della Maddalena",
-      descrizione:
-        "Per chi ha la patente nautica: noleggia il gommone e crea il tuo itinerario. Libertà totale di esplorare calette nascoste e spiagge segrete al tuo ritmo.",
-      durata: "Giornata intera o mezza giornata · orari flessibili",
-      capacita: "Fino a 7 persone",
-      include: "Patente nautica obbligatoria",
-      prezzo: "Prezzo su richiesta",
-    },
-  ],
-};
+const ESCURSIONI = [
+  {
+    nome: "Arcipelago della Maddalena",
+    foto: IMG("rwDiByy.jpeg"),
+    descrizione:
+      "Una giornata tra acque cristalline e isole incontaminate. Noleggia un gommone con o senza skipper, con o senza patente nautica, e scopri calette esclusive, spiagge bianchissime e angoli di mare accessibili solo dal mare.",
+  },
+  {
+    nome: "Golfo di Orosei",
+    foto: IMG("HCqqsRt.png"),
+    descrizione:
+      "Uno dei tratti di costa più spettacolari dell'isola, tra alte falesie, grotte marine e spiagge selvagge. Con skipper o in autonomia, con o senza patente, alla scoperta di Cala Luna, Cala Mariolu, Cala Goloritzé e molto altro.",
+  },
+  {
+    nome: "Isola di Tavolara",
+    foto: IMG("IxL49Ew.jpeg"),
+    descrizione:
+      "Boat tour in gommone con o senza skipper: partenza alle 9:00 e rientro alle 18:00, per vivere al meglio i colori che quest'isola magica sa regalare.",
+    orari: "9:00 – 18:00",
+  },
+];
 
-/* ATTENZIONE: queste sono recensioni d'esempio presenti nel vecchio sito.
-   Sostituiscile con recensioni reali (es. copiate da Booking/Airbnb/Google)
-   prima di impostare SITE.mostraRecensioni = true. */
+/* ATTENZIONE: le recensioni del vecchio sito erano testi d'esempio.
+   Inserisci qui recensioni reali (es. da Booking, Airbnb, Google) e poi
+   imposta SITE.mostraRecensioni = true. */
 const RECENSIONI = [
-  { testo: "Una settimana indimenticabile! La casa era esattamente come nelle foto, pulitissima e a pochi passi dal mare.", autore: "Marco & Famiglia", data: "Agosto 2024" },
-  { testo: "Posizione perfetta, casa accogliente e proprietari disponibilissimi. Torneremo sicuramente!", autore: "Sofia & Luca", data: "Luglio 2024" },
-  { testo: "La vista mare dalla terrazza è spettacolare. Tutto curato nei minimi dettagli.", autore: "Anna", data: "Settembre 2024" },
+  // { testo: "...", autore: "...", provenienza: "...", struttura: "Shardana House" },
 ];
