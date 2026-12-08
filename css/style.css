@@ -188,7 +188,7 @@ p { margin: 0 0 1em; }
 .booking-facts span { background: var(--sky); color: var(--sea); font-weight: 600; font-size: .85rem; padding: .35rem .8rem; border-radius: 999px; }
 .more-title { margin-top: 3.5rem; }
 @media (max-width: 900px) {
-  .detail { grid-template-columns: 1fr; }
+  .detail { grid-template-columns: minmax(0, 1fr); }
   .booking { position: static; }
 }
 
@@ -301,3 +301,7 @@ p { margin: 0 0 1em; }
   .feature h3 { font-size: .92rem; }
   .feature p { font-size: .8rem; }
 }
+
+/* La colonna del dettaglio non deve allargarsi oltre lo schermo (miniature) */
+.detail > * { min-width: 0; }
+.thumbs { max-width: 100%; }
