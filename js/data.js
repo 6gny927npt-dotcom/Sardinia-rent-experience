@@ -93,12 +93,13 @@ const STRUTTURE = [
     nome: "Seadas House",
     localita: "Budoni",
     ospiti: 4,
-    tag: [],
+    tag: ["giardino"],
     breve: "Accogliente appartamento immerso nel verde a pochi metri dal mare, ideale per coppie e piccoli gruppi in cerca di relax e natura.",
     descrizione:
       "Accogliente appartamento immerso nel verde a pochi metri dal mare, in posizione strategica per visitare le numerose spiagge della zona. Ideale per coppie e piccoli gruppi in cerca di relax e natura.",
-    foto: ["6Kp7yYt.jpeg", "bMyjZt2.jpeg", "OTFS3iZ.jpeg"].map(IMG),
-    servizi: ["Wi-Fi", "Aria condizionata", "Cucina attrezzata", "Parcheggio", "Vicino al mare", "Animali ammessi"],
+    anteprima: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "esterni-06", "interni-01", "interni-02"].map((f) => `img/seadas/${f}.jpg`),
+    foto: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "esterni-05", "esterni-06", "esterni-07", "esterni-08", "interni-01", "interni-04", "interni-03", "interni-05", "interni-02", "interni-06", "interni-07"].map((f) => `img/seadas/${f}.jpg`),
+    servizi: ["Wi-Fi", "Giardino con prato", "Patio coperto", "Terrazzino con lettino", "Barbecue", "Aria condizionata", "TV", "Cucina con microonde", "Divano letto", "Parcheggio", "Vicino al mare", "Animali ammessi"],
     prenota: OCTORATE("307691", "793140"),
   },
   {
