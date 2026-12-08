@@ -30,13 +30,15 @@ const OCTORATE = (codice, room) =>
   `https://book.octorate.com/octobook/site/reservation/calendar.xhtml?codice=${codice}&room=${room}`;
 const IMG = (id) => `https://i.imgur.com/${id}`;
 
-/* tag usati dai filtri: piscina, vista-mare, giardino, fronte-mare */
+/* composizione: camere, letti, bagni ecc. (mostrati con icone nella pagina della casa; se manca, la sezione non compare)
+   tag usati dai filtri: piscina, vista-mare, giardino, fronte-mare */
 const STRUTTURE = [
   {
     slug: "shardana",
     nome: "Shardana House",
     localita: "Budoni",
     ospiti: 8,
+    composizione: ["3 camere matrimoniali", "Divano letto in soggiorno", "2 bagni con doccia", "Doccia esterna", "Cucina living con vista mare", "Ampia terrazza", "Ampio giardino"],
     tag: ["giardino-privato", "vista-mare", "giardino", "fronte-mare"],
     breve:
       "Villetta con vista unica sul mare e ampio giardino privato, ideale per famiglie e gruppi in cerca di una posizione esclusiva tra comfort e tranquillità.",
@@ -58,6 +60,7 @@ const STRUTTURE = [
     nome: "Conchiglia House",
     localita: "Budoni",
     ospiti: 6,
+    composizione: ["2 camere matrimoniali", "Divano letto in soggiorno", "1 bagno con doccia", "Doccia esterna", "Cucina living", "Terrazza", "Ampio giardino"],
     tag: ["giardino-privato", "giardino"],
     breve: "Casa luminosa a contatto con la natura, perfetta per chi cerca comfort e tranquillità vicino al mare.",
     descrizione:
@@ -78,6 +81,7 @@ const STRUTTURE = [
     nome: "Seadas House",
     localita: "Budoni",
     ospiti: 4,
+    composizione: ["1 camera matrimoniale", "Divano letto matrimoniale in salotto", "1 bagno", "Doccia esterna", "Cucina living", "Vista giardino"],
     tag: ["giardino"],
     breve: "Accogliente appartamento immerso nel verde a pochi metri dal mare, ideale per coppie e piccoli gruppi in cerca di relax e natura.",
     descrizione:
@@ -92,6 +96,7 @@ const STRUTTURE = [
     nome: "Mirto House",
     localita: "Budoni",
     ospiti: 6,
+    composizione: ["2 camere matrimoniali", "Divano letto matrimoniale in soggiorno", "1 bagno", "Doccia esterna", "Cucina living con salotto", "Giardino privato"],
     tag: ["giardino-privato", "giardino"],
     breve: "Appartamento spazioso immerso nella pineta, a soli 100 metri dal mare, con giardino privato e patio.",
     descrizione:
@@ -106,6 +111,7 @@ const STRUTTURE = [
     nome: "Vermentino House",
     localita: "Budoni",
     ospiti: 4,
+    composizione: ["1 camera matrimoniale", "Divano letto matrimoniale in salotto", "1 bagno", "Doccia esterna", "Cucina living", "Vista giardino"],
     tag: ["giardino"],
     breve: "Appartamento a pochi metri dal mare con ampia terrazza esterna e giardino condiviso.",
     descrizione:
@@ -120,6 +126,7 @@ const STRUTTURE = [
     nome: "Carasau House",
     localita: "Budoni",
     ospiti: 4,
+    composizione: ["1 camera matrimoniale", "Divano letto matrimoniale in salotto", "1 bagno", "Doccia esterna", "Cucina living", "Vista giardino"],
     tag: ["giardino"],
     breve: "Appartamento a pochi metri dal mare con ampia terrazza e giardino condiviso, base perfetta per famiglie.",
     descrizione:

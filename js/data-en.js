@@ -16,6 +16,7 @@ const EN = {
   /* Case: stesse chiavi (slug) di STRUTTURE in data.js */
   strutture: {
     shardana: {
+      composizione: ["3 double bedrooms", "Sofa bed in the living room", "2 bathrooms with shower", "Outdoor shower", "Open-plan kitchen with sea view", "Large terrace", "Large garden"],
       breve:
         "Villa with a unique sea view and a large private garden, ideal for families and groups looking for an exclusive location with comfort and tranquillity.",
       descrizione:
@@ -23,6 +24,7 @@ const EN = {
       servizi: ["Wi-Fi", "Sea view", "Beach access", "Private garden", "Air conditioning", "Smart TV", "2 bathrooms", "Barbecue", "Equipped kitchen", "Pets allowed"],
     },
     conchiglia: {
+      composizione: ["2 double bedrooms", "Sofa bed in the living room", "1 bathroom with shower", "Outdoor shower", "Open-plan kitchen", "Terrace", "Large garden"],
       breve: "Bright house surrounded by nature, perfect for those looking for comfort and tranquillity near the sea.",
       descrizione:
         "Conchiglia House welcomes you for a summer holiday close to nature. A bright home, perfect for those looking for comfort and tranquillity near the sea.\n\n" +
@@ -34,6 +36,7 @@ const EN = {
       servizi: ["Wi-Fi", "Private garden", "Patio with barbecue", "Air conditioning", "TV", "Fully equipped kitchen", "Washing machine", "Close to the sea", "Pets allowed"],
     },
     seadas: {
+      composizione: ["1 double bedroom", "Double sofa bed in the living room", "1 bathroom", "Outdoor shower", "Open-plan kitchen", "Garden view"],
       breve:
         "Cosy apartment surrounded by greenery just a few metres from the sea, ideal for couples and small groups looking for relaxation and nature.",
       descrizione:
@@ -41,18 +44,21 @@ const EN = {
       servizi: ["Wi-Fi", "Lawn garden", "Covered patio", "Small terrace with sun lounger", "Barbecue", "Air conditioning", "TV", "Kitchen with microwave", "Sofa bed", "Parking", "Close to the sea", "Pets allowed"],
     },
     mirto: {
+      composizione: ["2 double bedrooms", "Double sofa bed in the living room", "1 bathroom", "Outdoor shower", "Open-plan kitchen with lounge", "Private garden"],
       breve: "Spacious apartment in the pine forest, just 100 metres from the sea, with a private garden and patio.",
       descrizione:
         "Lovely apartment just 100 metres from the sea, inside a private residential village in the pine forest. In a strategic area to reach over 100 beaches within about 20 minutes. Surrounded by Mediterranean vegetation, Mirto House is the ideal retreat for those looking for peace, nature and comfort, with the beach within walking distance.",
       servizi: ["Wi-Fi", "100 m from the sea", "Private garden", "Covered patio with barbecue", "Equipped kitchen with oven", "Air conditioning", "TV", "Pets allowed"],
     },
     vermentino: {
+      composizione: ["1 double bedroom", "Double sofa bed in the living room", "1 bathroom", "Outdoor shower", "Open-plan kitchen", "Garden view"],
       breve: "Apartment a few metres from the sea with a large outdoor terrace and a shared garden.",
       descrizione:
         "Apartment a few metres from the sea with a large outdoor terrace and a shared garden, ideal for discovering all the wonderful beaches in the area. Perfect for those who want a strategic base to explore the coast.",
       servizi: ["Wi-Fi", "Close to the beach", "Shared garden", "Terrace with outdoor lounge", "Covered patio", "Barbecue", "Mezzanine with beds", "Sofa bed", "Kitchen with microwave", "Air conditioning", "TV", "Parking", "Pets allowed"],
     },
     carasau: {
+      composizione: ["1 double bedroom", "Double sofa bed in the living room", "1 bathroom", "Outdoor shower", "Open-plan kitchen", "Garden view"],
       breve: "Apartment a few metres from the sea with a large terrace and a shared garden, a perfect base for families.",
       descrizione:
         "Apartment a few metres from the sea with a large outdoor terrace and a shared garden, ideal for discovering all the wonderful beaches in the area. A perfect base for families who want to combine relaxation with exploring the coast.",
