@@ -106,6 +106,29 @@
     chiave: svg('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M18 5l2 2"/>'),
   };
 
+  /* Icone dei servizi delle case: scelte in base al testo italiano del servizio (data.js) */
+  const SERVIZI_ICONE = [
+    [/wi-?fi/i, svg('<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".6" fill="currentColor"/>')],
+    [/animali/i, ICONE.zampa],
+    [/aria condizionata/i, svg('<path d="M12 2v20M4 7l16 10M20 7L4 17"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>')],
+    [/\btv\b/i, svg('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>')],
+    [/caff/i, svg('<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2.5c-.6 1 .6 2 0 3M12 2.5c-.6 1 .6 2 0 3"/>')],
+    [/lavatrice/i, svg('<rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7.5 6h.01M10.5 6h.01"/>')],
+    [/parcheggio/i, svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/>')],
+    [/ristoranti/i, svg('<path d="M7 2v20M4.5 2v5a2.5 2.5 0 0 0 5 0V2"/><path d="M17 22V2c-2.5 1.5-3.5 4-3.5 7.5V13H17"/>')],
+    [/centro/i, svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')],
+    [/vista/i, svg('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')],
+    [/patio|veranda|terrazz/i, svg('<path d="M3 10c1.5-4 5-6 9-6s7.5 2 9 6z"/><path d="M12 10v11M8 21h8"/>')],
+    [/barbecue/i, svg('<path d="M12 22c4 0 7-2.7 7-6.5 0-3.5-2.5-5.5-3.5-9-1.5 2-2.5 3-3.5 3 0-2.5-1-5-3-7.5C9 6 5 9.5 5 15.5 5 19.3 8 22 12 22z"/>')],
+    [/mare|spiaggia/i, ICONE.mare],
+    [/giardino/i, svg('<path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.5-7-6a7 7 0 0 1 14 0c0 3.5-3 6-7 6z"/><path d="M5 22h14"/>')],
+    [/cucina/i, svg('<path d="M3 10h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M1.5 10H3M21 10h1.5"/><path d="M9 3.5c-.7 1.2.7 2.3 0 3.5M15 3.5c-.7 1.2.7 2.3 0 3.5"/>')],
+    [/divano letto|soppalco/i, svg('<path d="M2 19V6M22 19v-5a3 3 0 0 0-3-3h-8v6"/><path d="M2 14h20"/><circle cx="6.5" cy="11" r="2"/>')],
+    [/divano/i, svg('<path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/>')],
+    [/bagn/i, svg('<path d="M4 21V6a3 3 0 0 1 6 0"/><path d="M7 9.5h6"/><path d="M8 13v.01M11 13v.01M14 13v.01M9.5 16v.01M12.5 16v.01"/>')],
+  ];
+  const iconaServizio = (it) => (SERVIZI_ICONE.find(([re]) => re.test(it)) || [null, svg('<path d="M5 13l4 4L19 7"/>')])[1];
+
   /* ---------- Pagine ---------- */
 
   const pages = {
@@ -191,8 +214,8 @@
             <p class="lead">${s.breve}</p>
             <div class="prose">${testo(s.descrizione)}</div>
             <h2>${t("Servizi e comfort", "Amenities")}</h2>
-            <ul class="services">
-              ${s.servizi.map((v) => `<li>${v}</li>`).join("")}
+            <ul class="amenities">
+              ${s.servizi.map((v, i) => `<li><span class="am-ic" aria-hidden="true">${iconaServizio(s0.servizi[i] || v)}</span>${v}</li>`).join("")}
             </ul>
           </div>
           <aside class="booking">
