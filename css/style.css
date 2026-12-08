@@ -408,3 +408,9 @@ p { margin: 0 0 1em; }
 body.lb-open { overflow: hidden; }
 body.lb-open .float-wa { display: none; }
 @media (max-width: 600px) { .lb-btn { width: 40px; height: 40px; background: rgba(0,0,0,.35); } .lightbox { padding: 3.5rem .25rem; } }
+
+/* Icone social nel piè di pagina */
+.social-icons { display: flex; gap: .6rem; }
+.social-icons a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #fff; transition: background .2s, color .2s; }
+.social-icons a:hover, .social-icons a:focus-visible { background: #fff; color: var(--sea); }
+.social-icons svg { width: 22px; height: 22px; }
