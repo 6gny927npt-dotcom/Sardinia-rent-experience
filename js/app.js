@@ -12,7 +12,7 @@
   const fotoAlt = (s) => s.foto.map((src, i) => ({ src, alt: `${s.nome} — foto ${i + 1} di ${s.foto.length}` }));
   const prenotaBtn = (s, cls = "") => s.prenota
     ? `<a class="btn btn-primary ${cls}" href="${s.prenota}" target="_blank" rel="noopener">Prenota</a>`
-    : `<a class="btn btn-primary ${cls}" href="${waCasa(s)}" target="_blank" rel="noopener">Prenota</a>`;
+    : `<a class="btn btn-primary ${cls}" href="${waCasa(s)}" target="_blank" rel="noopener">Disponibilità</a>`;
 
   /* ---------- Componenti ---------- */
 
@@ -165,8 +165,7 @@
               ${s.prenota ? `<a class="btn btn-primary btn-block btn-lg" href="${s.prenota}" target="_blank" rel="noopener">Verifica disponibilità</a>` : ""}
               <a class="btn btn-wa-full btn-block${s.prenota ? "" : " btn-lg"}" href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} ${s.prenota ? "Chiedi su WhatsApp" : "Prenota su WhatsApp"}</a>
               <a class="btn btn-ghost btn-block" href="tel:${SITE.telefono.replace(/\s/g, "")}">Chiama ${SITE.telefono}</a>
-              ${s.prenota ? "" : `<a class="btn btn-ghost btn-block" href="mailto:${SITE.email}?subject=${encodeURIComponent("Richiesta prenotazione — " + s.nome)}&body=${encodeURIComponent(`Ciao! Vorrei prenotare ${s.nome} a ${s.localita}.\n\nArrivo: \nPartenza: \nOspiti: \n`)}">Scrivi un'email</a>`}
-              <p class="small">${s.prenota ? "Prenotazione sicura tramite Octorate. " : "Questa casa si prenota direttamente con noi: su WhatsApp, al telefono o via email. "}Rispondiamo tutti i giorni, ${SITE.orari.split(", ")[1]}.</p>
+              <p class="small">${s.prenota ? "Prenotazione sicura tramite Octorate. " : ""}Rispondiamo tutti i giorni, ${SITE.orari.split(", ")[1]}.</p>
             </div>
           </aside>
         </div>
