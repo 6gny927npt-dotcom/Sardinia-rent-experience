@@ -243,7 +243,7 @@ const NOLEGGI = [
 const ESCURSIONI = [
   {
     nome: "Arcipelago della Maddalena",
-    foto: "img/escursioni/maddalena-foto.jpg",
+    foto: "img/escursioni/maddalena-gommone.jpg",
     descrizione:
       "Una giornata tra acque cristalline e isole incontaminate: calette esclusive, spiagge bianchissime e angoli di mare raggiungibili solo dal mare.",
   },
