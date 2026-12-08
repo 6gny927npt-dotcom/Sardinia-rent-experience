@@ -185,7 +185,7 @@ const PUNTI_FORZA = [
   ["mare", "Vicino al mare", "Spiagge raggiungibili in pochi minuti"],
   ["casa", "Case selezionate", "Curate nei dettagli, con giardino o terrazza"],
   ["zampa", "Animali ammessi", "In tutte le nostre case"],
-  ["barca", "Escursioni in gommone", "Maddalena, Orosei e Tavolara"],
+  ["barca", "Gommoni e kayak", "Con o senza skipper, a Maddalena, Tavolara e Orosei"],
   ["chat", "Host locali", "Assistenza su WhatsApp prima e durante il soggiorno"],
   ["chiave", "Prenotazione diretta", "Nessun intermediario, parli con noi"],
 ];
@@ -199,25 +199,66 @@ const FILTRI = [
   ["piscina", "Piscina", (s) => s.tag.includes("piscina")],
 ];
 
+/* Pagina Esperienze: noleggi (gommoni, kayak) e destinazioni */
+const NOLEGGI = [
+  {
+    id: "gommoni",
+    kicker: "Con e senza skipper",
+    nome: "Noleggio gommoni",
+    motto: "La libertà di esplorare il mare più bello del mondo.",
+    testo:
+      "Esperienze indimenticabili tra acque cristalline e paesaggi mozzafiato. Scegli se guidare in autonomia, anche senza patente nautica, o farti accompagnare da uno skipper esperto che conosce ogni caletta.",
+    punti: [
+      "Gommoni moderni e sicuri",
+      "Con o senza skipper, tu scegli",
+      "Itinerari su misura",
+      "Assistenza prima, durante e dopo il noleggio",
+      "Carburante escluso",
+    ],
+    volantino: "img/escursioni/volantino-gommoni.jpg",
+    whatsapp: "Ciao! Vorrei informazioni sul noleggio di un gommone.",
+    bottone: "Chiedi disponibilità",
+  },
+  {
+    id: "kayak",
+    kicker: "Esplora. Rilassati. Vivi l'esperienza.",
+    nome: "Noleggio kayak",
+    motto: "La tua avventura inizia qui!",
+    testo:
+      "Kayak gonfiabile biposto, stabile e sicuro: perfetto per esplorare le coste della Sardegna in tranquillità, tra calette e acque trasparenti.",
+    punti: [
+      "Giubbotti salvagente inclusi",
+      "Pagaie leggere e resistenti",
+      "Borsa waterproof per i tuoi oggetti",
+      "Mappa con itinerari e calette da non perdere",
+      "Consegna e ritiro in spiaggia o presso la tua struttura",
+    ],
+    dove: "Matta e Peru, Budoni (SS)",
+    volantino: "img/escursioni/volantino-kayak.jpg",
+    whatsapp: "Ciao! Vorrei informazioni sul noleggio del kayak.",
+    bottone: "Prenota il kayak",
+  },
+];
+
 const ESCURSIONI = [
   {
     nome: "Arcipelago della Maddalena",
-    foto: "img/escursioni/maddalena.jpg", // illustrazione provvisoria (vecchia: IMG("rwDiByy.jpeg")),
+    foto: "img/escursioni/maddalena-foto.jpg",
     descrizione:
-      "Una giornata tra acque cristalline e isole incontaminate. Noleggia un gommone con o senza skipper, con o senza patente nautica, e scopri calette esclusive, spiagge bianchissime e angoli di mare accessibili solo dal mare.",
+      "Una giornata tra acque cristalline e isole incontaminate: calette esclusive, spiagge bianchissime e angoli di mare raggiungibili solo dal mare.",
+  },
+  {
+    nome: "Area marina di Tavolara e Molara",
+    foto: "img/escursioni/tavolara-foto.jpg",
+    descrizione:
+      "Partenza alle 9:00 e rientro alle 18:00, per vivere al meglio i colori che quest'isola magica sa regalare.",
+    orari: "9:00 – 18:00",
   },
   {
     nome: "Golfo di Orosei",
-    foto: "img/escursioni/orosei.jpg", // illustrazione provvisoria (vecchia: IMG("HCqqsRt.png")),
+    foto: "img/escursioni/orosei-foto.jpg",
     descrizione:
-      "Uno dei tratti di costa più spettacolari dell'isola, tra alte falesie, grotte marine e spiagge selvagge. Con skipper o in autonomia, con o senza patente, alla scoperta di Cala Luna, Cala Mariolu, Cala Goloritzé e molto altro.",
-  },
-  {
-    nome: "Isola di Tavolara",
-    foto: "img/escursioni/tavolara.jpg", // illustrazione provvisoria (vecchia: IMG("IxL49Ew.jpeg")),
-    descrizione:
-      "Boat tour in gommone con o senza skipper: partenza alle 9:00 e rientro alle 18:00, per vivere al meglio i colori che quest'isola magica sa regalare.",
-    orari: "9:00 – 18:00",
+      "Alte falesie, grotte marine e spiagge selvagge: Cala Luna, Cala Mariolu, Cala Goloritzé e molto altro.",
   },
 ];
 

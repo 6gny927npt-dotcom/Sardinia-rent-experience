@@ -133,9 +133,9 @@
           <div>
             <p class="kicker light">Esperienze</p>
             <h2>Il mare visto dal mare</h2>
-            <p>Tour in gommone all'Arcipelago della Maddalena, nel Golfo di Orosei e a Tavolara: con skipper o in autonomia, anche senza patente nautica.</p>
+            <p>Noleggio gommoni con o senza skipper verso Maddalena, Tavolara e Orosei, e kayak per esplorare le calette vicino casa.</p>
           </div>
-          <a class="btn btn-light btn-lg" href="#escursioni">Vedi le escursioni</a>
+          <a class="btn btn-light btn-lg" href="#escursioni">Scopri le esperienze</a>
         </div>
       </section>`;
     },
@@ -177,26 +177,50 @@
     },
 
     escursioni() {
-      document.title = `Escursioni in gommone — ${SITE.nome}`;
+      document.title = `Esperienze in mare — ${SITE.nome}`;
+      const noleggio = (n, i) => `
+        <section class="rental${i % 2 ? " flip" : ""}" id="noleggio-${n.id}">
+          <a class="rental-flyer" href="${n.volantino}" target="_blank" rel="noopener" aria-label="Apri il volantino: ${n.nome}">
+            <img src="${n.volantino}" alt="Volantino ${n.nome} — Sardinia Rent Experience" loading="lazy">
+          </a>
+          <div class="rental-body">
+            <p class="kicker">${n.kicker}</p>
+            <h2>${n.nome}</h2>
+            <p class="rental-motto">${n.motto}</p>
+            <p>${n.testo}</p>
+            <ul class="services">${n.punti.map((p) => `<li>${p}</li>`).join("")}</ul>
+            ${n.dove ? `<p class="rental-where"><strong>Dove:</strong> ${n.dove}</p>` : ""}
+            <a class="btn btn-wa-full btn-lg" href="${wa(n.whatsapp)}" target="_blank" rel="noopener">${waIcon} ${n.bottone}</a>
+          </div>
+        </section>`;
       return `
       <div class="container section">
-        ${pageHead("Escursioni", "Escursioni in gommone",
-          "Scopri le bellezze della Sardegna dal mare: gommone con skipper oppure in autonomia, con o senza patente nautica.")}
-        <div class="tours">
-          ${ESCURSIONI.map((t) => `
-            <article class="tour">
-              <img class="tour-img" src="${t.foto}" alt="${t.nome}" loading="lazy" onerror="this.classList.add('img-missing')">
-              <div class="tour-body">
-                <p class="kicker">Tour in gommone</p>
-                <h2>${t.nome}</h2>
-                <p>${t.descrizione}</p>
-                <div class="tour-foot">
-                  <span class="muted">${t.orari ? "Orari " + t.orari : "Con o senza skipper"}</span>
-                  <a class="btn btn-wa-full" href="${wa(`Ciao! Vorrei informazioni sull'escursione: ${t.nome}.`)}" target="_blank" rel="noopener">${waIcon} Richiedi info</a>
+        ${pageHead("Esperienze", "Il mare della Sardegna, da vivere",
+          "Noleggio gommoni con o senza skipper e kayak per esplorare la costa: scegli la tua avventura e ti aiutiamo noi a organizzarla.")}
+        <nav class="rental-tabs" aria-label="Vai a">
+          ${NOLEGGI.map((n) => `<a class="chip" href="#escursioni" data-jump="noleggio-${n.id}">${n.nome}</a>`).join("")}
+          <a class="chip" href="#escursioni" data-jump="destinazioni">Le nostre destinazioni</a>
+        </nav>
+        ${noleggio(NOLEGGI[0], 0)}
+        <section id="destinazioni" class="dest">
+          <p class="kicker">In gommone</p>
+          <h2>Le nostre destinazioni</h2>
+          <div class="tours">
+            ${ESCURSIONI.map((t) => `
+              <article class="tour">
+                <img class="tour-img" src="${t.foto}" alt="${t.nome}" loading="lazy" onerror="this.classList.add('img-missing')">
+                <div class="tour-body">
+                  <h3>${t.nome}</h3>
+                  <p>${t.descrizione}</p>
+                  <div class="tour-foot">
+                    <span class="muted">${t.orari ? "Orari " + t.orari : "Con o senza skipper"}</span>
+                    <a class="btn btn-wa-full" href="${wa(`Ciao! Vorrei informazioni sull'escursione: ${t.nome}.`)}" target="_blank" rel="noopener">${waIcon} Richiedi info</a>
+                  </div>
                 </div>
-              </div>
-            </article>`).join("")}
-        </div>
+              </article>`).join("")}
+          </div>
+        </section>
+        ${NOLEGGI.slice(1).map((n, i) => noleggio(n, i + 1)).join("")}
       </div>`;
     },
 
@@ -443,6 +467,8 @@
   }
 
   document.addEventListener("click", (e) => {
+    const j = e.target.closest("[data-jump]");
+    if (j) { e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: "smooth" }); return; }
     const a = e.target.closest("[data-scroll]");
     if (!a) return;
     e.preventDefault();
