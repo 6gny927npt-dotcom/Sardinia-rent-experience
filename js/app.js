@@ -32,11 +32,11 @@
       ${carousel(s.immagini, "card-media")}
       <span class="badge">${s.etichetta}</span>
       <div class="card-body">
-        <h3><a href="#/strutture/${s.slug}">${s.nome}</a></h3>
+        <h3><a href="#casa-${s.slug}">${s.nome}</a></h3>
         <p class="meta">${plural(s.ospiti, "ospite", "ospiti")} · ${plural(s.camere, "camera", "camere")}</p>
         <p>${s.breve}</p>
         <div class="card-actions">
-          <a class="btn btn-ghost" href="#/strutture/${s.slug}">Dettagli</a>
+          <a class="btn btn-ghost" href="#casa-${s.slug}">Dettagli</a>
           <a class="btn btn-primary" href="${bookingUrl(s)}" target="_blank" rel="noopener">Prenota</a>
           <a class="btn-wa" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp per ${s.nome}">${waIcon}</a>
         </div>
@@ -63,7 +63,7 @@
           <p class="lead">${SITE.sottotitolo}. Poche case scelte con cura, a due passi dal mare.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#strutture" data-scroll>Scopri le strutture</a>
-            <a class="btn btn-light btn-lg" href="#/escursioni">Escursioni in gommone</a>
+            <a class="btn btn-light btn-lg" href="#escursioni">Escursioni in gommone</a>
           </div>
         </div>
       </section>
@@ -95,7 +95,7 @@
             <h2>Il mare visto dal mare</h2>
             <p>Tour in gommone con skipper tra le isole della Maddalena, sunset tour o noleggio in autonomia.</p>
           </div>
-          <a class="btn btn-light btn-lg" href="#/escursioni">Vedi le escursioni</a>
+          <a class="btn btn-light btn-lg" href="#escursioni">Vedi le escursioni</a>
         </div>
       </section>
 
@@ -116,7 +116,7 @@
       const altre = STRUTTURE.filter((x) => x !== s).slice(0, 3);
       return `
       <div class="container section">
-        <a class="back" href="#/">← Tutte le strutture</a>
+        <a class="back" href="#home">← Tutte le strutture</a>
         <div class="detail">
           <div class="detail-main">
             ${carousel(s.immagini, "detail-media")}
@@ -285,7 +285,7 @@
 
     notFound() {
       document.title = `Pagina non trovata — ${SITE.nome}`;
-      return `<div class="container narrow section">${pageHead("404", "Pagina non trovata")}<a class="btn btn-primary" href="#/">Torna alla home</a></div>`;
+      return `<div class="container narrow section">${pageHead("404", "Pagina non trovata")}<a class="btn btn-primary" href="#home">Torna alla home</a></div>`;
     },
   };
 
@@ -368,14 +368,13 @@
   /* ---------- Router (hash) ---------- */
 
   function render() {
-    const hash = location.hash || "#/";
-    if (!hash.startsWith("#/")) return; // ancore interne (es. #strutture)
-    const [, page, param] = hash.slice(1).split("/");
-    const html = page === "strutture" && param ? pages.struttura(param)
-      : page === "" || page === undefined ? pages.home()
-      : pages[page] ? pages[page]() : pages.notFound();
+    const key = (location.hash || "#home").slice(1);
+    if (key === "app" || key === "strutture") return; // ancore interne, non pagine
+    const page = key === "" ? "home" : key;
+    const html = page.startsWith("casa-") ? pages.struttura(page.slice(5))
+      : pages[page] && page !== "struttura" && page !== "notFound" ? pages[page]() : pages.notFound();
     app.innerHTML = html;
-    $$(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#/${page || ""}`));
+    $$(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${page}`));
     $("#nav").classList.remove("open");
     $(".menu-btn").setAttribute("aria-expanded", "false");
     initCarousels(app);

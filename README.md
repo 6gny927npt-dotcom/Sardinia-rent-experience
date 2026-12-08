@@ -18,9 +18,9 @@ python3 -m http.server 8000
 e vai su http://localhost:8000
 
 ## Pagine
-- `#/` home con filtri (fronte mare, piscina, giardino… e numero ospiti)
-- `#/strutture/<nome>` dettaglio casa (es. `#/strutture/shardana`)
-- `#/escursioni`, `#/chi-siamo`, `#/contatti`, `#/lavora-con-noi`
+- `#home` home con filtri (fronte mare, piscina, giardino… e numero ospiti)
+- `#casa-<nome>` dettaglio casa (es. `#casa-shardana`)
+- `#escursioni`, `#chi-siamo`, `#contatti`, `#lavora-con-noi`
 
 ## Come modificare i contenuti
 Tutto è in `js/data.js`. Per aggiungere una casa copia un blocco `{ slug: ..., }` dentro `STRUTTURE`.
