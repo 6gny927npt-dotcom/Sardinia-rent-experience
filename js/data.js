@@ -215,7 +215,6 @@ const NOLEGGI = [
       "Assistenza prima, durante e dopo il noleggio",
       "Carburante escluso",
     ],
-    volantino: "img/escursioni/volantino-gommoni.jpg",
     whatsapp: "Ciao! Vorrei informazioni sul noleggio di un gommone.",
     bottone: "Chiedi disponibilità",
   },

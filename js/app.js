@@ -65,6 +65,7 @@
     mare: svg('<path d="M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/>'),
     casa: svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'),
     zampa: svg('<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 11c-3 0-5.5 4-5.5 6.2 0 1.6 1.4 2.3 3 1.8l1.5-.5c.6-.2 1.4-.2 2 0l1.5.5c1.6.5 3-.2 3-1.8C17.5 15 15 11 12 11z"/>'),
+    kayak: svg('<path d="M2 15c3 2.5 17 2.5 20 0-3-2-17-2-20 0z"/><path d="M5 5l14 14"/><path d="M3.5 6.5l3-3M17.5 20.5l3-3"/>'),
     barca: svg('<path d="M3 15h15l3-3"/><path d="M4 15l1.5 4h11l2.5-4"/><path d="M9 15V9h4l2 6"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>'),
     chat: svg('<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'),
     chiave: svg('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M18 5l2 2"/>'),
@@ -179,10 +180,10 @@
     escursioni() {
       document.title = `Esperienze in mare — ${SITE.nome}`;
       const noleggio = (n, i) => `
-        <section class="rental${i % 2 ? " flip" : ""}" id="noleggio-${n.id}">
-          <a class="rental-flyer" href="${n.volantino}" target="_blank" rel="noopener" aria-label="Apri il volantino: ${n.nome}">
+        <section class="rental${i % 2 ? " flip" : ""}${n.volantino ? "" : " no-flyer"}" id="noleggio-${n.id}">
+          ${n.volantino ? `<a class="rental-flyer" href="${n.volantino}" target="_blank" rel="noopener" aria-label="Apri il volantino: ${n.nome}">
             <img src="${n.volantino}" alt="Volantino ${n.nome} — Sardinia Rent Experience" loading="lazy">
-          </a>
+          </a>` : ""}
           <div class="rental-body">
             <p class="kicker">${n.kicker}</p>
             <h2>${n.nome}</h2>
@@ -195,16 +196,29 @@
         </section>`;
       return `
       <div class="container section">
-        ${pageHead("Esperienze", "Il mare della Sardegna, da vivere",
-          "Noleggio gommoni con o senza skipper e kayak per esplorare la costa: scegli la tua avventura e ti aiutiamo noi a organizzarla.")}
-        <nav class="rental-tabs" aria-label="Vai a">
-          ${NOLEGGI.map((n) => `<a class="chip" href="#escursioni" data-jump="noleggio-${n.id}">${n.nome}</a>`).join("")}
-          <a class="chip" href="#escursioni" data-jump="destinazioni">Le nostre destinazioni</a>
-        </nav>
+        ${pageHead("Esperienze", "Il mare della Sardegna, in gommone o in kayak",
+          "Due modi per vivere la costa: scegli la tua avventura e ti aiutiamo noi a organizzarla.")}
+        <div class="exp-choice">
+          <a class="exp-card" href="#escursioni" data-jump="noleggio-gommoni">
+            <span class="exp-ic" aria-hidden="true">${ICONE.barca}</span>
+            <span class="kicker">Con o senza skipper</span>
+            <h2>In gommone</h2>
+            <p>Una giornata in mare verso Maddalena, Tavolara e Orosei, guidando tu o con il nostro skipper.</p>
+            <span class="exp-go">Scopri il gommone e le destinazioni <span aria-hidden="true">↓</span></span>
+          </a>
+          <a class="exp-card" href="#escursioni" data-jump="noleggio-kayak">
+            <span class="exp-ic" aria-hidden="true">${ICONE.kayak}</span>
+            <span class="kicker">Esplora in tranquillità</span>
+            <h2>In kayak</h2>
+            <p>Kayak biposto per scoprire calette e acque trasparenti, con consegna in spiaggia o alla tua casa.</p>
+            <span class="exp-go">Scopri il kayak <span aria-hidden="true">↓</span></span>
+          </a>
+        </div>
         ${noleggio(NOLEGGI[0], 0)}
         <section id="destinazioni" class="dest">
           <p class="kicker">In gommone</p>
-          <h2>Le nostre destinazioni</h2>
+          <h2>Le destinazioni</h2>
+          <p class="dest-lead">Tre itinerari tra le acque più belle della Sardegna: scegli quello che preferisci e scrivici per disponibilità e prezzi.</p>
           <div class="tours">
             ${ESCURSIONI.map((t) => `
               <article class="tour">

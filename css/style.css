@@ -307,8 +307,6 @@ p { margin: 0 0 1em; }
 .thumbs { max-width: 100%; }
 
 /* Pagina Esperienze */
-.rental-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: -0.5rem 0 2.5rem; }
-.rental-tabs .chip { text-decoration: none; }
 .rental { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: center; margin-bottom: 4rem; scroll-margin-top: 100px; }
 .rental.flip .rental-flyer { order: 2; }
 .rental-flyer { display: block; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(26,58,74,.18); transition: transform .3s; }
@@ -328,3 +326,35 @@ p { margin: 0 0 1em; }
 }
 .dest .kicker { margin-bottom: .3rem; }
 .dest h2 { margin-top: 0; }
+
+/* Esperienze: scelta gommone / kayak */
+.exp-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0 0 4rem; }
+.exp-card { position: relative; display: flex; flex-direction: column; padding: 1.75rem; border-radius: var(--radius); color: #fff; text-decoration: none;
+  background: linear-gradient(135deg, #0099cc, #1a3a4a); box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; overflow: hidden; }
+.exp-card + .exp-card { background: linear-gradient(135deg, #1a3a4a, #0e6f8f); }
+.exp-card:hover { transform: translateY(-4px); box-shadow: 0 20px 45px rgba(26,58,74,.25); }
+.exp-card .kicker { color: #f0c98f; margin: 1rem 0 .2rem; }
+.exp-card h2 { color: #fff; margin: 0 0 .5rem; font-size: clamp(1.6rem, 3.5vw, 2.1rem); }
+.exp-card p { margin: 0 0 1.25rem; color: rgba(255,255,255,.88); line-height: 1.55; }
+.exp-ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,.15); }
+.exp-ic svg { width: 30px; height: 30px; }
+.exp-go { margin-top: auto; font-weight: 600; color: #f0c98f; }
+.rental.no-flyer { grid-template-columns: minmax(0, 1fr); margin-bottom: 2.5rem; }
+.rental.no-flyer .rental-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 2.5rem; align-items: start; }
+.rental.no-flyer .rental-body > * { grid-column: 1; }
+.rental.no-flyer .rental-body .services { grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+.dest-lead { color: var(--muted); margin: -1rem 0 1.5rem; max-width: 60ch; }
+@media (max-width: 860px) {
+  .exp-choice { grid-template-columns: minmax(0, 1fr); margin-bottom: 3rem; }
+  .rental.no-flyer .rental-body { display: block; }
+  .rental.no-flyer .rental-body .services { margin: 1.25rem 0; }
+}
+.rental.no-flyer .rental-body > .btn { justify-self: start; }
+@media (max-width: 640px) {
+  .exp-choice { gap: .9rem; }
+  .exp-card { padding: 1.25rem 1.3rem; }
+  .exp-ic { width: 44px; height: 44px; border-radius: 13px; }
+  .exp-ic svg { width: 24px; height: 24px; }
+  .exp-card .kicker { margin-top: .75rem; }
+  .exp-card p { margin-bottom: .9rem; font-size: .95rem; }
+}
