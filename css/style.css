@@ -358,3 +358,12 @@ p { margin: 0 0 1em; }
   .exp-card .kicker { margin-top: .75rem; }
   .exp-card p { margin-bottom: .9rem; font-size: .95rem; }
 }
+
+/* Richiesta di prenotazione: date e ospiti */
+.book-form { display: grid; gap: .7rem; margin: .2rem 0 .3rem; }
+.book-dates { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.book-form label { display: grid; gap: .3rem; font: 600 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--sea-2); }
+.book-form input, .book-form select { width: 100%; min-width: 0; font: 500 .95rem var(--sans); color: var(--sea); padding: .7rem .75rem; border: 1px solid #d5e6ee; border-radius: 12px; background: #f8fafb; -webkit-appearance: none; appearance: none; }
+.book-form select { background: #f8fafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a3a4a' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .75rem center/14px no-repeat; }
+.book-form input:focus, .book-form select:focus { outline: 2px solid var(--sea-2); outline-offset: 1px; }
+.book-msg { margin: 0; min-height: 1.2em; font-size: .9rem; font-weight: 600; color: var(--sea); }

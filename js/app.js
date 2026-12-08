@@ -162,9 +162,20 @@
           <aside class="booking">
             <div class="booking-box">
               <p class="booking-facts"><span>Fino a ${plural(s.ospiti, "ospite", "ospiti")}</span><span>${s.localita}</span></p>
-              ${s.prenota ? `<a class="btn btn-primary btn-block btn-lg" href="${s.prenota}" target="_blank" rel="noopener">Verifica disponibilità</a>` : ""}
-              <a class="btn btn-wa-full btn-block${s.prenota ? "" : " btn-lg"}" href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} ${s.prenota ? "Chiedi su WhatsApp" : "Prenota su WhatsApp"}</a>
+              <div class="book-form" data-book="${s.slug}">
+                <div class="book-dates">
+                  <label>Arrivo<input type="date" name="arrivo"></label>
+                  <label>Partenza<input type="date" name="partenza"></label>
+                </div>
+                <label>Ospiti
+                  <select name="ospiti">${Array.from({ length: s.ospiti }, (_, i) => `<option value="${i + 1}"${i + 1 === Math.min(2, s.ospiti) ? " selected" : ""}>${plural(i + 1, "ospite", "ospiti")}</option>`).join("")}</select>
+                </label>
+                <p class="book-msg" aria-live="polite"></p>
+              </div>
+              <a class="btn btn-wa-full btn-block btn-lg" data-book-wa href="${waCasa(s)}" target="_blank" rel="noopener">${waIcon} Invia su WhatsApp</a>
+              <a class="btn btn-ghost btn-block" data-book-mail href="mailto:${SITE.email}">Invia per email</a>
               <a class="btn btn-ghost btn-block" href="tel:${SITE.telefono.replace(/\s/g, "")}">Chiama ${SITE.telefono}</a>
+              ${s.prenota ? `<a class="btn btn-primary btn-block" href="${s.prenota}" target="_blank" rel="noopener">Prenota online su Octorate</a>` : ""}
               <p class="small">${s.prenota ? "Prenotazione sicura tramite Octorate. " : ""}Rispondiamo tutti i giorni, ${SITE.orari.split(", ")[1]}.</p>
             </div>
           </aside>
@@ -432,6 +443,39 @@
 
   /* I form non hanno un server: compongono una email già compilata.
      Per ricevere i messaggi direttamente, vedi README (Formspree / Netlify Forms). */
+  /* Richiesta di prenotazione: date e ospiti scelti finiscono nel messaggio WhatsApp e nell'email */
+  function initBooking(root) {
+    const box = $("[data-book]", root);
+    if (!box) return;
+    const s = STRUTTURE.find((x) => x.slug === box.dataset.book);
+    const arr = $("[name=arrivo]", box), par = $("[name=partenza]", box), osp = $("[name=ospiti]", box), msg = $(".book-msg", box);
+    const waBtn = $("[data-book-wa]", root), mailBtn = $("[data-book-mail]", root);
+    const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const giorno = (v) => new Date(v + "T12:00:00");
+    const it = (v) => giorno(v).toLocaleDateString("it-IT");
+    const oggi = new Date(); oggi.setHours(12, 0, 0, 0);
+    arr.min = iso(oggi);
+    const aggiorna = () => {
+      if (arr.value) {
+        const dopo = giorno(arr.value); dopo.setDate(dopo.getDate() + 1);
+        par.min = iso(dopo);
+        if (par.value && par.value <= arr.value) par.value = "";
+      }
+      const notti = arr.value && par.value ? Math.round((giorno(par.value) - giorno(arr.value)) / 864e5) : 0;
+      const ospiti = plural(+osp.value, "ospite", "ospiti");
+      msg.textContent = notti > 0 ? `${plural(notti, "notte", "notti")} · ${ospiti}` : "";
+      const righe = [`Ciao! Vorrei prenotare ${s.nome} a ${s.localita}.`];
+      if (arr.value) righe.push(`Arrivo: ${it(arr.value)}`);
+      if (par.value) righe.push(`Partenza: ${it(par.value)}${notti > 0 ? ` (${plural(notti, "notte", "notti")})` : ""}`);
+      righe.push(`Ospiti: ${osp.value}`);
+      const testo = righe.join("\n");
+      waBtn.href = wa(testo);
+      mailBtn.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Richiesta prenotazione — ${s.nome}`)}&body=${encodeURIComponent(testo + "\n")}`;
+    };
+    [arr, par, osp].forEach((el) => { el.addEventListener("change", aggiorna); el.addEventListener("input", aggiorna); });
+    aggiorna();
+  }
+
   function initForms(root) {
     $$("form[data-form]", root).forEach((form) => {
       form.addEventListener("submit", (e) => {
@@ -474,6 +518,7 @@
     initCarousels(app);
     initFilters(app);
     initForms(app);
+    initBooking(app);
     window.scrollTo({ top: 0 });
   }
 
