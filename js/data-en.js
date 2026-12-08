@@ -24,7 +24,7 @@ const EN = {
       servizi: ["Wi-Fi", "Sea view", "Beach access", "Private garden", "Air conditioning", "Smart TV", "2 bathrooms", "Barbecue", "Equipped kitchen", "Pets allowed"],
     },
     conchiglia: {
-      composizione: ["2 double bedrooms", "Sofa bed in the living room", "1 bathroom with shower", "Outdoor shower", "Open-plan kitchen", "Terrace", "Large garden"],
+      composizione: ["2 double bedrooms", "Sofa bed in the living room", "1 bathroom with shower", "Outdoor shower", "Open-plan kitchen", "Patio with outdoor terrace", "Private garden", "Garden view"],
       breve: "Bright house surrounded by nature, perfect for those looking for comfort and tranquillity near the sea.",
       descrizione:
         "Conchiglia House welcomes you for a summer holiday close to nature. A bright home, perfect for those looking for comfort and tranquillity near the sea.\n\n" +
@@ -55,7 +55,7 @@ const EN = {
       breve: "Apartment a few metres from the sea with a large outdoor terrace and a shared garden.",
       descrizione:
         "Apartment a few metres from the sea with a large outdoor terrace and a shared garden, ideal for discovering all the wonderful beaches in the area. Perfect for those who want a strategic base to explore the coast.",
-      servizi: ["Wi-Fi", "Close to the beach", "Shared garden", "Terrace with outdoor lounge", "Covered patio", "Barbecue", "Mezzanine with beds", "Sofa bed", "Kitchen with microwave", "Air conditioning", "TV", "Parking", "Pets allowed"],
+      servizi: ["Wi-Fi", "Close to the beach", "Shared garden", "Terrace with outdoor lounge", "Covered patio", "Barbecue", "Sofa bed", "Kitchen with microwave", "Air conditioning", "TV", "Parking", "Pets allowed"],
     },
     carasau: {
       composizione: ["1 double bedroom", "Double sofa bed in the living room", "1 bathroom", "Outdoor shower", "Open-plan kitchen", "Garden view"],

@@ -60,7 +60,7 @@ const STRUTTURE = [
     nome: "Conchiglia House",
     localita: "Budoni",
     ospiti: 6,
-    composizione: ["2 camere matrimoniali", "Divano letto in soggiorno", "1 bagno con doccia", "Doccia esterna", "Cucina living", "Terrazza", "Ampio giardino"],
+    composizione: ["2 camere matrimoniali", "Divano letto in soggiorno", "1 bagno con doccia", "Doccia esterna", "Cucina living", "Patio con terrazza esterna", "Giardino privato", "Vista giardino"],
     tag: ["giardino-privato", "giardino"],
     breve: "Casa luminosa a contatto con la natura, perfetta per chi cerca comfort e tranquillità vicino al mare.",
     descrizione:
@@ -118,7 +118,7 @@ const STRUTTURE = [
       "Appartamento a pochi metri dal mare con ampia terrazza esterna e giardino condiviso, ideale per scoprire tutte le meravigliose spiagge della zona. Perfetto per chi desidera una posizione strategica per esplorare la costa.",
     anteprima: ["esterni-01", "esterni-02", "esterni-03", "interni-01", "interni-02", "interni-03", "interni-04"].map((f) => `img/vermentino/${f}.jpg`),
     foto: ["esterni-01", "esterni-02", "esterni-03", "interni-01", "interni-02", "interni-04", "interni-06", "interni-05", "interni-03", "interni-07"].map((f) => `img/vermentino/${f}.jpg`),
-    servizi: ["Wi-Fi", "Vicino alla spiaggia", "Giardino condiviso", "Terrazza con salottino esterno", "Patio coperto", "Barbecue", "Soppalco con letti", "Divano letto", "Cucina con microonde", "Aria condizionata", "TV", "Parcheggio", "Animali ammessi"],
+    servizi: ["Wi-Fi", "Vicino alla spiaggia", "Giardino condiviso", "Terrazza con salottino esterno", "Patio coperto", "Barbecue", "Divano letto", "Cucina con microonde", "Aria condizionata", "TV", "Parcheggio", "Animali ammessi"],
     prenota: OCTORATE("732412", "793161"),
   },
   {
