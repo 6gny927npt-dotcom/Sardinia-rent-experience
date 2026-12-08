@@ -146,36 +146,6 @@ const STRUTTURE = [
     servizi: ["Wi-Fi", "Aria condizionata", "Cucina con forno e piano a induzione", "Vista mare tra i pini", "Giardino privato in pineta", "Accesso al mare", "Terrazza con tavolo da pranzo", "Barbecue in muratura", "TV", "Divano", "Parcheggio", "Animali ammessi"],
     prenota: null, // aggiungi il link Octorate quando disponibile
   },
-  {
-    slug: "central",
-    nome: "Central House",
-    localita: "San Teodoro",
-    ospiti: 4,
-    tag: [],
-    breve: "Nel cuore di San Teodoro, comoda a locali, ristoranti e attività del centro, con il mare facilmente raggiungibile.",
-    descrizione:
-      "Casa vacanze nel cuore di San Teodoro, in posizione strategica e comoda a tutti i principali locali, ristoranti e attività del centro. Il mare è facilmente raggiungibile: la soluzione ideale per chi vuole vivere la vacanza senza rinunciare a comfort, divertimento e relax.",
-    // Vecchie foto Imgur: 2SuUhyB.png, LXZn7Kc.jpeg
-    // Illustrazioni provvisorie: sostituire con le foto vere
-    foto: ["illustrazione-01", "illustrazione-02", "illustrazione-03"].map((f) => `img/central/${f}.jpg`),
-    servizi: ["Wi-Fi", "In centro", "Cucina moderna", "Giardino", "Terrazza", "Parcheggio", "Vicino a ristoranti e locali", "Animali ammessi"],
-    prenota: null,
-  },
-  {
-    slug: "la-baia",
-    nome: "La Baia House",
-    localita: "Porto Rotondo",
-    ospiti: 4,
-    tag: ["piscina", "vista-mare", "giardino"],
-    breve: "Vista mare eccezionale, ampio giardino privato e piscina privata per una vacanza di comfort e bellezza.",
-    descrizione:
-      "Splendida casa vacanze con vista mare eccezionale, immersa in un ampio giardino privato che regala privacy e relax. La piscina privata completa l'esperienza, offrendo uno spazio esclusivo dove godersi il panorama e il silenzio.",
-    // Vecchie foto Imgur: 71ncDXo.png, Y6tFpJQ.jpeg
-    // Illustrazioni provvisorie: sostituire con le foto vere
-    foto: ["illustrazione-01", "illustrazione-02", "illustrazione-03"].map((f) => `img/la-baia/${f}.jpg`),
-    servizi: ["Wi-Fi", "Piscina privata", "Vista mare", "Giardino privato", "Terrazza", "Parcheggio", "Animali ammessi"],
-    prenota: null,
-  },
 ];
 
 /* Filtri mostrati in home: [chiave, etichetta, funzione di confronto] */
@@ -192,11 +162,7 @@ const PUNTI_FORZA = [
 
 const FILTRI = [
   ["tutte", "Tutte", () => true],
-  ["budoni", "Budoni", (s) => s.localita === "Budoni"],
-  ["san-teodoro", "San Teodoro", (s) => s.localita === "San Teodoro"],
-  ["porto-rotondo", "Porto Rotondo", (s) => s.localita === "Porto Rotondo"],
   ["vista-mare", "Vista mare", (s) => s.tag.includes("vista-mare")],
-  ["piscina", "Piscina", (s) => s.tag.includes("piscina")],
 ];
 
 /* Pagina Esperienze: noleggi (gommoni, kayak) e destinazioni */
