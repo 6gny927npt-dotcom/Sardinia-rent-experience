@@ -136,8 +136,9 @@ const STRUTTURE = [
     breve: "Appartamento spazioso immerso nella pineta, a soli 100 metri dal mare, con giardino privato e patio.",
     descrizione:
       "Splendido appartamento a soli 100 metri dal mare, all'interno di un villaggio residenziale privato in pineta. In zona strategica per raggiungere oltre 100 spiagge in circa 20 minuti. Circondata dalla vegetazione mediterranea, Mirto House è il rifugio ideale per chi cerca tranquillità, natura e comfort, con la spiaggia raggiungibile a piedi.",
-    foto: ["3b1JETL.jpeg", "pVWF6FH.jpeg", "i7jlmJX.jpeg", "aOhjimG.jpeg", "AlDIq9G.jpeg", "s3sP6Z0.jpeg", "psVfSdW.jpeg"].map(IMG),
-    servizi: ["Wi-Fi", "100 m dal mare", "Giardino privato", "Patio esterno", "Cucina attrezzata", "Aria condizionata", "Animali ammessi"],
+    anteprima: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-02", "interni-03"].map((f) => `img/mirto/${f}.jpg`),
+    foto: ["esterni-01", "esterni-02", "esterni-03", "esterni-04", "interni-01", "interni-02", "interni-06", "interni-07", "interni-03", "interni-04", "interni-05", "interni-08"].map((f) => `img/mirto/${f}.jpg`),
+    servizi: ["Wi-Fi", "100 m dal mare", "Giardino privato", "Patio coperto con barbecue", "Cucina attrezzata con forno", "Aria condizionata", "TV", "Animali ammessi"],
     prenota: OCTORATE("319410", "770706"),
   },
   {
