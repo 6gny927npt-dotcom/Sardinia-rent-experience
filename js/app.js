@@ -63,23 +63,25 @@
     home() {
       document.title = `${SITE.nome} — Case vacanza in Sardegna`;
       return `
-      <section class="hero" style="--hero:url('${SITE.heroImage}')">
+      <section class="hero">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
         <div class="hero-inner">
-          <p class="kicker light">${SITE.motto}</p>
-          <h1>${SITE.nome}</h1>
-          <p class="lead">${SITE.intro}</p>
-          <div class="hero-actions">
+          <p class="kicker light fade-up">${SITE.motto}</p>
+          <h1 class="fade-up d1">Sardinia Rent<br><span class="gold">Experience</span></h1>
+          <p class="lead fade-up d2">${SITE.intro}</p>
+          <div class="hero-actions fade-up d3">
             <a class="btn btn-primary btn-lg" href="#strutture" data-scroll>Scopri le strutture</a>
-            <a class="btn btn-light btn-lg" href="#escursioni">Escursioni in gommone</a>
+            <a class="btn btn-light btn-lg" href="#contatti">Contattaci</a>
           </div>
         </div>
+        <svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 Q360,0 720,100 T1440,100 L1440,200 L0,200 Z" fill="#f8fafb"/></svg>
       </section>
 
       <section class="container section" id="strutture">
         <div class="section-head">
           <div>
-            <p class="kicker">${STRUTTURE.length} strutture</p>
-            <h2>Le nostre case</h2>
+            <p class="kicker">${STRUTTURE.length} case nel Nord-Est</p>
+            <h2>Le nostre strutture</h2>
           </div>
           <div class="filters" role="group" aria-label="Filtra le strutture">
             ${FILTRI.map(([k, l], i) => `<button class="chip${i === 0 ? " on" : ""}" data-filter="${k}">${l}</button>`).join("")}
