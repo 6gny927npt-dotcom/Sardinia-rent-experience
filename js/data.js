@@ -125,8 +125,9 @@ const STRUTTURE = [
     breve: "Appartamento a pochi metri dal mare con ampia terrazza e giardino condiviso, base perfetta per famiglie.",
     descrizione:
       "Appartamento a pochi metri dal mare con ampia terrazza esterna e giardino condiviso, ideale per scoprire tutte le meravigliose spiagge della zona. Una base perfetta per famiglie che vogliono unire il relax all'esplorazione della costa.",
-    foto: ["dbWbTkd.jpeg", "OTFS3iZ.jpeg", "PNdpswc.jpeg", "ACC6kty.jpeg", "0XCTGVV.jpeg", "5spRDZx.jpeg", "2el2ItA.jpeg", "bCqJsUG.jpeg"].map(IMG),
-    servizi: ["Wi-Fi", "Vicino alla spiaggia", "Giardino condiviso", "Cucina attrezzata", "Aria condizionata", "Terrazza", "Parcheggio", "Animali ammessi"],
+    anteprima: ["esterni-01", "esterni-02", "esterni-03", "interni-01", "interni-02", "interni-03"].map((f) => `img/carasau/${f}.jpg`),
+    foto: ["esterni-01", "esterni-02", "esterni-03", "interni-01", "interni-03", "interni-04", "interni-02", "interni-05"].map((f) => `img/carasau/${f}.jpg`),
+    servizi: ["Wi-Fi", "Vicino alla spiaggia", "Giardino condiviso", "Terrazza con salottino esterno", "Patio coperto", "Barbecue", "Cucina con microonde", "Aria condizionata", "TV", "Parcheggio", "Animali ammessi"],
     prenota: OCTORATE("926167", "793094"),
   },
   {
