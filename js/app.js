@@ -1,0 +1,408 @@
+/* Sardinia Rent Experience — logica del sito (routing, rendering, caroselli, form) */
+(() => {
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const app = $("#app");
+
+  const bookingUrl = (s) => SITE.octorateBase + (s.roomId ? `&room=${s.roomId}` : "");
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  /* ---------- Componenti ---------- */
+
+  const carousel = (imgs, cls = "") => `
+    <div class="carousel ${cls}" data-carousel>
+      <div class="carousel-track">
+        ${imgs.map((im, i) => `
+          <figure class="slide${i === 0 ? " is-active" : ""}">
+            <img src="${im.src}" alt="${im.alt}" loading="${i === 0 ? "eager" : "lazy"}"
+                 onerror="this.closest('figure').classList.add('img-missing')">
+            <figcaption>${im.alt}</figcaption>
+          </figure>`).join("")}
+      </div>
+      ${imgs.length > 1 ? `
+        <button class="car-btn prev" data-prev aria-label="Foto precedente">‹</button>
+        <button class="car-btn next" data-next aria-label="Foto successiva">›</button>
+        <div class="car-dots">${imgs.map((_, i) => `<span class="${i === 0 ? "on" : ""}"></span>`).join("")}</div>` : ""}
+    </div>`;
+
+  const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41A11.8 11.8 0 0 0 12.05 0Zm0 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.9c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.23-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35Z"/></svg>`;
+
+  const card = (s) => `
+    <article class="card" data-slug="${s.slug}">
+      ${carousel(s.immagini, "card-media")}
+      <span class="badge">${s.etichetta}</span>
+      <div class="card-body">
+        <h3><a href="#/strutture/${s.slug}">${s.nome}</a></h3>
+        <p class="meta">${plural(s.ospiti, "ospite", "ospiti")} · ${plural(s.camere, "camera", "camere")}</p>
+        <p>${s.breve}</p>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="#/strutture/${s.slug}">Dettagli</a>
+          <a class="btn btn-primary" href="${bookingUrl(s)}" target="_blank" rel="noopener">Prenota</a>
+          <a class="btn-wa" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp per ${s.nome}">${waIcon}</a>
+        </div>
+      </div>
+    </article>`;
+
+  const pageHead = (kicker, title, text = "") => `
+    <header class="page-head">
+      <p class="kicker">${kicker}</p>
+      <h1>${title}</h1>
+      ${text ? `<p class="lead">${text}</p>` : ""}
+    </header>`;
+
+  /* ---------- Pagine ---------- */
+
+  const pages = {
+    home() {
+      document.title = `${SITE.nome} — Case vacanza in Sardegna`;
+      return `
+      <section class="hero" style="--hero:url('${SITE.heroImage}')">
+        <div class="hero-inner">
+          <p class="kicker light">Costa est della Sardegna</p>
+          <h1>${SITE.nome}</h1>
+          <p class="lead">${SITE.sottotitolo}. Poche case scelte con cura, a due passi dal mare.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#strutture" data-scroll>Scopri le strutture</a>
+            <a class="btn btn-light btn-lg" href="#/escursioni">Escursioni in gommone</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section" id="strutture">
+        <div class="section-head">
+          <div>
+            <p class="kicker">${STRUTTURE.length} strutture</p>
+            <h2>Le nostre case</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filtra le strutture">
+            ${FILTRI.map(([k, l], i) => `<button class="chip${i === 0 ? " on" : ""}" data-filter="${k}">${l}</button>`).join("")}
+            <label class="guests">Ospiti
+              <select data-guests>
+                <option value="0">Qualsiasi</option>
+                ${[2, 4, 5, 6, 8].map((n) => `<option value="${n}">${n}+</option>`).join("")}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="grid">${STRUTTURE.map(card).join("")}</div>
+        <p class="empty" hidden>Nessuna struttura corrisponde ai filtri scelti.</p>
+      </section>
+
+      <section class="band">
+        <div class="container band-inner">
+          <div>
+            <p class="kicker light">Esperienze</p>
+            <h2>Il mare visto dal mare</h2>
+            <p>Tour in gommone con skipper tra le isole della Maddalena, sunset tour o noleggio in autonomia.</p>
+          </div>
+          <a class="btn btn-light btn-lg" href="#/escursioni">Vedi le escursioni</a>
+        </div>
+      </section>
+
+      <section class="container section why">
+        ${[
+          ["Selezione curata", "Poche strutture scelte con attenzione"],
+          ["Assistenza dedicata", "Prima e durante il soggiorno"],
+          ["Conoscenza locale", "Esperienza diretta del territorio"],
+          ["Consigli personalizzati", "Spiagge, ristoranti e attività"],
+        ].map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
+      </section>`;
+    },
+
+    struttura(slug) {
+      const s = STRUTTURE.find((x) => x.slug === slug);
+      if (!s) return pages.notFound();
+      document.title = `${s.nome} — ${SITE.nome}`;
+      const altre = STRUTTURE.filter((x) => x !== s).slice(0, 3);
+      return `
+      <div class="container section">
+        <a class="back" href="#/">← Tutte le strutture</a>
+        <div class="detail">
+          <div class="detail-main">
+            ${carousel(s.immagini, "detail-media")}
+            <p class="kicker">${s.etichetta}</p>
+            <h1>${s.nome}</h1>
+            <p class="lead">${s.titolo}</p>
+            <p>${s.descrizione}</p>
+            <h2>Cosa trovi qui</h2>
+            <ul class="services">
+              ${s.servizi.map(([ic, t, d]) => `<li><span class="ic" aria-hidden="true">${ic}</span><div><strong>${t}</strong>${d ? `<span>${d}</span>` : ""}</div></li>`).join("")}
+            </ul>
+          </div>
+          <aside class="booking">
+            <div class="booking-box">
+              <p class="booking-facts"><span>${plural(s.ospiti, "ospite", "ospiti")}</span><span>${plural(s.camere, "camera", "camere")}</span></p>
+              <a class="btn btn-primary btn-block btn-lg" href="${bookingUrl(s)}" target="_blank" rel="noopener">Verifica disponibilità</a>
+              <a class="btn btn-wa-full btn-block" href="${SITE.whatsapp}" target="_blank" rel="noopener">${waIcon} Chiedi su WhatsApp</a>
+              <a class="btn btn-ghost btn-block" href="mailto:${SITE.email}?subject=${encodeURIComponent("Informazioni " + s.nome)}">Scrivi una email</a>
+              <p class="small">Prenotazione sicura tramite Octorate. Rispondiamo su WhatsApp entro poche ore.</p>
+            </div>
+          </aside>
+        </div>
+        <h2 class="more-title">Potrebbero piacerti anche</h2>
+        <div class="grid">${altre.map(card).join("")}</div>
+      </div>`;
+    },
+
+    escursioni() {
+      document.title = `Escursioni in gommone — ${SITE.nome}`;
+      return `
+      <div class="container section">
+        ${pageHead("Escursioni", "Escursioni in gommone", ESCURSIONI.intro)}
+        <img class="wide-img" src="${ESCURSIONI.immagine}" alt="Gommone nell'Arcipelago della Maddalena" loading="lazy">
+        <div class="tours">
+          ${ESCURSIONI.tour.map((t) => `
+            <article class="tour">
+              <p class="kicker">${t.tipo}</p>
+              <h2>${t.nome}</h2>
+              <p class="muted">${t.zona}</p>
+              <p>${t.descrizione}</p>
+              <dl>
+                <dt>Durata</dt><dd>${t.durata}</dd>
+                <dt>Capacità</dt><dd>${t.capacita}</dd>
+                <dt>${t.include.startsWith("Patente") ? "Requisiti" : "Include"}</dt><dd>${t.include}</dd>
+              </dl>
+              <div class="tour-foot">
+                <strong class="price">${t.prezzo}</strong>
+                <a class="btn btn-primary" href="${SITE.whatsapp}" target="_blank" rel="noopener">Richiedi</a>
+              </div>
+            </article>`).join("")}
+        </div>
+      </div>`;
+    },
+
+    "chi-siamo"() {
+      document.title = `Chi siamo — ${SITE.nome}`;
+      return `
+      <div class="container narrow section">
+        ${pageHead("Chi siamo", "Ospitalità autentica, nel cuore della Sardegna",
+          "Sardinia Rent Experience nasce dalla passione per il mare, la natura e l'ospitalità autentica. Selezioniamo poche strutture curate nei dettagli, per garantire ai nostri ospiti comfort, privacy e un contatto diretto con la bellezza della Sardegna.")}
+        <h2>La nostra filosofia</h2>
+        <p>Crediamo in un turismo attento e rispettoso del territorio: ogni casa è scelta per la sua posizione, per la qualità degli spazi e per l'atmosfera che sa trasmettere.</p>
+        <p>Accompagniamo i nostri ospiti dalla richiesta di informazioni al rientro a casa, offrendo consigli su spiagge, ristoranti, escursioni e piccole esperienze locali.</p>
+        <div class="why boxed">
+          ${[
+            ["Selezione curata", "Poche strutture scelte con attenzione"],
+            ["Assistenza dedicata", "Prima e durante il soggiorno"],
+            ["Conoscenza locale", "Esperienza diretta del territorio"],
+            ["Consigli personalizzati", "Spiagge, ristoranti e attività"],
+          ].map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
+        </div>
+        ${SITE.mostraRecensioni ? `
+          <h2>Cosa dicono i nostri ospiti</h2>
+          <div class="reviews">
+            ${RECENSIONI.map((r) => `<blockquote><p>“${r.testo}”</p><footer>${r.autore} · ${r.data}</footer></blockquote>`).join("")}
+          </div>` : ""}
+      </div>`;
+    },
+
+    contatti() {
+      document.title = `Contatti — ${SITE.nome}`;
+      return `
+      <div class="container narrow section">
+        ${pageHead("Contatti", "Parliamo della tua vacanza",
+          "Scrivici per informazioni, disponibilità o richieste personalizzate. Saremo felici di aiutarti a organizzare la tua prossima esperienza in Sardegna.")}
+        <div class="contact-cards">
+          <a class="contact-card" href="${SITE.whatsapp}" target="_blank" rel="noopener">
+            <span class="cc-ic wa">${waIcon}</span>
+            <strong>WhatsApp</strong><span>Il modo più veloce: rispondiamo entro poche ore.</span>
+          </a>
+          <a class="contact-card" href="mailto:${SITE.email}">
+            <span class="cc-ic">✉</span>
+            <strong>Email</strong><span>${SITE.email}<br>Risposta entro 24 ore.</span>
+          </a>
+        </div>
+        <h2>Oppure compila il form</h2>
+        <form class="form" data-form="contatti" novalidate>
+          <div class="row2">
+            <label>Nome *<input name="nome" required autocomplete="name"></label>
+            <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <div class="row2">
+            <label>Telefono<input name="telefono" type="tel" autocomplete="tel"></label>
+            <label>Struttura di interesse
+              <select name="struttura"><option value="">Nessuna in particolare</option>
+                ${STRUTTURE.map((s) => `<option>${s.nome}</option>`).join("")}</select></label>
+          </div>
+          <div class="row2">
+            <label>Arrivo<input name="arrivo" type="date"></label>
+            <label>Partenza<input name="partenza" type="date"></label>
+          </div>
+          <label>Messaggio *<textarea name="messaggio" rows="5" required></textarea></label>
+          <label class="check"><input type="checkbox" name="privacy" required> Acconsento al trattamento dei miei dati personali secondo la normativa sulla privacy (GDPR) *</label>
+          <button class="btn btn-primary btn-lg" type="submit">Invia messaggio</button>
+          <p class="form-msg" role="status" hidden></p>
+        </form>
+      </div>`;
+    },
+
+    "lavora-con-noi"() {
+      document.title = `Lavora con noi — ${SITE.nome}`;
+      return `
+      <div class="container narrow section">
+        ${pageHead("Proprietari", "Affidaci la tua casa",
+          "Sei proprietario di una casa in Sardegna? Entra a far parte del nostro network di strutture selezionate.")}
+        <div class="why boxed">
+          ${[
+            ["Visibilità garantita", "Promozione su tutti i nostri canali"],
+            ["Gestione professionale", "Ci occupiamo di tutto noi"],
+            ["Clientela selezionata", "Ospiti attenti e rispettosi"],
+            ["Tutela della proprietà", "Controlli e assistenza continua"],
+          ].map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}
+        </div>
+        <h2>Raccontaci la tua proprietà</h2>
+        <p class="muted">Ti ricontatteremo entro 48 ore per valutarla insieme.</p>
+        <form class="form" data-form="lavora" novalidate>
+          <div class="row2">
+            <label>Nome *<input name="nome" required autocomplete="given-name"></label>
+            <label>Cognome *<input name="cognome" required autocomplete="family-name"></label>
+          </div>
+          <div class="row2">
+            <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+            <label>Telefono *<input name="telefono" type="tel" required autocomplete="tel"></label>
+          </div>
+          <div class="row2">
+            <label>Località *<input name="localita" required placeholder="es. Orosei, Budoni, San Teodoro"></label>
+            <label>Tipologia
+              <select name="tipologia"><option>Villa</option><option>Villetta</option><option>Appartamento</option><option>Casa indipendente</option></select></label>
+          </div>
+          <div class="row2">
+            <label>Posti letto<input name="posti" type="number" min="1" max="20"></label>
+            <label>Distanza dal mare
+              <select name="distanza"><option>Fronte mare</option><option>A piedi (entro 500 m)</option><option>A piedi (500 m – 1 km)</option><option>Raggiungibile in auto (oltre 1 km)</option></select></label>
+          </div>
+          <fieldset><legend>Servizi disponibili</legend>
+            ${["Piscina", "Giardino privato", "Aria condizionata", "Parcheggio privato", "Wi-Fi", "Vista mare"]
+              .map((v) => `<label class="check"><input type="checkbox" name="servizi" value="${v}"> ${v}</label>`).join("")}
+          </fieldset>
+          <label>Messaggio aggiuntivo<textarea name="messaggio" rows="4" placeholder="Raccontaci qualcosa in più sulla tua proprietà..."></textarea></label>
+          <label class="check"><input type="checkbox" name="privacy" required> Acconsento al trattamento dei miei dati personali secondo la normativa sulla privacy (GDPR) *</label>
+          <button class="btn btn-primary btn-lg" type="submit">Invia richiesta</button>
+          <p class="form-msg" role="status" hidden></p>
+        </form>
+      </div>`;
+    },
+
+    notFound() {
+      document.title = `Pagina non trovata — ${SITE.nome}`;
+      return `<div class="container narrow section">${pageHead("404", "Pagina non trovata")}<a class="btn btn-primary" href="#/">Torna alla home</a></div>`;
+    },
+  };
+
+  /* ---------- Comportamenti ---------- */
+
+  function initCarousels(root) {
+    $$("[data-carousel]", root).forEach((c) => {
+      const slides = $$(".slide", c), dots = $$(".car-dots span", c);
+      let i = 0;
+      const go = (n) => {
+        i = (n + slides.length) % slides.length;
+        slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
+        dots.forEach((d, k) => d.classList.toggle("on", k === i));
+      };
+      $("[data-prev]", c)?.addEventListener("click", (e) => { e.preventDefault(); go(i - 1); });
+      $("[data-next]", c)?.addEventListener("click", (e) => { e.preventDefault(); go(i + 1); });
+      let x0 = null;
+      c.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      c.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+    });
+  }
+
+  function initFilters(root) {
+    const chips = $$("[data-filter]", root), guests = $("[data-guests]", root);
+    if (!chips.length) return;
+    let tag = "tutte";
+    const apply = () => {
+      const min = +guests.value;
+      let shown = 0;
+      $$(".grid .card", root).forEach((card) => {
+        const s = STRUTTURE.find((x) => x.slug === card.dataset.slug);
+        const ok = (tag === "tutte" || s.tag.includes(tag)) && s.ospiti >= min;
+        card.hidden = !ok;
+        shown += ok;
+      });
+      $(".empty", root).hidden = shown > 0;
+    };
+    chips.forEach((ch) => ch.addEventListener("click", () => {
+      chips.forEach((c) => c.classList.toggle("on", c === ch));
+      tag = ch.dataset.filter;
+      apply();
+    }));
+    guests.addEventListener("change", apply);
+  }
+
+  /* I form non hanno un server: compongono una email già compilata.
+     Per ricevere i messaggi direttamente, vedi README (Formspree / Netlify Forms). */
+  function initForms(root) {
+    $$("form[data-form]", root).forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = $(".form-msg", form);
+        if (!form.checkValidity()) {
+          form.classList.add("touched");
+          msg.hidden = false;
+          msg.className = "form-msg err";
+          msg.textContent = "Controlla i campi obbligatori evidenziati.";
+          $(":invalid", form)?.focus();
+          return;
+        }
+        const fd = new FormData(form);
+        const lines = [];
+        for (const [k, v] of fd.entries()) if (k !== "privacy" && v) lines.push(`${k}: ${v}`);
+        const subject = form.dataset.form === "lavora"
+          ? `Proposta struttura — ${fd.get("localita")}`
+          : `Richiesta informazioni${fd.get("struttura") ? " — " + fd.get("struttura") : ""}`;
+        location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+        msg.hidden = false;
+        msg.className = "form-msg ok";
+        msg.textContent = "Si sta aprendo il tuo programma di posta con il messaggio già compilato: premi Invia per completare.";
+      });
+    });
+  }
+
+  /* ---------- Router (hash) ---------- */
+
+  function render() {
+    const hash = location.hash || "#/";
+    if (!hash.startsWith("#/")) return; // ancore interne (es. #strutture)
+    const [, page, param] = hash.slice(1).split("/");
+    const html = page === "strutture" && param ? pages.struttura(param)
+      : page === "" || page === undefined ? pages.home()
+      : pages[page] ? pages[page]() : pages.notFound();
+    app.innerHTML = html;
+    $$(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#/${page || ""}`));
+    $("#nav").classList.remove("open");
+    $(".menu-btn").setAttribute("aria-expanded", "false");
+    initCarousels(app);
+    initFilters(app);
+    initForms(app);
+    window.scrollTo({ top: 0 });
+  }
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-scroll]");
+    if (!a) return;
+    e.preventDefault();
+    $(a.getAttribute("href"))?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  $(".menu-btn").addEventListener("click", (e) => {
+    const open = $("#nav").classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", open);
+  });
+
+  $("#year").textContent = new Date().getFullYear();
+  $("#footer-email").href = `mailto:${SITE.email}`;
+  $("#footer-email").textContent = SITE.email;
+  $("#footer-wa").href = SITE.whatsapp;
+  $("#float-wa").href = SITE.whatsapp;
+  $("#float-wa").innerHTML = waIcon;
+
+  window.addEventListener("hashchange", render);
+  render();
+})();
