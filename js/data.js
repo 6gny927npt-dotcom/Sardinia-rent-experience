@@ -256,7 +256,7 @@ const ESCURSIONI = [
   },
   {
     nome: "Golfo di Orosei",
-    foto: "img/escursioni/orosei-foto.jpg",
+    foto: "img/escursioni/orosei-gommone.jpg",
     descrizione:
       "Alte falesie, grotte marine e spiagge selvagge: Cala Luna, Cala Mariolu, Cala Goloritzé e molto altro.",
   },
