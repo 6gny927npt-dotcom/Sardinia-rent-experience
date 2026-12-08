@@ -85,7 +85,8 @@ const STRUTTURE = [
       "**Interni.** Camere confortevoli, cucina moderna completamente attrezzata e zona living pensata per godersi la vista.\n\n" +
       "**Ideale per** coppie e piccoli gruppi che cercano privacy e un contatto autentico con il mare.",
     // Vecchie foto Imgur: tko56xP, H6CQUAC, QwwZ7e0, 3FBdq1F, AHbexqI, GdhTFks
-    foto: ["img/the-view/provvisoria.jpg"],
+    // Illustrazioni provvisorie: sostituire con le foto vere
+    foto: ["illustrazione-01", "illustrazione-02", "illustrazione-03"].map((f) => `img/the-view/${f}.jpg`),
     servizi: ["Wi-Fi", "Aria condizionata", "Cucina moderna", "Vista mare panoramica", "Giardino privato", "Accesso al mare", "Terrazza", "Parcheggio", "Arredo esterno", "Animali ammessi"],
     prenota: null, // aggiungi il link Octorate quando disponibile
   },
@@ -155,7 +156,8 @@ const STRUTTURE = [
     descrizione:
       "Casa vacanze nel cuore di San Teodoro, in posizione strategica e comoda a tutti i principali locali, ristoranti e attività del centro. Il mare è facilmente raggiungibile: la soluzione ideale per chi vuole vivere la vacanza senza rinunciare a comfort, divertimento e relax.",
     // Vecchie foto Imgur: 2SuUhyB.png, LXZn7Kc.jpeg
-    foto: ["img/central/provvisoria.jpg"],
+    // Illustrazioni provvisorie: sostituire con le foto vere
+    foto: ["illustrazione-01", "illustrazione-02", "illustrazione-03"].map((f) => `img/central/${f}.jpg`),
     servizi: ["Wi-Fi", "In centro", "Cucina moderna", "Giardino", "Terrazza", "Parcheggio", "Vicino a ristoranti e locali", "Animali ammessi"],
     prenota: null,
   },
@@ -169,7 +171,8 @@ const STRUTTURE = [
     descrizione:
       "Splendida casa vacanze con vista mare eccezionale, immersa in un ampio giardino privato che regala privacy e relax. La piscina privata completa l'esperienza, offrendo uno spazio esclusivo dove godersi il panorama e il silenzio.",
     // Vecchie foto Imgur: 71ncDXo.png, Y6tFpJQ.jpeg
-    foto: ["img/la-baia/provvisoria.jpg"],
+    // Illustrazioni provvisorie: sostituire con le foto vere
+    foto: ["illustrazione-01", "illustrazione-02", "illustrazione-03"].map((f) => `img/la-baia/${f}.jpg`),
     servizi: ["Wi-Fi", "Piscina privata", "Vista mare", "Giardino privato", "Terrazza", "Parcheggio", "Animali ammessi"],
     prenota: null,
   },
@@ -188,19 +191,19 @@ const FILTRI = [
 const ESCURSIONI = [
   {
     nome: "Arcipelago della Maddalena",
-    foto: IMG("rwDiByy.jpeg"),
+    foto: "img/escursioni/maddalena.jpg", // illustrazione provvisoria (vecchia: IMG("rwDiByy.jpeg")),
     descrizione:
       "Una giornata tra acque cristalline e isole incontaminate. Noleggia un gommone con o senza skipper, con o senza patente nautica, e scopri calette esclusive, spiagge bianchissime e angoli di mare accessibili solo dal mare.",
   },
   {
     nome: "Golfo di Orosei",
-    foto: IMG("HCqqsRt.png"),
+    foto: "img/escursioni/orosei.jpg", // illustrazione provvisoria (vecchia: IMG("HCqqsRt.png")),
     descrizione:
       "Uno dei tratti di costa più spettacolari dell'isola, tra alte falesie, grotte marine e spiagge selvagge. Con skipper o in autonomia, con o senza patente, alla scoperta di Cala Luna, Cala Mariolu, Cala Goloritzé e molto altro.",
   },
   {
     nome: "Isola di Tavolara",
-    foto: IMG("IxL49Ew.jpeg"),
+    foto: "img/escursioni/tavolara.jpg", // illustrazione provvisoria (vecchia: IMG("IxL49Ew.jpeg")),
     descrizione:
       "Boat tour in gommone con o senza skipper: partenza alle 9:00 e rientro alle 18:00, per vivere al meglio i colori che quest'isola magica sa regalare.",
     orari: "9:00 – 18:00",
