@@ -68,6 +68,7 @@
       <section class="hero">
         <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
         <div class="hero-inner">
+          <img class="hero-logo fade-up" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="150" height="150">
           <p class="kicker light fade-up">${SITE.motto}</p>
           <h1 class="fade-up d1">Sardinia Rent<br><span class="gold">Experience</span></h1>
           <p class="lead fade-up d2">${SITE.intro}</p>
@@ -184,6 +185,7 @@
       document.title = `Chi siamo — ${SITE.nome}`;
       return `
       <div class="container narrow section">
+        <img class="page-logo" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="160" height="160">
         ${pageHead("Chi siamo", "Ospitalità autentica, nel cuore della Sardegna",
           `Dal ${SITE.annoFondazione}, Sardinia Rent Experience nasce dalla passione per il mare, la natura e l'ospitalità autentica. Selezioniamo poche strutture curate nei dettagli, per garantire ai nostri ospiti comfort, privacy e un contatto diretto con la bellezza della Sardegna.`)}
         <h2>La nostra filosofia</h2>

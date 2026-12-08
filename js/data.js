@@ -9,7 +9,7 @@ const SITE = {
   motto: "I tuoi compagni di viaggio alla scoperta dell'isola",
   intro:
     "Case vacanza selezionate nel Nord-Est della Sardegna, vicino alle spiagge più belle, con host dedicati ed escursioni esclusive per vivere un'esperienza autentica tra mare, natura e relax.",
-  logo: "https://i.imgur.com/I2EN5m7.png",
+  logo: "img/logo-320.png",
   heroImage: "img/shardana/esterni-01.jpg",
   telefono: "+39 379 195 0214",
   email: "sardiniarentexperience@gmail.com",
