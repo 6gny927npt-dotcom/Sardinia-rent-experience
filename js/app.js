@@ -65,17 +65,39 @@
     home() {
       document.title = `${SITE.nome} — Case vacanza in Sardegna`;
       return `
-      <section class="hero">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <section class="hero hero-photo">
+        <div class="hero-slides" aria-hidden="true">
+          ${HERO_FOTO.map((src, i) => `<div class="slide" style="background-image:url('${src}');animation-delay:${i * 6 - 1}s"></div>`).join("")}
+        </div>
         <div class="hero-inner">
-          <img class="hero-logo fade-up" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="150" height="150">
-          <p class="kicker light fade-up">${SITE.motto}</p>
-          <h1 class="fade-up d1">Sardinia Rent<br><span class="gold">Experience</span></h1>
-          <p class="lead fade-up d2">${SITE.intro}</p>
-          <div class="hero-actions fade-up d3">
-            <a class="btn btn-primary btn-lg" href="#strutture" data-scroll>Scopri le strutture</a>
-            <a class="btn btn-light btn-lg" href="#contatti">Contattaci</a>
-          </div>
+          <img class="hero-logo fade-up" src="${SITE.logo}" alt="Logo Sardinia Rent Experience" width="110" height="110">
+          <h1 class="fade-up d1">Case vacanza a due passi dal mare,<br><span class="gold">nel Nord-Est della Sardegna</span></h1>
+          <p class="hero-motto fade-up d1">Live the Sardinia. Feel the experience.</p>
+          <p class="lead fade-up d2">Budoni · San Teodoro · Porto Rotondo — escursioni in gommone e animali sempre benvenuti</p>
+          <form class="hero-search fade-up d3" data-hero-search>
+            <label>Località
+              <select name="loc">
+                <option value="tutte">Tutte le località</option>
+                <option value="budoni">Budoni</option>
+                <option value="san-teodoro">San Teodoro</option>
+                <option value="porto-rotondo">Porto Rotondo</option>
+              </select>
+            </label>
+            <label>Ospiti
+              <select name="ospiti">
+                <option value="0">Qualsiasi</option>
+                ${[2, 4, 6, 8].map((n) => `<option value="${n}">${n}+</option>`).join("")}
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit">Cerca la tua casa</button>
+          </form>
+          <ul class="hero-trust fade-up d3">
+            <li><strong>${STRUTTURE.length}</strong> case selezionate</li>
+            <li><strong>3</strong> località</li>
+            <li>Animali ammessi</li>
+            <li>Prenotazione diretta</li>
+            <li>Risposta rapida su WhatsApp</li>
+          </ul>
         </div>
         <svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 Q360,0 720,100 T1440,100 L1440,200 L0,200 Z" fill="#f8fafb"/></svg>
       </section>
@@ -345,7 +367,7 @@
   }
 
   function initFilters(root) {
-    const chips = $$("[data-filter]", root), guests = $("[data-guests]", root);
+    const chips = [...$$("[data-filter]", root)], guests = $("[data-guests]", root);
     if (!chips.length) return;
     let tag = "tutte";
     const apply = () => {
@@ -365,6 +387,15 @@
       apply();
     }));
     guests.addEventListener("change", apply);
+    const hs = $("[data-hero-search]", root);
+    if (hs) hs.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(hs);
+      guests.value = f.get("ospiti");
+      const chip = chips.find((c) => c.dataset.filter === f.get("loc"));
+      if (chip) chip.click(); else apply();
+      $("#strutture").scrollIntoView({ behavior: "smooth" });
+    });
   }
 
   /* I form non hanno un server: compongono una email già compilata.

@@ -179,6 +179,9 @@ const STRUTTURE = [
 ];
 
 /* Filtri mostrati in home: [chiave, etichetta, funzione di confronto] */
+/* Foto che scorrono sullo sfondo della home (prova) */
+const HERO_FOTO = ["img/the-view/esterni-02.jpg", "img/shardana/esterni-01.jpg", "img/seadas/esterni-01.jpg"];
+
 const FILTRI = [
   ["tutte", "Tutte", () => true],
   ["budoni", "Budoni", (s) => s.localita === "Budoni"],
