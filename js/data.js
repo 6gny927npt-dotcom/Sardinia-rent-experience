@@ -48,7 +48,7 @@ const STRUTTURE = [
       "esterni-01", "esterni-07", "esterni-03", "esterni-02", "esterni-06", "esterni-05", "esterni-04", "esterni-08", "esterni-09",
       "interni-03", "interni-08", "interni-02", "interni-06", "interni-01", "interni-04", "interni-05", "interni-07",
     ].map((f) => `img/shardana/${f}.jpg`),
-    servizi: ["Wi-Fi", "Vista mare", "Giardino privato", "Barbecue", "Cucina attrezzata", "Accesso alla spiaggia", "Animali ammessi"],
+    servizi: ["Wi-Fi", "Vista mare", "Accesso alla spiaggia", "Giardino privato", "Aria condizionata", "Smart TV", "2 bagni", "Barbecue", "Cucina attrezzata", "Animali ammessi"],
     prenota: OCTORATE("503660", "770505"),
   },
   {
