@@ -1,0 +1,4 @@
+# Impostazioni per hosting Apache (es. GoDaddy cPanel)
+# Pagina mostrata quando un indirizzo non esiste
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
